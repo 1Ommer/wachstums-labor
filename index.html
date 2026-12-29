@@ -22,7 +22,11 @@ body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.55 var(--body)}
 h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
 h1{font-size:clamp(34px,6vw,54px);font-weight:800;line-height:1.05;letter-spacing:-.02em;padding-top:56px}
 .lead{color:var(--dim);font-size:20px;margin:14px 0 32px}
-.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.subjects{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:48px 48px}
+.subjects section{display:flex;flex-direction:column;gap:16px;scroll-margin-top:24px}
+.subjects h2{font-size:32px;font-weight:800;border-bottom:3px solid var(--fg);padding-bottom:8px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;flex:1}
+.games.one{grid-template-columns:1fr}
 .game{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:16px;
   overflow:hidden;color:inherit;text-decoration:none;transition:border-color .15s}
 .game:hover{border-color:var(--blue)}
@@ -38,7 +42,7 @@ h1{font-size:clamp(34px,6vw,54px);font-weight:800;line-height:1.05;letter-spacin
 .blocks .in{background:#2f6fd0;margin-left:16px}
 .curves svg{width:100%;height:100%}
 .txt{padding:22px 28px 28px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;flex:1}
-.txt h2{font-size:30px;font-weight:800;line-height:1.1}
+.txt h3{font-family:var(--display);margin:0;font-size:28px;font-weight:800;line-height:1.1}
 .subject{font-weight:700;color:var(--blue)}
 .txt p{margin:0;color:var(--dim)}
 .btn{margin-top:auto;background:var(--accent);color:var(--accent-ink);font-weight:700;padding:11px 24px;border-radius:12px}
@@ -49,8 +53,8 @@ h1{font-size:clamp(34px,6vw,54px);font-weight:800;line-height:1.05;letter-spacin
 .facts dd{margin:4px 0 0;color:var(--dim)}
 @media (max-width:960px){
   h1{padding-top:36px}
-  .games,.facts{grid-template-columns:1fr}
-  .bars{height:150px}}
+  .subjects,.facts{grid-template-columns:1fr}}
+@media (max-width:640px){.games{grid-template-columns:1fr}.bars{height:150px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -59,12 +63,15 @@ h1{font-size:clamp(34px,6vw,54px);font-weight:800;line-height:1.05;letter-spacin
   <h1>Welches Spiel möchtest du spielen?</h1>
   <p class="lead">Kurze Runden, immer neue Aufgaben und eine Erklärung zu jeder Lösung.</p>
 
+  <div class="subjects">
+  <section id="mathematik" aria-labelledby="h-m">
+  <h2 id="h-m">Mathematik</h2>
   <div class="games">
     <a class="game" href="spiel/">
       <div class="pic bars" aria-hidden="true"><i style="height:3.125%"></i><i style="height:6.25%"></i><i style="height:12.5%"></i><i style="height:25%"></i><i style="height:50%"></i><i style="height:100%"></i></div>
       <div class="txt">
-        <span class="subject">Mathematik, Klasse 10</span>
-        <h2>Wachstums-Labor</h2>
+        <span class="subject">Klasse 10</span>
+        <h3>Wachstums-Labor</h3>
         <p class="topics">Exponentielles Wachstum und Abnahme, Zinseszins, Exponentialfunktionen, Logarithmus und drei Probearbeiten. 37 Stationen.</p>
         <span class="btn">Spiel starten</span>
       </div>
@@ -72,21 +79,28 @@ h1{font-size:clamp(34px,6vw,54px);font-weight:800;line-height:1.05;letter-spacin
     <a class="game" href="graphen/">
       <div class="pic curves" aria-hidden="true"><svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMax meet" fill="none" stroke-linecap="round"><path d="M0 128H280" stroke="var(--line)" stroke-width="2" stroke-dasharray="7 6"/><path d="M0 122C120 118 190 100 236 8" stroke="var(--accent)" stroke-opacity=".45" stroke-width="13"/><path d="M0 116C80 110 130 86 166 8" stroke="var(--blue)" stroke-width="5"/><path d="M184 48h22m-8-8 8 8-8 8" stroke="var(--fg)" stroke-width="3" stroke-linejoin="round"/></svg></div>
       <div class="txt">
-        <span class="subject">Mathematik, Klasse 10</span>
-        <h2>Graphen-Jäger</h2>
+        <span class="subject">Klasse 10</span>
+        <h3>Graphen-Jäger</h3>
         <p class="topics">Mit den Reglern a, b, c und d den gesuchten Graphen treffen, live oder im Blindflug. 8 Stationen.</p>
         <span class="btn">Spiel starten</span>
       </div>
     </a>
+  </div>
+  </section>
+  <section id="informatik" aria-labelledby="h-i">
+  <h2 id="h-i">Informatik</h2>
+  <div class="games one">
     <a class="game" href="algorithmik/">
       <div class="pic blocks" aria-hidden="true"><span class="hat">Wenn ⚑ angeklickt wird</span><span class="loop">wiederhole 4 mal</span><span class="in">gehe 50 er Schritt</span><span class="in">drehe dich um 90 Grad</span></div>
       <div class="txt">
-        <span class="subject">Informatik mit Scratch</span>
-        <h2>Fit in Algorithmik</h2>
+        <span class="subject">Mit Scratch</span>
+        <h3>Fit in Algorithmik</h3>
         <p class="topics">Algorithmen, Schleifen, Variablen, Verzweigungen, Zeichenketten und vier gemischte Tests. 27 Stationen.</p>
         <span class="btn">Spiel starten</span>
       </div>
     </a>
+  </div>
+  </section>
   </div>
 
   <dl class="facts">
