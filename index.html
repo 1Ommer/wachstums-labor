@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lernspiele für Mathematik und Informatik</title>
-<meta name="description" content="Zwei kostenlose Lernspiele ohne Anmeldung: Wachstums-Labor (Mathematik, Klasse 10) und Fit in Algorithmik (Informatik mit Scratch).">
+<meta name="description" content="Drei kostenlose Lernspiele ohne Anmeldung: Wachstums-Labor und Graphen-Jäger (Mathematik, Klasse 10), Fit in Algorithmik (Informatik mit Scratch).">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -18,11 +18,11 @@
   --accent:#ff8a3d;--accent-ink:#1a1206;--blue:#86a6ff;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.55 var(--body)}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
 h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
 h1{font-size:clamp(34px,6vw,54px);font-weight:800;line-height:1.05;letter-spacing:-.02em;padding-top:56px}
 .lead{color:var(--dim);font-size:20px;margin:14px 0 32px}
-.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .game{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:16px;
   overflow:hidden;color:inherit;text-decoration:none;transition:border-color .15s}
 .game:hover{border-color:var(--blue)}
@@ -36,6 +36,7 @@ h1{font-size:clamp(34px,6vw,54px);font-weight:800;line-height:1.05;letter-spacin
 .blocks .hat{background:#9a7200;border-radius:20px 20px 5px 5px;padding-top:12px}
 .blocks .loop{background:#a96a00}
 .blocks .in{background:#2f6fd0;margin-left:16px}
+.curves svg{width:100%;height:100%}
 .txt{padding:22px 28px 28px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;flex:1}
 .txt h2{font-size:30px;font-weight:800;line-height:1.1}
 .subject{font-weight:700;color:var(--blue)}
@@ -46,7 +47,7 @@ h1{font-size:clamp(34px,6vw,54px);font-weight:800;line-height:1.05;letter-spacin
 .facts{margin:48px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}
 .facts dt{font-weight:700}
 .facts dd{margin:4px 0 0;color:var(--dim)}
-@media (max-width:760px){
+@media (max-width:960px){
   h1{padding-top:36px}
   .games,.facts{grid-template-columns:1fr}
   .bars{height:150px}}
@@ -56,7 +57,7 @@ h1{font-size:clamp(34px,6vw,54px);font-weight:800;line-height:1.05;letter-spacin
 <body>
 <main class="wrap">
   <h1>Welches Spiel möchtest du spielen?</h1>
-  <p class="lead">Zehn Aufgaben pro Runde, jede Runde neu, mit Erklärung nach jeder Antwort.</p>
+  <p class="lead">Kurze Runden, immer neue Aufgaben und eine Erklärung zu jeder Lösung.</p>
 
   <div class="games">
     <a class="game" href="spiel/">
@@ -65,6 +66,15 @@ h1{font-size:clamp(34px,6vw,54px);font-weight:800;line-height:1.05;letter-spacin
         <span class="subject">Mathematik, Klasse 10</span>
         <h2>Wachstums-Labor</h2>
         <p class="topics">Exponentielles Wachstum und Abnahme, Zinseszins, Exponentialfunktionen, Logarithmus und drei Probearbeiten. 37 Stationen.</p>
+        <span class="btn">Spiel starten</span>
+      </div>
+    </a>
+    <a class="game" href="graphen/">
+      <div class="pic curves" aria-hidden="true"><svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMax meet" fill="none" stroke-linecap="round"><path d="M0 128H280" stroke="var(--line)" stroke-width="2" stroke-dasharray="7 6"/><path d="M0 122C120 118 190 100 236 8" stroke="var(--accent)" stroke-opacity=".45" stroke-width="13"/><path d="M0 116C80 110 130 86 166 8" stroke="var(--blue)" stroke-width="5"/><path d="M184 48h22m-8-8 8 8-8 8" stroke="var(--fg)" stroke-width="3" stroke-linejoin="round"/></svg></div>
+      <div class="txt">
+        <span class="subject">Mathematik, Klasse 10</span>
+        <h2>Graphen-Jäger</h2>
+        <p class="topics">Mit den Reglern a, b, c und d den gesuchten Graphen treffen, live oder im Blindflug. 8 Stationen.</p>
         <span class="btn">Spiel starten</span>
       </div>
     </a>
@@ -80,8 +90,8 @@ h1{font-size:clamp(34px,6vw,54px);font-weight:800;line-height:1.05;letter-spacin
   </div>
 
   <dl class="facts">
-    <div><dt>Allein oder zusammen</dt><dd>Allein, zu zweit oder zu dritt an einem Gerät. Im Team-Duell spielen zwei Teams am Beamer gegeneinander.</dd></div>
-    <div><dt>Im Unterricht und zu Hause</dt><dd>Beide Spiele laufen im Browser auf Tablet, Handy und Computer.</dd></div>
+    <div><dt>Allein oder zusammen</dt><dd>Allein, zu zweit oder zu dritt an einem Gerät. Im Wachstums-Labor und in Fit in Algorithmik gibt es ein Team-Duell für den Beamer.</dd></div>
+    <div><dt>Im Unterricht und zu Hause</dt><dd>Alle Spiele laufen im Browser auf Tablet, Handy und Computer.</dd></div>
     <div><dt>Ohne Anmeldung</dt><dd>Es werden keine Namen abgefragt. Die Sterne werden nur auf dem eigenen Gerät gespeichert.</dd></div>
   </dl>
 </main>
