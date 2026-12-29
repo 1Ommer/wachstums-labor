@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fit in Algorithmik</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --fg:#1b2340; --dim:#5d6683; --line:#d9ddea;
+  --accent:#e8590c; --accent-ink:#ffffff; --blue:#2f5bd3; --blue-soft:#e6ecfb;
+  --ok:#1f8a5b; --ok-soft:#e3f4ec; --no:#c92a2a; --no-soft:#fbe7e7;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#11141d; --card:#1a1f2c; --fg:#e8ebf4; --dim:#9aa3bd; --line:#2e3547;
+  --accent:#ff8a3d; --accent-ink:#1a1206; --blue:#86a6ff; --blue-soft:#222c48;
+  --ok:#4fc58e; --ok-soft:#173327; --no:#ff7676; --no-soft:#3a1d1f; color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:18px;line-height:1.5}
+.wrap{max-width:820px;margin:0 auto;padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:flex-end;gap:14px}
+.logo{display:flex;flex-direction:column;gap:3px}
+.logo i{display:block;height:13px;border-radius:4px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,6.5vw,44px);line-height:1;margin:0;letter-spacing:-.5px}
+h2{font-family:var(--display);font-weight:600;font-size:24px;margin:0;text-wrap:balance}
+.sub{color:var(--dim);margin:4px 0 0;font-size:15px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;padding:6px 14px;border-radius:999px;font-weight:700;font-size:15px}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.grp{grid-column:1/-1;margin:8px 0 -4px;font-family:var(--display);font-size:18px;font-weight:600;color:var(--dim)}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.lvl{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px 16px;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;transition:transform .15s,border-color .15s}
+.lvl:hover{transform:translateY(-2px);border-color:var(--blue)}
+.lvl .no{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
+.lvl .name{font-family:var(--display);font-size:20px;font-weight:600;line-height:1.2}
+.lvl .ex{color:var(--dim);font-size:15px}
+.lvl .stars{color:var(--accent);font-size:16px;letter-spacing:2px}
+.lvl.mix{border:2px solid var(--accent)} .lvl.mix .no{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.dots{display:flex;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+.dot.ok{background:var(--ok);border-color:var(--ok)} .dot.no{background:var(--no);border-color:var(--no)}
+.dot.now{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+.pill{background:var(--bg);border:1px solid var(--line);padding:3px 12px;border-radius:999px;font-size:15px;font-variant-numeric:tabular-nums}
+.team-a{color:var(--accent)} .team-b{color:var(--blue)}
+.topic{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
+.prompt{font-size:21px;font-weight:700;line-height:1.4;text-wrap:pretty}
+.visual{display:flex;justify-content:center;overflow:hidden;padding:4px 0}
+.visual:empty{display:none}
+.duo{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.cap{font-size:13px;font-weight:700;color:var(--dim);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.figbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--fg);display:inline-flex}
+.legend{font-size:15px;color:var(--dim);text-align:center;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 12px 12px 56px;font-size:19px;font-weight:700;min-height:64px;
+  display:flex;align-items:center;justify-content:center;text-align:center;transition:border-color .15s;overflow:hidden}
+.opts.code{grid-template-columns:1fr}
+.opts.code .opt{justify-content:flex-start;text-align:left}
+.otx{display:inline-block;max-width:100%}
+.opts.fig .opt{min-height:150px}
+.let{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--blue-soft);color:var(--blue);font-family:var(--display);font-size:18px;font-weight:800}
+.opts.code .let{top:22px}
+.opt.right .let{background:var(--ok);color:var(--card)} .opt.wrong .let{background:var(--no);color:var(--card)}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)} .opt.wrong{background:var(--no-soft);border-color:var(--no)}
+.opt:disabled{cursor:default}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:700;background:var(--accent);color:var(--accent-ink);font-size:18px}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--fg)}
+.fb{border-radius:12px;padding:12px 16px;gap:6px;flex-direction:column;display:flex}
+.fb.ok{background:var(--ok-soft);border-left:5px solid var(--ok)}
+.fb.no{background:var(--no-soft);border-left:5px solid var(--no)}
+.fb b.h{font-family:var(--display);font-size:20px}
+.fb .ans{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.end{text-align:center;align-items:center}
+.bigstars{font-size:46px;color:var(--accent);letter-spacing:6px}
+.score{font-family:var(--display);font-size:34px;font-weight:800}
+.note{color:var(--dim);font-size:15px;margin:0}
+q{quotes:"„" "“"}
+
+.ctxbox{font-size:17px;font-weight:400;line-height:1.5;background:var(--blue-soft);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.ctxbox b{font-family:var(--display);font-weight:600}
+.kbd{display:inline-block;min-width:30px;padding:1px 8px;border:2px solid var(--line);border-bottom-width:4px;border-radius:7px;background:var(--card);color:var(--fg);text-align:center;font-weight:700;font-size:.9em}
+.b.gap{--k:#d9dce6;--kd:#9aa0b4;color:#5d6683;border-style:dashed;min-width:150px;justify-content:center}
+.bool.gapb{--k:#c9cdd8;color:#5d6683;min-width:90px;justify-content:center}
+/* Markierung für den rot umrandeten Teil (Fachbegriffe) */
+.hl{outline:3px solid #e01e1e;outline-offset:1px;border-radius:5px;margin:4px}
+span.hl{display:inline-flex}
+/* Scratch-Blöcke (Farben wie in Scratch 3) */
+.stack{display:inline-flex;flex-direction:column;align-items:flex-start;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:15px;font-weight:600;text-align:left;line-height:1.2}
+.b,.ch{color:#fff;background:var(--k);border:1px solid var(--kd);display:flex;align-items:center;gap:5px;white-space:nowrap;padding:6px 10px;min-height:34px}
+.b{border-radius:5px;margin-bottom:1px}
+.hat{border-radius:22px 22px 5px 5px;padding-top:12px;min-width:150px}
+.c{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:1px}
+.ch{border-radius:5px 5px 5px 0;min-width:130px}
+.ch.mid{border-radius:0 5px 5px 0;margin-top:-1px}
+.cm{display:flex;align-items:stretch}
+.arm{width:15px;background:var(--k);border-left:1px solid var(--kd)}
+.cb{display:flex;flex-direction:column;align-items:flex-start;padding:2px 0 1px 1px;min-height:22px}
+.cf{height:15px;width:100px;background:var(--k);border:1px solid var(--kd);border-top:0;border-radius:0 0 5px 5px;margin-top:-1px}
+.in{background:#fff;color:#575e75;border-radius:999px;padding:2px 9px;min-width:24px;text-align:center;font-weight:600;border:1px solid rgba(0,0,0,.12)}
+.rep{background:var(--k);border:1px solid var(--kd);color:#fff;border-radius:999px;padding:3px 9px}
+.bool{background:var(--k);color:#fff;display:inline-flex;align-items:center;gap:5px;padding:3px 16px;
+  clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+.dd{background:rgba(0,0,0,.14);border-radius:5px;padding:2px 7px}
+.flag{color:#2e9b3a;font-size:17px}
+.ev{--k:#FFBF00;--kd:#CC9900}.mo{--k:#4C97FF;--kd:#3373CC}.pen{--k:#0FBD8C;--kd:#0B8E69}.ctl{--k:#FFAB19;--kd:#CF8B17}
+.lk{--k:#9966FF;--kd:#774DCB}.sen{--k:#5CB1D6;--kd:#2E8EB8}.vr{--k:#FF8C1A;--kd:#DB6E00}.op{--k:#59C059;--kd:#389438}
+.ev,.ctl,.vr{color:#fff}
+@media (max-width:620px){.opts.code,.opts.fig{grid-template-columns:1fr}.prompt{font-size:19px}.opt{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="wrap">
+  <a href="../" style="color:var(--blue);font-weight:700;align-self:flex-start">← Alle Spiele</a>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><i class="ev" style="background:var(--k);width:44px;border-radius:9px 9px 3px 3px"></i><i class="ctl" style="background:var(--k);width:60px"></i><i class="mo" style="background:var(--k);width:36px;margin-left:10px"></i><i class="vr" style="background:var(--k);width:48px"></i></div>
+      <div>
+        <h1>Fit in Algorithmik</h1>
+        <p class="sub">Algorithmen, Schleifen, Variablen, Verzweigungen, Zeichenketten · 10 Aufgaben pro Runde, jede Runde neu</p>
+      </div>
+    </div>
+    <div class="seg" role="group" aria-label="Spielmodus">
+      <button id="mSolo" aria-pressed="true">Allein</button>
+      <button id="mTeam" aria-pressed="false">Team-Duell</button>
+    </div>
+    <button class="btn ghost" id="fs" type="button" style="padding:8px 14px;font-size:15px">⛶ Vollbild</button>
+  </header>
+
+  <section id="home" style="display:flex;flex-direction:column;gap:12px">
+    <h2>Wählt eine Station</h2>
+    <div class="levels" id="levels"></div>
+    <p class="note" id="err" hidden></p>
+    <p class="note">Team-Duell: Team Orange und Team Blau antworten abwechselnd, z. B. am Beamer. Antworten auch mit den Tasten A–D.</p>
+  </section>
+
+  <section id="game" class="card" hidden aria-live="polite">
+    <div class="bar"><div class="dots" id="dots"></div><div style="display:flex;gap:8px;flex-wrap:wrap" id="scorebox"></div></div>
+    <div class="topic" id="topic"></div>
+    <div class="prompt" id="prompt"></div>
+    <div class="visual" id="visual"></div>
+    <div id="answer"></div>
+    <div class="fb" id="fb" hidden></div>
+    <div class="row">
+      <button class="btn ghost" id="quit">Zurück zur Auswahl</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="skip" type="button">Frage überspringen ⏭</button><button class="btn" id="next" hidden>Weiter</button></div>
+    </div>
+  </section>
+
+  <section id="end" class="card end" hidden></section>
+</div>
+
+<script>
+window.addEventListener('error',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='Fehler: '+e.message}});
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const Q=t=>`<q>${t}</q>`;
+
+/* ---------- Scratch-Blöcke ---------- */
+const IN=x=>`<span class="in">${x}</span>`;
+const VR=x=>`<span class="rep vr">${x}</span>`;
+const ANS=`<span class="rep sen">Antwort</span>`;
+const DD=x=>`<span class="dd">${x} ▾</span>`;
+const BOOL=(o,a,b)=>`<span class="bool op">${a} ${o} ${b}</span>`;
+const BOOLX=h=>`<span class="bool op">${h}</span>`;
+const REP=(o,a,b)=>`<span class="rep op">${a} ${o} ${b}</span>`;
+const RAND=`<span class="bool sen">wird Rand berührt?</span>`;
+const B=(k,h)=>`<div class="b ${k}">${h}</div>`;
+const HAT=`<div class="b ev hat">Wenn <span class="flag">⚑</span> angeklickt wird</div>`;
+const CB=(k,h,body,els)=>`<div class="c ${k}"><div class="ch">${h}</div><div class="cm"><div class="arm"></div><div class="cb">${body.join('')}</div></div>${els?`<div class="ch mid">sonst</div><div class="cm"><div class="arm"></div><div class="cb">${els.join('')}</div></div>`:''}<div class="cf"></div></div>`;
+const ST=(arr,hat=true)=>`<div class="stack">${hat?HAT:''}${arr.join('')}</div>`;
+const go=L=>B('mo',`gehe ${IN(L)} er Schritt`);
+const tr=d=>B('mo',`drehe dich ↻ um ${IN(d)} Grad`);
+const tl=d=>B('mo',`drehe dich ↺ um ${IN(d)} Grad`);
+const PEN=B('pen','✎ schalte Stift ein');
+const LOOP=(k,body)=>CB('ctl',`wiederhole ${IN(k)} mal`,body);
+const FOREVER=body=>CB('ctl','wiederhole fortlaufend',body);
+const UNTIL=(c,body)=>CB('ctl',`wiederhole bis ${c}`,body);
+const IF=(c,body,els)=>CB('ctl',`falls ${c}, dann`,body,els);
+const SAY=t=>B('lk',`sage ${IN(t)}`);
+const SAY2=t=>B('lk',`sage ${IN(t)} für ${IN(2)} Sekunden`);
+const SAYV=v=>B('lk',`sage ${VR(v)}`);
+const ASK=t=>B('sen',`frage ${IN(t)} und warte`);
+const SET=(v,x)=>B('vr',`setze ${DD(v)} auf ${x}`);
+const CHG=(v,x)=>B('vr',`ändere ${DD(v)} um ${IN(x)}`);
+const WAIT=x=>B('ctl',`warte ${IN(x)} Sekunden`);
+const chip=h=>`<div class="stack">${h}</div>`;
+
+/* ---------- Katze mit Malstift: Programm als Liste ---------- */
+/* ['g',L] gehe, ['r',d] rechts, ['l',d] links, ['L',k,[...]] wiederhole k mal, ['F',[...]] fortlaufend */
+function tb(ops){return ops.map(o=>o[0]==='g'?go(o[1]):o[0]==='r'?tr(o[1]):o[0]==='l'?tl(o[1]):o[0]==='L'?LOOP(o[1],tb(o[2])):FOREVER(tb(o[1])))}
+const prog=(ops,pen=true)=>ST((pen?[PEN]:[]).concat(tb(ops)));
+function sim(ops){let x=0,y=0,h=0,steps=0;const segs=[];
+  const run=a=>{for(const o of a){if(++steps>3000)return;
+    if(o[0]==='g'){const r=h*Math.PI/180,nx=x+o[1]*Math.cos(r),ny=y+o[1]*Math.sin(r);segs.push([x,y,nx,ny]);x=nx;y=ny}
+    else if(o[0]==='r')h+=o[1];else if(o[0]==='l')h-=o[1];
+    else if(o[0]==='L'){for(let i=0;i<o[1];i++)run(o[2])}
+    else if(o[0]==='F'){for(let i=0;i<40;i++)run(o[1])}}};
+  run(ops);return segs}
+function norm(segs){let xs=[],ys=[];segs.forEach(s=>{xs.push(s[0],s[2]);ys.push(s[1],s[3])});
+  const mx=Math.min(...xs),my=Math.min(...ys),w=Math.max(...xs)-mx,h=Math.max(...ys)-my,sc=Math.max(w,h,1e-9);
+  return {mx,my,w,h,sc}}
+function key(segs){if(!segs.length)return 'leer';const {mx,my,sc}=norm(segs),r=v=>Math.round(v*40)/40;
+  const set=new Set(segs.map(s=>{const a=[r((s[0]-mx)/sc),r((s[1]-my)/sc)],b=[r((s[2]-mx)/sc),r((s[3]-my)/sc)];
+    return (a[0]<b[0]||(a[0]===b[0]&&a[1]<=b[1]))?a.concat(b).join(','):b.concat(a).join(',')}));
+  const st=segs[0],s0=[r((st[0]-mx)/sc),r((st[1]-my)/sc)].join(',');
+  return s0+'|'+[...set].sort().join(';')}
+function fig(segs,sz=130){
+  if(!segs.length)return `<div class="figbox"><svg viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}" role="img" aria-label="leere Bühne"><text x="${sz/2}" y="${sz/2+5}" text-anchor="middle" font-size="14" fill="currentColor" opacity=".6">(keine Linie)</text></svg></div>`;
+  const {mx,my,w,h,sc}=norm(segs),pad=14,s=(sz-2*pad)/sc,ox=pad+((sz-2*pad)-w*s)/2-mx*s,oy=pad+((sz-2*pad)-h*s)/2-my*s;
+  const P=(a,b)=>`${(a*s+ox).toFixed(1)},${(b*s+oy).toFixed(1)}`;
+  const d=segs.map(q=>`M${P(q[0],q[1])}L${P(q[2],q[3])}`).join('');
+  return `<div class="figbox"><svg viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}" role="img" aria-label="Figur"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${(segs[0][0]*s+ox).toFixed(1)}" cy="${(segs[0][1]*s+oy).toFixed(1)}" r="5.5" fill="var(--accent)"/></svg></div>`}
+
+/* ---------- Hilfen ---------- */
+function mk(o){const seen=new Set([String(o.c)]),ws=[];
+  for(const x of o.w){if(x==null||seen.has(String(x)))continue;seen.add(String(x));ws.push(x);if(ws.length>=3)break}
+  const options=shuffle([{k:'c',html:String(o.c)}].concat(ws.map((h,i)=>({k:'w'+i,html:String(h)}))));
+  return {ctx:o.ctx||'',topic:o.topic,prompt:o.prompt,visual:o.visual||'',options,answer:'c',explain:o.explain||'',layout:o.layout||'text'}}
+function numW(ans,c){const out=[];for(const x of c.concat([ans+1,ans-1,ans+2,ans*2,ans+10])){if(Number.isFinite(x)&&x!==ans&&x>=0&&!out.includes(x))out.push(x)}return out}
+let DECK={};
+function draw(id,bank){if(!DECK[id]||!DECK[id].length)DECK[id]=shuffle(bank.map((_,i)=>i));const it=bank[DECK[id].pop()];return typeof it==='function'?it():it}
+
+/* ================= STATION: Was ist ein Algorithmus? ================= */
+const EIG=['Eindeutigkeit','Endlichkeit','Ausführbarkeit','Allgemeingültigkeit'];
+const eig=(c,p,e)=>({p,c,w:shuffle(EIG.filter(x=>x!==c)),e});
+const ALG=[
+  eig('Eindeutigkeit','Die Programmiererin schreibt dem Roboter: <q>Gehe ein paar Schritte nach vorne.</q> Welche Eigenschaft eines Algorithmus ist verletzt?','<q>Ein paar</q> kann jeder anders verstehen. Jede Anweisung muss genau festlegen, was passiert.'),
+  eig('Ausführbarkeit','Auf dem Zettel steht: <q>Springe über den Tisch zum Stern.</q> Der Roboter kennt aber nur <q>gehe einen Schritt</q> und <q>drehe dich um 90°</q>. Welche Eigenschaft ist verletzt?','Jede Anweisung muss mit den vorhandenen Befehlen ausführbar sein. <q>Springen</q> gehört nicht dazu.'),
+  eig('Endlichkeit','<q>Wiederhole fortlaufend: gehe einen Schritt, drehe dich um 180°.</q> Welche Eigenschaft ist verletzt?','Der Roboter läuft für immer hin und her und kommt nie an. Ein Algorithmus muss nach endlich vielen Schritten fertig sein.'),
+  eig('Allgemeingültigkeit','Ein Programm zeichnet nur ein Quadrat mit Seitenlänge 30. Ein besseres Programm fragt nach der Seitenlänge. Welche Eigenschaft wird damit verbessert?','Ein allgemeingültiger Algorithmus löst nicht nur einen Einzelfall, sondern eine ganze Klasse von Problemen, hier Quadrate jeder Größe.'),
+  eig('Eindeutigkeit','Im Kochrezept steht: <q>Salz nach Geschmack.</q> Welche Eigenschaft eines Algorithmus fehlt hier?','<q>Nach Geschmack</q> legt nicht fest, wie viel Salz es sein soll. Zwei Personen würden Verschiedenes tun.'),
+  {p:'Was ist ein Algorithmus?',c:'Eine endliche Folge eindeutiger, ausführbarer Anweisungen zur Lösung eines Problems',w:['Ein Programm, das nur in Scratch funktioniert','Ein Computer, der Anweisungen ausführt','Eine Sammlung von Befehlen, deren Reihenfolge egal ist'],e:'Ein Algorithmus hängt nicht von einer Programmiersprache ab. Erst in Scratch umgesetzt wird daraus ein Programm.'},
+  {p:'Was unterscheidet ein Programm von einem Algorithmus?',c:'Ein Programm ist ein Algorithmus, der in einer Programmiersprache aufgeschrieben ist',w:['Es gibt keinen Unterschied','Ein Algorithmus läuft nur auf einem Computer','Ein Programm braucht keine eindeutigen Anweisungen'],e:'<q>Sterne sammeln</q> habt ihr zuerst auf Papier für einen Menschen-Roboter geschrieben (Algorithmus), danach in Scratch (Programm).'},
+  {p:'Was bedeutet <q>Sequenz</q> in der Informatik?',c:'Anweisungen werden nacheinander in einer festen Reihenfolge ausgeführt',w:['Anweisungen werden mehrmals wiederholt','Eine Anweisung wird nur unter einer Bedingung ausgeführt','Ein Wert wird gespeichert'],e:'Sequenz = nacheinander. Wiederholen ist eine Schleife, <q>nur wenn …</q> eine bedingte Anweisung, Speichern eine Variable.'},
+  {p:'Der Roboter schaut nach rechts. Programm A: <q>gehe einen Schritt, drehe dich 90° nach links</q>. Programm B: <q>drehe dich 90° nach links, gehe einen Schritt</q>. Was stimmt?',c:'Die beiden Roboter stehen am Ende auf verschiedenen Feldern',w:['Beide stehen am Ende auf demselben Feld','Programm B ist nicht ausführbar','Programm A endet nie'],e:'A geht nach rechts und dreht sich danach. B dreht sich zuerst und geht dann nach oben. In einer Sequenz ist die Reihenfolge entscheidend.'},
+  {p:'Mit welchem Block startet das Programm, wenn man auf die grüne Fahne klickt?',c:chip(HAT),w:[chip(B('ctl','wiederhole fortlaufend')),chip(SAY('Los!')),chip(go(10))],e:'Das ist ein Ereignis-Block (gelb). Die Blöcke darunter laufen erst, wenn das Ereignis eintritt.',layout:'code'},
+  {p:'Welches Beispiel aus dem Alltag ist ein Algorithmus?',c:'<q>Stecke Teil A in Loch 3. Drehe dann Schraube 2 fest.</q>',w:['<q>Mach dir irgendwas Leckeres.</q>','<q>Räum dein Zimmer schön auf.</q>','<q>Finde den schnellsten Weg zur Schule.</q>'],e:'Nur die Bauanleitung besteht aus eindeutigen, ausführbaren Schritten in fester Reihenfolge. Die anderen Sätze nennen nur ein Ziel, aber nicht den Weg.'}
+];
+function genAlg(){const o=draw('alg',ALG);return mk({topic:'Was ist ein Algorithmus?',prompt:o.p,c:o.c,w:o.w,explain:o.e,layout:o.layout})}
+
+/* ================= STATION: Sterne sammeln (Roboter) ================= */
+const DIRS=[[1,0],[0,1],[-1,0],[0,-1]];
+function robRun(x,y,d,toks){for(const t of toks){if(t==='F'){x+=DIRS[d][0];y+=DIRS[d][1]}else if(t==='R')d=(d+1)%4;else d=(d+3)%4}return [x,y,d]}
+const tokStr=t=>t.map(x=>x==='F'?'gehe':x==='R'?'↻&nbsp;rechts':'↺&nbsp;links').join(', ');
+function genRobo(){
+  const N=6;
+  for(let tries=0;tries<200;tries++){
+    const x0=rnd(0,N-1),y0=rnd(0,N-1),d0=rnd(0,3);
+    const a=rnd(1,3),b=rnd(1,3),two=Math.random()<.5,c=rnd(1,2);
+    const t1=pick(['R','L']),t2=pick(['R','L']);
+    const build=(A,T1,Bb,T2,C)=>Array(A).fill('F').concat([T1]).concat(Array(Bb).fill('F')).concat(two?[T2].concat(Array(C).fill('F')):[]);
+    const ok=build(a,t1,b,t2,c);
+    const inside=t=>{let x=x0,y=y0,d=d0;for(const s of t){[x,y,d]=robRun(x,y,d,[s]);if(x<0||y<0||x>=N||y>=N)return false}return true};
+    if(!inside(ok))continue;
+    const [sx,sy]=robRun(x0,y0,d0,ok);if(sx===x0&&sy===y0)continue;
+    const flip=t=>t==='R'?'L':'R';
+    const cands=[build(a,flip(t1),b,t2,c),build(a,t1,b,flip(t2),c),build(a+1,t1,b,t2,c),build(Math.max(1,a-1),t1,b+1,t2,c),build(b,t1,a,t2,c),build(a,t1,b+1,t2,c),build(a,flip(t1),b,flip(t2),c),build(a,t1,Math.max(1,b-1),t2,c)];
+    const w=[];const seen=new Set([ok.join('')]);
+    for(const t of shuffle(cands)){const k=t.join('');if(seen.has(k))continue;const [ex,ey]=robRun(x0,y0,d0,t);if(ex===sx&&ey===sy)continue;seen.add(k);w.push(tokStr(t));}
+    if(w.length<3)continue;
+    const cs=36,W=N*cs;let g='';
+    for(let i=0;i<=N;i++){g+=`<line x1="${i*cs}" y1="0" x2="${i*cs}" y2="${W}"/><line x1="0" y1="${i*cs}" x2="${W}" y2="${i*cs}"/>`}
+    const cx=x0*cs+cs/2,cy=y0*cs+cs/2,ang=d0*90;
+    const svg=`<div><div class="figbox" style="padding:8px"><svg viewBox="-12 -12 ${W+24} ${W+24}" width="250" height="250" role="img" aria-label="Spielfeld mit Roboter und Stern"><g stroke="var(--line)" stroke-width="1.5">${g}</g>
+      <text x="${sx*cs+cs/2}" y="${sy*cs+cs/2+9}" text-anchor="middle" font-size="27" fill="#f2b705">★</text>
+      <g transform="translate(${cx} ${cy}) rotate(${ang})"><path d="M8 -10 L23 0 L8 10 Z" fill="var(--accent)"/><circle r="11" fill="var(--blue)"/><circle cx="4" cy="0" r="3" fill="#fff"/></g></svg></div>
+      <div class="legend">Blauer Roboter, die orange Spitze zeigt die Blickrichtung.<br>gehe = einen Schritt vorwärts · ↻ / ↺ = drehe dich um 90°</div></div>`;
+    return mk({topic:'Sterne sammeln',prompt:'Welches Programm bringt den Roboter genau zum Stern?',visual:svg,c:tokStr(ok),w:shuffle(w),
+      explain:`Fahrt mit dem Finger mit: zuerst ${a}-mal gehe, dann ${t1==='R'?'rechts':'links'} drehen, ${b}-mal gehe${two?`, dann ${t2==='R'?'rechts':'links'} drehen, ${c}-mal gehe`:''}. Achtung: <q>rechts</q> und <q>links</q> gelten aus Sicht des Roboters, nicht aus eurer Sicht.`});
+  }
+}
+
+/* ================= STATION: Programm ↔ Figur ================= */
+const SHAPES=[
+  ()=>{const k=pick([3,4,5,6,8]),L=50,a=360/k;return{ops:[['L',k,[['g',L],['r',a]]]],alts:[[['L',k,[['g',L]]],['r',a]],[['L',k-1,[['g',L],['r',a]]]],[['L',k,[['g',L],['r',a===90?60:90]]]],[['L',k,[['g',L],['r',a/2]]]],[['L',k,[['g',L],['g',L],['r',a]],['r',a]]]],
+    ex:`Der Schleifenrumpf <q>gehe, drehe ${a}°</q> wird ${k}-mal ausgeführt. Nach ${k} Drehungen hat sich die Katze einmal ganz herumgedreht (${k} · ${a}° = 360°). So entsteht ein geschlossenes ${k}-Eck.`}},
+  ()=>{const L=70;return{ops:[['L',5,[['g',L],['r',144]]]],alts:[[['L',5,[['g',L],['r',72]]]],[['L',3,[['g',L],['r',144]]]],[['L',5,[['g',L]]],['r',144]],[['L',5,[['g',L],['r',120]]]],[['L',5,[['g',L],['l',72]]]]],
+    ex:'5-mal: Strich und Drehung um 144°. 5 · 144° = 720°, also zwei volle Umdrehungen. Dadurch kreuzen sich die Linien und es entsteht ein Stern.'}},
+  ()=>{const s=pick([3,4]),w=30,h=30;return{ops:[['L',s,[['g',w],['l',90],['g',h],['r',90]]]],alts:[[['L',s,[['g',w],['r',90],['g',h],['l',90]]]],[['L',s===3?5:2,[['g',w],['l',90],['g',h],['r',90]]]],[['L',s,[['g',w],['l',90],['g',h]]],['r',90]],[['L',s,[['g',w],['l',90],['g',h],['l',90]]]]],
+    ex:`Jede Wiederholung zeichnet eine Stufe: nach vorne, links drehen, hoch, rechts drehen. Danach schaut die Katze wieder nach rechts. ${s} Wiederholungen ergeben ${s} Stufen.`}},
+  ()=>{const a=80,b=30;return{ops:[['L',2,[['g',a],['r',90],['g',b],['r',90]]]],alts:[[['L',4,[['g',a],['r',90]]]],[['L',1,[['g',a],['r',90],['g',b],['r',90]]]],[['L',2,[['g',a],['r',90],['g',b]]]],[['L',2,[['g',a],['l',90],['g',b],['r',90]]]]],
+    ex:'2-mal: lange Seite, drehen, kurze Seite, drehen. Zwei Wiederholungen ergeben vier Seiten, also ein Rechteck.'}},
+  ()=>{const L=40;return{ops:[['L',4,[['L',4,[['g',L],['r',90]]],['r',90]]]],alts:[[['L',4,[['g',L],['r',90]]]],[['L',3,[['L',4,[['g',L],['r',90]]],['r',90]]]],[['L',4,[['L',3,[['g',L],['r',90]]],['r',90]]]],[['L',4,[['L',4,[['g',L],['r',90]]],['r',45]]]]],
+    ex:'Verschachtelte Schleife: Die innere Schleife zeichnet ein Quadrat. Die äußere wiederholt das 4-mal und dreht dazwischen um 90°. So entstehen vier Quadrate um den Startpunkt, also ein Fenster.'}},
+  ()=>{const k=pick([6,8]),k2=k===6?8:6;return{ops:[['L',k,[['L',4,[['g',40],['r',90]]],['r',360/k]]]],alts:[[['L',k2,[['L',4,[['g',40],['r',90]]],['r',360/k2]]]],[['L',k,[['L',3,[['g',40],['r',120]]],['r',360/k]]]],[['L',4,[['g',40],['r',90]]]],[['L',k,[['L',4,[['g',40],['r',90]]]]],['r',360/k]]],
+    ex:`Die innere Schleife zeichnet ein Quadrat, die äußere wiederholt das ${k}-mal und dreht jedes Mal um ${360/k}° weiter (${k} · ${360/k}° = 360°). So entsteht eine Blüte aus ${k} Quadraten.`}},
+  ()=>{const k=pick([3,4]),L=30;return{ops:[['L',k,[['l',45],['g',L],['r',90],['g',L],['l',45]]]],alts:[[['L',k===3?5:2,[['l',45],['g',L],['r',90],['g',L],['l',45]]]],[['L',k,[['l',45],['g',L],['r',90],['g',L]]]],[['L',k,[['r',45],['g',L],['l',90],['g',L],['r',45]]]],[['L',k,[['l',45],['g',L],['r',90],['g',L]]],['l',45]]],
+    ex:`Jede Wiederholung zeichnet eine Zacke: schräg hoch, schräg runter, wieder geradeaus ausrichten. ${k} Wiederholungen ergeben ${k} Zacken.`}}
+];
+const FALLBACK=[[['g',60]],[['L',4,[['g',50],['r',90]]]],[['L',3,[['g',50],['r',120]]]],[['L',6,[['g',50],['r',60]]]],[['L',2,[['g',60],['r',90]]]]];
+function altSet(ops,alts){const kc=key(sim(ops)),seen=new Set([kc]),out=[];
+  for(const a of shuffle(alts).concat(shuffle(FALLBACK))){const s=sim(a);if(!s.length)continue;const k=key(s);if(seen.has(k))continue;seen.add(k);out.push(a);if(out.length>=3)break}return out}
+function genFig(){const sh=pick(SHAPES)(),alts=altSet(sh.ops,sh.alts);
+  if(Math.random()<.5)return mk({topic:'Programm lesen',prompt:'Welche Figur zeichnet die Katze? Sie startet am orangen Punkt und schaut zuerst nach rechts.',visual:prog(sh.ops),
+    c:fig(sim(sh.ops)),w:alts.map(a=>fig(sim(a))),explain:sh.ex,layout:'fig'});
+  return mk({topic:'Figur → Programm',prompt:'Welches Programm zeichnet diese Figur? Die Katze startet am orangen Punkt und schaut zuerst nach rechts.',visual:fig(sim(sh.ops),170),
+    c:prog(sh.ops),w:alts.map(a=>prog(a)),explain:sh.ex,layout:'code'})}
+
+/* ================= STATION: Fehler finden ================= */
+const BUGS={out:'Die letzte Drehung steht außerhalb der Schleife.',cnt:'Die Schleife wird zu selten wiederholt.',ang:'Der Drehwinkel ist falsch.',inf:'Die Schleife hört nie auf.',pen:'Der Stift ist nicht eingeschaltet.'};
+function genBug(){
+  const base=pick([
+    ()=>{const k=pick([3,4,5,6]),a=360/k;return{k,body:[['g',50],['r',a]],name:`ein ${k}-Eck`,ang:true,a,a2:a===90?60:90}},
+    ()=>({k:5,body:[['g',70],['r',144]],name:'einen Stern',ang:true,a:144,a2:72}),
+    ()=>({k:2,body:[['g',80],['r',90],['g',30],['r',90]],name:'ein Rechteck',ang:false}),
+    ()=>{const k=pick([3,4]);return{k,body:[['g',30],['l',90],['g',30],['r',90]],name:`eine Treppe mit ${k} Stufen`,ang:false}}
+  ])();
+  const ok=[['L',base.k,base.body]],types=['out','cnt','inf','pen'].concat(base.ang?['ang']:[]),bug=pick(types);
+  let bad=ok,pen=true,k2=base.k>2?base.k-1:1;
+  if(bug==='out')bad=[['L',base.k,base.body.slice(0,-1)],base.body[base.body.length-1]];
+  if(bug==='cnt')bad=[['L',k2,base.body]];
+  if(bug==='ang')bad=[['L',base.k,[['g',base.body[0][1]],['r',base.a2]]]];
+  if(bug==='inf')bad=[['F',base.body]];
+  if(bug==='pen')pen=false;
+  const vis=`<div class="duo"><div><div class="cap">So soll es aussehen</div>${fig(sim(ok))}</div><div><div class="cap">Programm von Mo</div>${prog(bad,pen)}</div></div>`;
+  const real=pen?fig(sim(bad),110):fig([],110);
+  const EX={out:`Alles, was bei jeder Seite passieren soll, gehört in den Schleifenrumpf: zeichnen <b>und</b> drehen. Steht die Drehung unter der Schleife, wird sie nur einmal ganz am Ende ausgeführt.`,
+    cnt:`Für ${base.name} braucht man ${base.k} Wiederholungen, im Programm stehen nur ${k2}.`,
+    ang:base.ang?`Die Katze muss sich jedes Mal um ${base.a}° drehen, im Programm stehen ${base.a2}°.`:'',
+    inf:`Die Figur sieht zwar richtig aus, aber <q>wiederhole fortlaufend</q> endet nie. Das Programm ist also nie fertig und verletzt die Endlichkeit. Richtig wäre <q>wiederhole ${base.k} mal</q>.`,
+    pen:'Ohne <q>schalte Stift ein</q> bewegt sich die Katze zwar, hinterlässt aber keine Linie.'};
+  return mk({topic:'Fehler finden',prompt:`Mo möchte, dass die Katze ${base.name} zeichnet. Was ist der Fehler in seinem Programm?`,visual:vis,c:BUGS[bug],
+    w:shuffle(Object.keys(BUGS).filter(x=>x!==bug&&(x!=='ang'||base.ang)).map(x=>BUGS[x])),
+    explain:`${EX[bug]}<div class="ans"><span>Mos Programm zeichnet:</span>${real}</div>`});
+}
+
+/* ================= STATION: Wie oft? ================= */
+function genCnt(){const t=rnd(0,5);
+  if(t===0){const a=rnd(3,6),b=rnd(2,4);const ans=a*b;
+    return mk({topic:'Wie oft?',prompt:`Wie oft wird der Block <q>gehe 20 er Schritt</q> insgesamt ausgeführt?`,visual:ST([PEN,LOOP(a,[LOOP(b,[go(20),tr(90)])])]),c:ans,w:numW(ans,[a+b,a,b,ans+1]),
+      explain:`Die innere Schleife führt <q>gehe</q> ${b}-mal aus. Die äußere Schleife wiederholt das ${a}-mal: ${a} · ${b} = ${ans}.`})}
+  if(t===1){const a=rnd(3,6),b=rnd(3,5);
+    return mk({topic:'Wie oft?',prompt:`Wie oft wird der Block <q>drehe dich ↻ um 45 Grad</q> ausgeführt?`,visual:ST([PEN,LOOP(a,[LOOP(b,[go(30),tr(90)]),tr(45)])]),c:a,w:numW(a,[a*b,b,a+b]),
+      explain:`<q>drehe dich um 45 Grad</q> steht in der äußeren Schleife, aber nicht in der inneren. Er wird also nur ${a}-mal ausgeführt. Die 90°-Drehung dagegen ${a} · ${b} = ${a*b}-mal.`})}
+  if(t===2){const a=rnd(3,8);
+    return mk({topic:'Wie oft?',prompt:'Wie oft wird ein <q>gehe … er Schritt</q>-Block insgesamt ausgeführt?',visual:ST([PEN,LOOP(a,[go(10)]),go(50)]),c:a+1,w:numW(a+1,[a,2,a+2]),
+      explain:`In der Schleife ${a}-mal, danach steht noch ein einzelner <q>gehe</q>-Block unter der Schleife: ${a} + 1 = ${a+1}.`})}
+  if(t===3){const s=pick([10,15,20,30,45,60]);
+    return mk({topic:'Eieruhr',prompt:`Eieruhr: Die Nutzerin gibt <b>${s}</b> ein. Wie oft wird <q>warte 1 Sekunden</q> ausgeführt?`,visual:ST([ASK('Wie viele Sekunden?'),SET('zeit',ANS),CB('ctl',`wiederhole ${ANS} mal`,[WAIT(1),CHG('zeit',-1),SAYV('zeit')]),SAY('Fertig!')]),c:s,w:numW(s,[s-1,s+1,1]),
+      explain:`Die Anzahl der Wiederholungen steht in der Variablen Antwort, hier ${s}. Beim Programmieren weiß man noch nicht, welche Zahl eingegeben wird. Genau deshalb braucht man hier eine Schleife.`})}
+  if(t===4){const a=rnd(2,5),b=rnd(2,5);
+    return mk({topic:'Wie oft?',prompt:'Wie oft wird ein <q>gehe … er Schritt</q>-Block insgesamt ausgeführt?',visual:ST([PEN,LOOP(a,[go(20)]),tr(90),LOOP(b,[go(20)])]),c:a+b,w:numW(a+b,[a*b,a,b]),
+      explain:`Die beiden Schleifen stehen <b>nacheinander</b>, nicht ineinander: ${a} + ${b} = ${a+b}.`})}
+  return mk({topic:'Wie oft?',prompt:'Wie oft wird <q>gehe 10 er Schritt</q> ausgeführt?',visual:ST([FOREVER([go(10),B('mo','pralle vom Rand ab')])]),
+    c:'Immer weiter, bis jemand auf Stopp klickt',w:['10-mal','1-mal','Gar nicht'],
+    explain:'<q>wiederhole fortlaufend</q> ist eine Endlosschleife. Für ein Spiel ist das sinnvoll, ein Algorithmus, der ein Ergebnis liefern soll, muss aber enden.'})}
+
+/* ================= STATION: Welchen Wert hat die Variable? ================= */
+function genVal(){const t=rnd(0,5),P='Welche Zahl sagt die Katze am Ende?';
+  if(t===0){const a=rnd(2,10),b=pick([1,2,3,5]),c=pick([-1,-2,3,4]),ans=a+b+c;
+    return mk({topic:'Variablen',prompt:P,visual:ST([SET('punkte',IN(a)),CHG('punkte',b),CHG('punkte',c),SAYV('punkte')]),c:ans,w:numW(ans,[a,a+b,c,b+c]),
+      explain:`punkte startet mit ${a}. <q>ändere um</q> rechnet zum alten Wert dazu: ${a} ${b<0?'−':'+'} ${Math.abs(b)} ${c<0?'−':'+'} ${Math.abs(c)} = ${ans}.`})}
+  if(t===1){const k=rnd(3,8),p=pick([2,5,10]),ans=k*p;
+    return mk({topic:'Variablen',prompt:P,visual:ST([SET('punkte',IN(0)),LOOP(k,[CHG('punkte',p)]),SAYV('punkte')]),c:ans,w:numW(ans,[p,k,k+p]),
+      explain:`Die Schleife läuft ${k}-mal, jedes Mal kommen ${p} dazu: ${k} · ${p} = ${ans}.`})}
+  if(t===2){const a=rnd(2,9),b=rnd(2,9);if(a===b)return genVal();
+    return mk({topic:'Variablen',prompt:P,visual:ST([SET('leben',IN(a)),SET('leben',IN(b)),SAYV('leben')]),c:b,w:numW(b,[a,a+b,Math.abs(a-b)]),
+      explain:`<q>setze auf</q> überschreibt den alten Wert. Der Wert ${a} ist danach weg, leben hat den Wert ${b}.`})}
+  if(t===3){const s=pick([10,20,30,60]),k=rnd(2,5),ans=s-k;
+    return mk({topic:'Eieruhr',prompt:`Die Nutzerin gibt <b>${s}</b> ein. ${P}`,visual:ST([ASK('Wie viele Sekunden?'),SET('zeit',ANS),LOOP(k,[WAIT(1),CHG('zeit',-1)]),SAYV('zeit')]),c:ans,w:numW(ans,[s,k,s+k]),
+      explain:`zeit startet mit der Antwort ${s}. Die Schleife zieht ${k}-mal 1 ab: ${s} − ${k} = ${ans}.`})}
+  if(t===4){const x=rnd(2,9),y=rnd(2,9),ans=x+y;
+    return mk({topic:'Variablen',prompt:'Welche Zahl sagt die Katze am Ende?',visual:ST([SET('zahl1',IN(x)),SET('zahl2',IN(y)),SET('zahl1',REP('+',VR('zahl1'),VR('zahl2'))),SAYV('zahl1')]),c:ans,w:numW(ans,[x,y,2*x]),
+      explain:`Zuerst wird rechts gerechnet: ${x} + ${y} = ${ans}. Dieses Ergebnis wird dann in zahl1 gespeichert und überschreibt die ${x}.`})}
+  const g=pick([10,15,20]),pr=pick([2,3]),k=rnd(2,4),ans=g-k*pr;
+  return mk({topic:'Mensakarte',prompt:`Auf der Mensakarte sind ${g} €. Jedes Brötchen kostet ${pr} €. ${P}`,visual:ST([SET('guthaben',IN(g)),LOOP(k,[CHG('guthaben',-pr)]),SAYV('guthaben')]),c:ans,w:numW(ans,[g-pr,k*pr,g-k]),
+    explain:`${k} Brötchen zu je ${pr} €: ${g} − ${k} · ${pr} = ${ans}.`})}
+
+/* ================= STATION: Variablen verstehen ================= */
+const VARV=[
+  {p:'Was ist eine Variable in der Informatik?',c:'Ein Speicherplatz mit Namen, dessen Wert sich während des Programms ändern kann',w:['Eine Unbekannte, die man durch Lösen einer Gleichung bestimmt','Ein Block, der das Programm startet','Ein Befehl, der etwas wiederholt'],
+    e:'In Mathe ist eine Variable oft eine Unbekannte mit festem Wert. In der Informatik merkt sich das Programm damit einen Wert, der sich ändern darf, z. B. den Punktestand.'},
+  {p:'Welcher Variablenname passt am besten für den Punktestand?',c:VR('punktestand'),w:[VR('x'),VR('p'),VR('variable1')],layout:'code',
+    e:'Ein Variablenname soll aussagekräftig sein: Man liest sofort, was gespeichert ist. Bei x oder p weiß das später niemand mehr.'},
+  {p:'Was bewirkt dieser Block?',v:ST([CHG('punktestand',1)],false),c:'Der Wert von punktestand wird um 1 größer',w:['punktestand wird auf 1 gesetzt','Die Katze geht 1 Schritt','Eine neue Variable wird angelegt'],
+    e:'<q>ändere … um 1</q> rechnet zum alten Wert 1 dazu. Bei 5 Punkten sind es danach 6.'},
+  {p:'Warum steht der Block <q>setze punktestand auf 0</q> direkt unter <q>Wenn ⚑ angeklickt wird</q>?',v:ST([SET('punktestand',IN(0)),FOREVER([B('lk','…')])]),c:'Damit jedes neue Spiel bei 0 Punkten beginnt',w:['Damit die Variable überhaupt angelegt wird','Damit das Spiel schneller startet','Weil man sonst keine Punkte bekommen kann'],
+    e:'Scratch merkt sich den letzten Wert. Ohne Zurücksetzen würde das neue Spiel beim alten Punktestand weiterzählen.'},
+  {p:'Wo speichert Scratch, was die Nutzerin bei <q>frage … und warte</q> eintippt?',c:chip(ANS),w:[chip(SET('punkte',IN(0))),chip(SAY('Hallo!')),chip(B('sen','frage '+IN('Wie heißt du?')+' und warte'))],layout:'code',
+    e:'Die Eingabe landet im Block Antwort (Fühlen). Man kann ihn überall einsetzen, z. B. in <q>wiederhole (Antwort) mal</q>.'},
+  {p:'Ein Stern soll beliebig viele Zacken haben. Welcher Drehwinkel ist richtig?',c:chip(REP('/',IN(360),VR('zacken'))),w:[chip(REP('/',VR('zacken'),IN(360))),chip(REP('-',IN(360),VR('zacken'))),chip(REP('*',IN(360),VR('zacken')))],layout:'code',
+    e:'Bei 5 Zacken sind es 360° : 5 = 72°. Allgemein: 360 / zacken. So hat sich die Katze am Ende einmal ganz herumgedreht.'},
+  ()=>{const k=pick([4,6,8,9,10,12]),ans=360/k;return{p:`Die Variable zacken hat den Wert ${k}. Um wie viel Grad dreht sich die Katze jedes Mal?`,v:ST([B('mo',`drehe dich ↻ um ${REP('/',IN(360),VR('zacken'))} Grad`)],false),c:ans+'°',w:numW(ans,[k,360-k,180/k,ans*2]).map(x=>x+'°'),
+    e:`360 : ${k} = ${ans}. Nach ${k} Drehungen um ${ans}° hat sich die Katze genau einmal herumgedreht.`}},
+  {p:'Welchen Vorteil hat <q>wiederhole (zacken) mal</q> gegenüber <q>wiederhole (5) mal</q>?',c:'Das Programm funktioniert für jede Zackenanzahl',w:['Das Programm wird kürzer','Die Katze zeichnet schneller','Man braucht keinen Stift mehr'],
+    e:'Mit der Variablen wird das Programm allgemeingültig: Ein Programm für alle Sterne statt für einen einzigen.'},
+  {p:'Was ist der Unterschied zwischen <q>setze … auf</q> und <q>ändere … um</q>?',c:'setze überschreibt den Wert, ändere rechnet zum alten Wert dazu',w:['Beide machen genau dasselbe','ändere überschreibt, setze rechnet dazu','setze geht nur mit Zahlen, ändere nur mit Text'],
+    e:'setze punkte auf 3 → punkte ist 3, egal was vorher war. ändere punkte um 3 → der alte Wert wird um 3 größer.'}
+];
+function genVarv(){const o=draw('varv',VARV);return mk({topic:'Variablen verstehen',prompt:o.p,visual:o.v,c:o.c,w:o.w,explain:o.e,layout:o.layout})}
+
+/* ================= STATION: Was sagt die Katze? ================= */
+function genSay(){const t=rnd(0,5),NIX='Gar nichts';
+  if(t===0){const lim=pick([12,14]),age=pick([lim-1,lim,lim+1,rnd(5,40)]),y='Kinderticket: 6 €',n='Normales Ticket: 10 €',c=age<lim?y:n;
+    return mk({topic:'Kinokasse',prompt:`Die Person gibt <b>${age}</b> ein. Was sagt die Katze?`,visual:ST([ASK('Wie alt bist du?'),IF(BOOL('<',ANS,IN(lim)),[SAY(y)],[SAY(n)])]),
+      c:Q(c),w:[Q(c===y?n:y),NIX,`${Q(y)} und ${Q(n)}`],
+      explain:`${age} &lt; ${lim} ist <b>${age<lim?'wahr':'falsch'}</b>, also wird der ${age<lim?'dann':'sonst'}-Teil ausgeführt.${age===lim?` Achtung Grenzwert: ${lim} ist <b>nicht</b> kleiner als ${lim}.`:''}`})}
+  if(t===1){const age=pick([13,14,30,64,65,70,8]),k='Kinder: 6 €',s='Senioren: 7 €',e='Erwachsene: 10 €',c=age<14?k:age>64?s:e;
+    return mk({topic:'Kinokasse',prompt:`Die Person gibt <b>${age}</b> ein. Was sagt die Katze?`,visual:ST([ASK('Wie alt bist du?'),IF(BOOL('<',ANS,IN(14)),[SAY(k)],[IF(BOOL('>',ANS,IN(64)),[SAY(s)],[SAY(e)])])]),
+      c:Q(c),w:shuffle([k,s,e].filter(x=>x!==c).map(Q)).concat([NIX]),
+      explain:`Zuerst wird ${age} &lt; 14 geprüft: ${age<14?'wahr, also Kinderticket. Die zweite Bedingung wird gar nicht mehr geprüft.':`falsch, also geht es im sonst-Teil weiter. Dort: ${age} &gt; 64 ist ${age>64?'wahr':'falsch'}.`}`})}
+  if(t===2){const T=pick([24,25,26,30,18]),y='Ab ins Freibad!',n='Lieber ins Kino.',c=T>25?y:n;
+    return mk({topic:'Wetter',prompt:`Die Nutzerin gibt <b>${T}</b> ein. Was sagt die Katze?`,visual:ST([ASK('Wie viel Grad sind es heute?'),IF(BOOL('>',ANS,IN(25)),[SAY(y)],[SAY(n)])]),
+      c:Q(c),w:[Q(c===y?n:y),NIX,`${Q(y)} und ${Q(n)}`],explain:`${T} &gt; 25 ist <b>${T>25?'wahr':'falsch'}</b>.${T===25?' 25 ist nicht größer als 25!':''}`})}
+  if(t===3){const p=pick([9,10,5,12]),l='Level geschafft!',w="Weiter geht's!",c=p>9?`${Q(l)}, danach ${Q(w)}`:`Nur ${Q(w)}`;
+    return mk({topic:'Spiel',prompt:`Was sagt die Katze?`,visual:ST([SET('punkte',IN(p)),IF(BOOL('>',VR('punkte'),IN(9)),[SAY2(l)]),SAY(w)]),
+      c,w:[`${Q(l)}, danach ${Q(w)}`,`Nur ${Q(w)}`,`Nur ${Q(l)}`,NIX].filter(x=>x!==c),
+      explain:`Ohne sonst-Teil wird der dann-Teil einfach übersprungen, wenn die Bedingung falsch ist. <q>${w}</q> steht <b>unter</b> dem falls-Block und wird immer gesagt. Hier: ${p} &gt; 9 ist ${p>9?'wahr':'falsch'}.`})}
+  if(t===4){const a=pick([19,20,21,5,80]),y='Bitte aufladen!',n='Alles gut.',c=a<20?y:n;
+    return mk({topic:'Handy-Akku',prompt:'Was sagt die Katze?',visual:ST([SET('akku',IN(a)),IF(BOOL('<',VR('akku'),IN(20)),[SAY(y)],[SAY(n)])]),
+      c:Q(c),w:[Q(c===y?n:y),NIX,`${Q(y)} und ${Q(n)}`],explain:`${a} &lt; 20 ist <b>${a<20?'wahr':'falsch'}</b>.${a===20?' 20 ist nicht kleiner als 20.':''}`})}
+  const inp=pick(['geheim','gehiem','1234']),y='Willkommen!',n='Falsches Passwort.',c=inp==='geheim'?y:n;
+  return mk({topic:'Login',prompt:`Die Nutzerin tippt <b>${inp}</b> ein. Was sagt die Katze?`,visual:ST([ASK('Passwort?'),IF(BOOL('=',ANS,IN('geheim')),[SAY(y)],[SAY(n)])]),
+    c:Q(c),w:[Q(c===y?n:y),NIX,`${Q(y)} und ${Q(n)}`],explain:inp==='geheim'?'Die Eingabe stimmt genau mit <q>geheim</q> überein, also dann-Teil.':`<q>${inp}</q> ist nicht dasselbe wie <q>geheim</q>. Schon ein vertauschter Buchstabe macht die Bedingung falsch.`})}
+
+/* ================= STATION: Die richtige Bedingung ================= */
+function genCond(){const t=rnd(0,6),V=VR;
+  if(t===0){const N=pick([12,16,18]);return mk({topic:'Bedingung finden',prompt:`Der Film ist ab ${N} Jahren freigegeben. Welche Bedingung prüft, ob man ihn sehen darf?`,
+    c:BOOL('>',V('alter'),IN(N-1)),w:[BOOL('>',V('alter'),IN(N)),BOOL('<',V('alter'),IN(N)),BOOL('=',V('alter'),IN(N))],layout:'code',
+    explain:`<q>Ab ${N}</q> heißt: ${N} gehört dazu. Scratch hat nur &lt;, &gt; und =. Bei ganzen Zahlen gilt: alter &gt; ${N-1}. Testet den Grenzwert: Mit alter &gt; ${N} dürfte eine ${N}-jährige Person nicht rein.`})}
+  if(t===1){const N=pick([4,6]);return mk({topic:'Bedingung finden',prompt:`Kinder unter ${N} Jahren fahren kostenlos Bus. Welche Bedingung passt?`,
+    c:BOOL('<',V('alter'),IN(N)),w:[BOOL('<',V('alter'),IN(N-1)),BOOL('>',V('alter'),IN(N)),BOOL('=',V('alter'),IN(N))],layout:'code',
+    explain:`<q>Unter ${N}</q> heißt: ${N} gehört nicht mehr dazu. Also alter &lt; ${N}. Grenzwert-Test: Ein ${N-1}-jähriges Kind fährt kostenlos, ein ${N}-jähriges nicht.`})}
+  if(t===2){const N=pick([3,5]);return mk({topic:'Bedingung finden',prompt:`Bei mehr als ${N} falschen Versuchen wird das Konto gesperrt. Welche Bedingung passt zum Sperren?`,
+    c:BOOL('>',V('fehlversuche'),IN(N)),w:[BOOL('>',V('fehlversuche'),IN(N-1)),BOOL('<',V('fehlversuche'),IN(N)),BOOL('=',V('fehlversuche'),IN(N))],layout:'code',
+    explain:`<q>Mehr als ${N}</q>: Bei genau ${N} Fehlversuchen ist noch alles in Ordnung, erst ab ${N+1} wird gesperrt. Also fehlversuche &gt; ${N}.`})}
+  if(t===3){const N=pick([8,10,12]);return mk({topic:'Bedingung finden',prompt:`Ein Passwort muss mindestens ${N} Zeichen lang sein. Welche Bedingung prüft, ob es lang genug ist?`,
+    c:BOOL('>',V('zeichenanzahl'),IN(N-1)),w:[BOOL('>',V('zeichenanzahl'),IN(N)),BOOL('<',V('zeichenanzahl'),IN(N)),BOOL('=',V('zeichenanzahl'),IN(N))],layout:'code',
+    explain:`<q>Mindestens ${N}</q> heißt: ${N} Zeichen reichen schon. Also zeichenanzahl &gt; ${N-1}. Mit &gt; ${N} würde ein Passwort mit genau ${N} Zeichen fälschlich abgelehnt.`})}
+  if(t===4){const N=pick([6,8]);return mk({topic:'Bedingung finden',prompt:`In den Aufzug dürfen höchstens ${N} Personen. Wann soll das Programm warnen?`,
+    c:BOOL('>',V('personen'),IN(N)),w:[BOOL('>',V('personen'),IN(N-1)),BOOL('<',V('personen'),IN(N)),BOOL('=',V('personen'),IN(N))],layout:'code',
+    explain:`Mit genau ${N} Personen ist alles in Ordnung. Erst ab ${N+1} ist der Aufzug überladen, also personen &gt; ${N}.`})}
+  if(t===5){const A=(o1,a,o2,b,j)=>BOOLX(`${BOOL(o1,V('alter'),IN(a))} ${j} ${BOOL(o2,V('alter'),IN(b))}`);
+    return mk({topic:'oder / und',prompt:'Freier Eintritt für Kinder unter 6 Jahren und für Personen ab 65 Jahren. Welche Bedingung passt?',
+      c:A('<',6,'>',64,'oder'),w:[A('<',6,'>',64,'und'),A('<',6,'>',65,'oder'),A('>',6,'<',64,'oder')],layout:'code',
+      explain:'Niemand ist gleichzeitig unter 6 und über 64. Mit <q>und</q> wäre die Bedingung nie wahr. Es reicht, wenn eine der beiden Bedingungen stimmt, also <q>oder</q>. Ab 65 heißt alter &gt; 64.'})}
+  const A=j=>BOOLX(`${BOOL('>',V('punkte'),IN(99))} ${j} ${BOOL('>',V('zeit'),IN(0))}`);
+  return mk({topic:'oder / und',prompt:'Den Bonus gibt es nur, wenn man mindestens 100 Punkte hat <b>und</b> die Zeit noch nicht abgelaufen ist. Welche Bedingung passt?',
+    c:A('und'),w:[A('oder'),BOOLX(`${BOOL('>',V('punkte'),IN(100))} und ${BOOL('>',V('zeit'),IN(0))}`),BOOLX(`${BOOL('<',V('punkte'),IN(100))} und ${BOOL('>',V('zeit'),IN(0))}`)],layout:'code',
+    explain:'Beide Bedingungen müssen gleichzeitig erfüllt sein, also <q>und</q>. <q>Mindestens 100</q> heißt punkte &gt; 99.'})}
+
+/* ================= STATION: Welche Schleife passt? ================= */
+const C_N=k=>chip(B('ctl',`wiederhole ${IN(k)} mal`)),C_A=chip(B('ctl',`wiederhole ${ANS} mal`)),C_F=chip(B('ctl','wiederhole fortlaufend'));
+const C_U=c=>chip(B('ctl',`wiederhole bis ${c}`)),C_IF=c=>chip(B('ctl',`falls ${c}, dann`));
+const PW=BOOL('=',ANS,IN('geheim'));
+const LOOPK=[
+  {p:'Eieruhr: Die Nutzerin gibt ein, wie viele Sekunden heruntergezählt werden sollen. Welcher Block passt?',c:C_A,w:[C_N(10),C_F,C_IF(BOOL('>',ANS,IN(0)))],layout:'code',
+    e:'Wie oft wiederholt wird, steht erst fest, wenn das Programm läuft. Deshalb kommt die Antwort in die Zählschleife.'},
+  {p:'Login: Das Programm fragt so lange nach dem Passwort, bis es richtig ist. Welcher Block passt?',c:C_U(PW),w:[C_N(3),C_F,C_IF(PW)],layout:'code',
+    e:'Wie viele Versuche jemand braucht, weiß niemand vorher. <q>wiederhole bis</q> prüft vor jedem Durchlauf die Bedingung und hört auf, sobald sie wahr ist.'},
+  {p:'Die Katze soll ein Quadrat zeichnen. Welcher Block passt?',c:C_N(4),w:[C_N(90),C_F,C_U(RAND)],layout:'code',
+    e:'Ein Quadrat hat immer 4 Seiten. Die Anzahl steht also schon beim Programmieren fest: Zählschleife.'},
+  {p:'Eine Spielfigur soll während des ganzen Spiels auf die Pfeiltasten reagieren. Welcher Block passt?',c:C_F,w:[C_N(4),C_U(PW),C_IF(RAND)],layout:'code',
+    e:'Solange das Spiel läuft, muss immer wieder geprüft werden, ob eine Taste gedrückt ist. Das Spiel endet mit dem Stopp-Schild.'},
+  {p:'Die Katze läuft geradeaus, bis sie den Rand berührt. Welcher Block passt?',c:C_U(RAND),w:[C_N(10),C_F,C_IF(RAND)],layout:'code',
+    e:'Wie viele Schritte es bis zum Rand sind, hängt davon ab, wo die Katze steht. Also eine Schleife mit Bedingung. <q>falls</q> wäre keine Schleife, es würde nur einmal geprüft.'},
+  {p:'Zahlenraten: Der Spieler rät so lange, bis er die geheime Zahl getroffen hat. Welcher Block passt?',c:C_U(BOOL('=',ANS,VR('zahl'))),w:[C_N(10),C_F,C_IF(BOOL('=',ANS,VR('zahl')))],layout:'code',
+    e:'Manche treffen beim ersten Versuch, manche brauchen zehn. Die Schleife endet, sobald Antwort = zahl wahr ist.'},
+  {p:'Eieruhr-Programm: Warum kann man es ohne Schleife gar nicht schreiben?',c:'Weil beim Programmieren noch nicht feststeht, wie viele Sekunden eingegeben werden',w:['Weil das Programm sonst zu viele Blöcke hätte','Weil man Variablen nur in Schleifen benutzen darf','Weil <q>warte 1 Sekunden</q> nur in Schleifen funktioniert'],
+    e:'Weniger Blöcke ist nur ein Nebeneffekt. Der eigentliche Grund: Die Anzahl der Wiederholungen ergibt sich erst beim Ausführen. Ohne Schleife müsste man für jede mögliche Eingabe ein eigenes Programm schreiben.'},
+  {p:'Was ist der Unterschied zwischen <q>wiederhole 10 mal</q> und <q>wiederhole bis …</q>?',c:'Bei der Zählschleife steht die Anzahl fest, bei <q>wiederhole bis</q> entscheidet eine Bedingung',w:['Es gibt keinen Unterschied','<q>wiederhole bis</q> läuft immer unendlich lange','Die Zählschleife hat eine Bedingung, <q>wiederhole bis</q> eine Zahl'],
+    e:'Zählschleife: Anzahl bekannt (Quadrat, Eieruhr mit Eingabe). <q>wiederhole bis</q>: Anzahl unbekannt, Abbruch durch Bedingung (Login, Rand).'},
+  {p:'Login mit höchstens 3 Versuchen: Die Schleife soll aufhören, wenn das Passwort richtig ist <b>oder</b> 3 Versuche verbraucht sind. Welcher Block passt?',
+    c:C_U(BOOLX(`${PW} oder ${BOOL('=',VR('versuche'),IN(3))}`)),w:[C_N(3),C_U(PW),C_F],layout:'code',
+    e:'Mit <q>wiederhole 3 mal</q> würde man auch nach richtigem Passwort weiter gefragt. Mit nur <q>bis Antwort = geheim</q> gäbe es unendlich viele Versuche. Beide Abbruchgründe müssen in die Bedingung.'},
+  {p:'Die Katze berührt schon zu Beginn den Rand. Wie oft wird <q>gehe 10 er Schritt</q> ausgeführt?',v:ST([UNTIL(RAND,[go(10)])],false),c:'Gar nicht',w:['1-mal','10-mal','Unendlich oft'],
+    e:'<q>wiederhole bis</q> prüft die Bedingung <b>vor</b> jedem Durchlauf. Ist sie schon am Anfang wahr, wird der Schleifenrumpf kein einziges Mal ausgeführt.'}
+];
+function genLoopk(){const o=draw('loopk',LOOPK);return mk({topic:'Welche Schleife?',prompt:o.p,visual:o.v,c:o.c,w:o.w,explain:o.e,layout:o.layout})}
+
+/* ================= NEUE SITUATIONEN (Transfer vom Aufzug) ================= */
+const HATK=k=>`<div class="b ev hat">Wenn Taste ${DD(k)} gedrückt wird</div>`;
+const GAP=`<div class="b gap">?</div>`;
+const GAPB=`<span class="bool gapb">?</span>`;
+const SIT=[
+  ()=>{const m=pick([40,50,60]);return{name:'Parkhaus',v:'freiePlaetze',min:0,max:m,start:m,
+    intro:`Ein Parkhaus hat ${m} Plätze. Die Anzeige an der Einfahrt zeigt, wie viele Plätze noch frei sind.`,
+    inc:{key:'a',lab:'Ein Auto fährt hinaus'},dec:{key:'e',lab:'Ein Auto fährt hinein'},
+    when:'wenn ein Auto hinein- oder hinausfährt',startEx:`Morgens ist das Parkhaus leer, also sind alle ${m} Plätze frei.`,bad:['parkhaus','auto','x']}},
+  ()=>({name:'Riesenrad',v:'personen',min:0,max:6,start:0,
+    intro:'In eine Gondel des Riesenrads passen höchstens 6 Personen. Ein Display am Einstieg zeigt, wie viele Personen gerade in der Gondel sitzen.',
+    inc:{key:'e',lab:'Eine Person steigt ein'},dec:{key:'a',lab:'Eine Person steigt aus'},
+    when:'wenn eine Person ein- oder aussteigt',startEx:'Zu Beginn ist die Gondel leer.',bad:['gondel','riesenrad','p']}),
+  ()=>({name:'Schulbibliothek',v:'buecher',min:0,max:5,start:0,
+    intro:'In der Schulbibliothek darf jede Person höchstens 5 Bücher gleichzeitig ausleihen. Das Programm zeigt, wie viele Bücher jemand gerade ausgeliehen hat.',
+    inc:{key:'l',lab:'Ein Buch wird ausgeliehen'},dec:{key:'r',lab:'Ein Buch wird zurückgegeben'},
+    when:'wenn ein Buch ausgeliehen oder zurückgegeben wird',startEx:'Ein neuer Ausweis hat noch kein Buch ausgeliehen.',bad:['bibliothek','b','ausweis']}),
+  ()=>({name:'Bluetooth-Box',v:'lautstaerke',min:0,max:10,start:5,
+    intro:'Eine Bluetooth-Box hat die Lautstärkestufen 0 bis 10. Beim Einschalten steht sie auf Stufe 5.',
+    inc:{key:'Pfeil nach oben',sym:'↑',lab:'lauter'},dec:{key:'Pfeil nach unten',sym:'↓',lab:'leiser'},
+    when:'wenn jemand lauter oder leiser stellt',startEx:'Laut Text startet die Box auf Stufe 5.',bad:['box','musik','l'],input:'Welche Lautstärke (0 bis 10)?'}),
+  ()=>({name:'Thermostat',v:'temperatur',min:16,max:26,start:20,
+    intro:'Das Thermostat im Klassenraum lässt sich von 16 °C bis 26 °C einstellen. Nach dem Einschalten steht es auf 20 °C.',
+    inc:{key:'Pfeil nach oben',sym:'↑',lab:'wärmer'},dec:{key:'Pfeil nach unten',sym:'↓',lab:'kälter'},
+    when:'wenn jemand wärmer oder kälter stellt',startEx:'Laut Text steht das Thermostat zu Beginn auf 20 °C.',bad:['heizung','grad','t'],input:'Welche Temperatur möchtest du?'}),
+  ()=>({name:'Hotel-Aufzug',v:'stockwerk',min:-2,max:5,start:0,
+    intro:'Ein Hotel hat zwei Tiefgaragen-Etagen (−1 und −2), ein Erdgeschoss (0) und fünf Obergeschosse (1 bis 5).',
+    inc:{key:'Pfeil nach oben',sym:'↑',lab:'eine Etage hoch'},dec:{key:'Pfeil nach unten',sym:'↓',lab:'eine Etage runter'},
+    when:'wenn der Aufzug eine Etage hoch- oder runterfährt',startEx:'Der Aufzug wartet im Erdgeschoss, also auf Stockwerk 0.',bad:['aufzug','hotel','s'],input:'In welches Stockwerk möchtest du?',pos:{base:-40,step:40}}),
+  ()=>({name:'Ventilator',v:'stufe',min:0,max:3,start:0,
+    intro:'Ein Ventilator hat die Stufen 0 (aus) bis 3.',
+    inc:{key:'Pfeil nach rechts',sym:'→',lab:'eine Stufe höher'},dec:{key:'Pfeil nach links',sym:'←',lab:'eine Stufe niedriger'},
+    when:'wenn jemand eine Stufe höher oder niedriger schaltet',startEx:'Beim Start ist der Ventilator aus.',bad:['ventilator','v','wind']})
+];
+const ctxOf=c=>`<b>${c.name}:</b> ${c.intro}`;
+const kchip=a=>`<span class="kbd">${a.sym||a.key}</span>`;
+const legend=c=>`${kchip(c.inc)} = ${c.inc.lab}, ${kchip(c.dec)} = ${c.dec.lab}`;
+const guardInc=c=>BOOL('<',VR(c.v),IN(c.max)),guardDec=c=>BOOL('>',VR(c.v),IN(c.min));
+const keyScript=(c,dir,guard=true,inner)=>{const a=dir>0?c.inc:c.dec,body=inner||[CHG(c.v,dir)];
+  return `<div class="stack">${HATK(a.key)}${guard===false?body.join(''):IF(guard===true?(dir>0?guardInc(c):guardDec(c)):guard,body)}</div>`};
+const capd=(cap,h)=>`<div><div class="cap">${cap}</div>${h}</div>`;
+const fmtN=x=>x<0?'−'+(-x):String(x);
+function distinctW(ans,arr){const out=[];for(const x of arr){if(Number.isFinite(x)&&x!==ans&&!out.includes(x))out.push(x)}return out}
+
+/* Was merkt sich das Programm? */
+function genSitM(){const c=pick(SIT)(),t=rnd(0,3);
+  if(t===0)return mk({ctx:ctxOf(c),topic:'Modellieren',prompt:'Das Programm muss sich einen Wert merken. Welcher Variablenname passt am besten?',
+    c:VR(c.v),w:c.bad.map(VR),layout:'code',explain:`Der Name ${c.v} sagt sofort, welcher Wert gespeichert ist. ${c.bad[0]} beschreibt nur die Sache, nicht die Zahl, die sich das Programm merkt.`});
+  if(t===1){const alts=distinctW(c.start,[0,c.max,c.min,1,10,c.start+1]);
+    return mk({ctx:ctxOf(c),topic:'Startwert',prompt:`Welcher Block gehört unter <q>Wenn ⚑ angeklickt wird</q>?`,visual:ST([GAP]),
+      c:chip(SET(c.v,IN(c.start))),w:shuffle(alts).slice(0,2).map(x=>chip(SET(c.v,IN(x)))).concat([chip(CHG(c.v,c.start===0?1:c.start))]),layout:'code',
+      explain:`${c.startEx} Den Startwert legt man mit <q>setze … auf</q> fest. <q>ändere … um</q> würde zum alten Wert dazurechnen.`})}
+  if(t===2){const dir=pick([1,-1]),a=dir>0?c.inc:c.dec;
+    return mk({ctx:ctxOf(c),topic:'Fehlender Block',prompt:`${a.lab}. Welcher Block fehlt im Skript?`,visual:keyScript(c,dir,true,[GAP]),
+      c:chip(CHG(c.v,dir)),w:[chip(CHG(c.v,-dir)),chip(SET(c.v,IN(1))),chip(SET(c.v,IN(dir>0?c.max:c.min)))],layout:'code',
+      explain:`Der alte Wert wird um 1 ${dir>0?'größer':'kleiner'}, also <q>ändere ${c.v} um ${dir}</q>. <q>setze … auf</q> würde den alten Wert überschreiben, genau wie beim Aufzug.`})}
+  return mk({ctx:ctxOf(c),topic:'Modellieren',prompt:`Wann ändert sich der Wert von ${VR(c.v)}?`,
+    c:`Immer dann, ${c.when}`,w:['Nur beim Klick auf die grüne Fahne','Jede Sekunde von selbst','Nie, der Wert bleibt immer gleich'],
+    explain:`Die grüne Fahne legt nur den Startwert fest. Danach ändert sich ${c.v} genau bei den Ereignissen, also ${c.when}. Für jedes dieser Ereignisse braucht man ein eigenes Skript mit <q>Wenn Taste … gedrückt wird</q>.`})}
+
+/* Durchspielen */
+function genSitT(){
+  for(let tries=0;tries<80;tries++){
+    const c=pick(SIT)();
+    if(c.pos&&Math.random()<.35){const k=pick([-2,-1,1,2,3,4,5]),{base,step}=c.pos,ans=base+step*k;
+      return mk({ctx:ctxOf(c)+` Pro Etage fährt die Kabine ${step} Schritte, das Erdgeschoss liegt bei y = ${fmtN(base)}.`,topic:'Position berechnen',
+        prompt:`${VR(c.v)} hat den Wert <b>${fmtN(k)}</b>. Zu welchem y-Wert gleitet die Kabine?`,
+        visual:ST([B('mo',`gleite in ${IN(2)} Sek. zu x: ${IN(0)} y: ${REP('+',IN(base),REP('*',VR(c.v),IN(step)))}`)],false),
+        c:fmtN(ans),w:distinctW(ans,[base-step*k,step*k,base+step*(k+1),-ans,ans+step,ans-step]).slice(0,3).map(fmtN),
+        explain:`Erst die Klammer: ${fmtN(k)} · ${step} = ${fmtN(step*k)}. Dann ${fmtN(base)} + ${step*k<0?'('+fmtN(step*k)+')':step*k} = ${fmtN(ans)}.`})}
+    const guard=Math.random()<.7,st=pick([c.max,c.max-1,c.min,c.min+1]),nearMax=st>=c.max-1,n=rnd(3,5),acts=[];
+    for(let i=0;i<n;i++)acts.push(Math.random()<.75?(nearMax?1:-1):(nearMax?-1:1));
+    let g=st,raw=st;const steps=[];
+    for(const d of acts){raw+=d;const okm=d>0?g<c.max:g>c.min;if(okm){g+=d;steps.push(fmtN(g))}else steps.push(`${fmtN(g)} (Bedingung falsch)`)}
+    const ans=guard?g:raw;
+    if(guard&&g===raw)continue;
+    if(!guard&&raw>=c.min&&raw<=c.max)continue;
+    const vis=`<div class="duo">${capd(c.inc.lab,keyScript(c,1,guard?true:false))}${capd(c.dec.lab,keyScript(c,-1,guard?true:false))}</div>`;
+    const ex=guard?`Schritt für Schritt: ${fmtN(st)} → ${steps.join(' → ')}. Ist die Bedingung falsch, wird der Block im falls-Teil übersprungen und der Wert bleibt gleich.`
+      :`Ohne Bedingung rechnet das Programm einfach weiter: ${fmtN(st)} → ${acts.map((_,i)=>fmtN(st+acts.slice(0,i+1).reduce((a,b)=>a+b,0))).join(' → ')}. Die Anzeige zeigt ${fmtN(raw)}, obwohl es das bei ${c.name==='Parkhaus'?'diesem Parkhaus':'dieser Situation'} nicht geben kann. Genau dafür braucht man <q>falls … dann</q> wie beim Aufzug in Aufgabe 7.`;
+    return mk({ctx:ctxOf(c),topic:guard?'Durchspielen mit Bedingung':'Durchspielen ohne Bedingung',
+      prompt:`${VR(c.v)} hat gerade den Wert <b>${fmtN(st)}</b>. Dann wird nacheinander gedrückt: ${acts.map(d=>kchip(d>0?c.inc:c.dec)).join(' ')}. Welchen Wert hat ${VR(c.v)} am Ende?<div class="note" style="font-weight:400;margin-top:4px">${legend(c)}</div>`,
+      visual:vis,c:fmtN(ans),w:distinctW(ans,[guard?raw:g].concat(shuffle([st,ans+1,ans-1,c.max,c.min]),[ans+2,ans-2])).slice(0,3).map(fmtN),explain:ex});
+  }
+}
+
+/* Grenzen und Testfälle */
+function genSitG(){const t=rnd(0,4);let c=pick(SIT)();
+  if(t===0||t===1){const dir=t===0?1:-1,a=dir>0?c.inc:c.dec,lim=dir>0?c.max:c.min,o=dir>0?'<':'>',w=dir>0?'>':'<',off=dir>0?lim+1:lim-1;
+    return mk({ctx:ctxOf(c),topic:'Bedingung finden',prompt:`${a.lab}. Dabei darf ${VR(c.v)} nicht ${dir>0?`über ${fmtN(lim)} steigen`:`unter ${fmtN(lim)} fallen`}. Welche Bedingung gehört in das Skript?`,
+      visual:keyScript(c,dir,GAPB),c:BOOL(o,VR(c.v),IN(fmtN(lim))),w:[BOOL(w,VR(c.v),IN(fmtN(lim))),BOOL(o,VR(c.v),IN(fmtN(off))),BOOL('=',VR(c.v),IN(fmtN(lim)))],layout:'code',
+      explain:`Grenzwert-Test mit ${c.v} = ${fmtN(lim)}: ${fmtN(lim)} ${o==='<'?'&lt;':'&gt;'} ${fmtN(lim)} ist falsch, also passiert nichts. Mit ${fmtN(off)} statt ${fmtN(lim)} könnte der Wert noch auf ${fmtN(off)} springen.`})}
+  if(t===2){const cs=SIT.map(f=>f()).filter(x=>x.input);c=pick(cs);
+    const Z=VR('ziel'),O=(j,x,y)=>BOOLX(`${BOOL(x[0],Z,IN(fmtN(x[1])))} ${j} ${BOOL(y[0],Z,IN(fmtN(y[1])))}`);
+    return mk({ctx:ctxOf(c),topic:'Falsche Eingabe',prompt:'Jemand tippt eine Zahl ein. Welche Bedingung erkennt eine Eingabe, die es nicht gibt?',
+      visual:`<div class="stack">${HATK('z')}${ASK(c.input)}${SET('ziel',ANS)}${IF(GAPB,[SAY2('Diese Eingabe gibt es nicht.')],[SET(c.v,Z)])}</div>`,
+      c:O('oder',['>',c.max],['<',c.min]),w:[O('und',['>',c.max],['<',c.min]),BOOL('>',Z,IN(fmtN(c.max))),O('oder',['<',c.max],['>',c.min])],layout:'code',
+      explain:`Eine Eingabe ist falsch, wenn sie zu groß <b>oder</b> zu klein ist. Testet mit ${fmtN(c.max+1)} und ${fmtN(c.min-1)}: Beide müssen erkannt werden. Mit <q>und</q> wäre die Bedingung nie wahr, denn keine Zahl ist gleichzeitig größer als ${fmtN(c.max)} und kleiner als ${fmtN(c.min)}.`})}
+  if(t===3){const mid=Math.round((c.max+c.min)/2);
+    return mk({ctx:ctxOf(c),topic:'Testfall planen',prompt:`Ihr wollt testen, ob ${VR(c.v)} nicht über ${fmtN(c.max)} steigen kann. Welcher Testfall ist dafür geeignet?<div class="note" style="font-weight:400;margin-top:4px">${legend(c)}</div>`,
+      c:`${c.v} vorher ${fmtN(c.max)}, Taste ${kchip(c.inc)}`,w:[`${c.v} vorher ${fmtN(mid)}, Taste ${kchip(c.inc)}`,`${c.v} vorher ${fmtN(c.max)}, Taste ${kchip(c.dec)}`,`${c.v} vorher ${fmtN(c.min)}, Taste ${kchip(c.inc)}`],
+      explain:`Ein Fehler zeigt sich am ehesten genau an der Grenze. Nur wenn ${c.v} schon ${fmtN(c.max)} ist und man ${kchip(c.inc)} drückt, sieht man, ob die Bedingung wirkt. Wie in Aufgabe 7b: Stockwerk vorher 4, Taste ↑.`})}
+  const dir=pick([1,-1]),lim=dir>0?c.max:c.min,a=dir>0?c.inc:c.dec;
+  return mk({ctx:ctxOf(c),topic:'Erwartetes Ergebnis',prompt:`Testfall: ${VR(c.v)} vorher <b>${fmtN(lim)}</b>, Taste ${kchip(a)} (${a.lab}). Was erwartet ihr, wenn das Programm richtig ist?`,
+    visual:keyScript(c,dir),c:`${c.v} bleibt ${fmtN(lim)}`,w:[`${c.v} wird ${fmtN(lim+dir)}`,`${c.v} wird ${fmtN(c.start===lim?lim-dir:c.start)}`,'Das Programm stürzt ab'],
+    explain:`${fmtN(lim)} ${dir>0?'&lt;':'&gt;'} ${fmtN(lim)} ist falsch, also wird <q>ändere</q> übersprungen. Der Wert bleibt an der Grenze stehen. Steht im Test etwas anderes, ist das Programm fehlerhaft.`})}
+
+/* ================= ZUGANGSCODES (Transfer zu Aufgabe 8, ohne Aufzug) ================= */
+const ZC=[
+  ()=>({name:'Schule',unit:'Raum',v:'raum',min:1,max:5,key:'t',P:5,PN:'Serverraum',C:2580,P2:4,P2N:'Lehrerzimmer',C2:1357,
+    intro:'Das neue Türsystem der Schule: Man tippt die Raumnummer 1 bis 5 ein. Raum 5 ist der Serverraum, dorthin kommt man nur mit dem Code 2580.'}),
+  ()=>({name:'Museum',unit:'Saal',v:'saal',min:1,max:6,key:'m',P:6,PN:'Schatzkammer',C:7777,P2:5,P2N:'Werkstatt',C2:4321,
+    intro:'Im Museum öffnet ein Terminal die Säle 1 bis 6. Saal 6 ist die Schatzkammer, sie öffnet sich nur mit dem Code 7777.'}),
+  ()=>({name:'Zoo',unit:'Bereich',v:'bereich',min:1,max:5,key:'z',P:5,PN:'Raubtierhaus',C:9090,P2:4,P2N:'Tierarzt-Station',C2:2468,
+    intro:'Die Tierpflegerinnen öffnen mit einem Terminal die Bereiche 1 bis 5. Bereich 5 ist das Raubtierhaus, dafür braucht man den Code 9090.'}),
+  ()=>({name:'Fitnessstudio',unit:'Bereich',v:'bereich',min:1,max:4,key:'f',P:4,PN:'Sauna',C:3030,P2:3,P2N:'Kursraum',C2:1111,
+    intro:'Im Fitnessstudio öffnet ein Drehkreuz die Bereiche 1 bis 4. Bereich 4 ist die Sauna, dort hinein kommt man nur mit dem Code 3030.'}),
+  ()=>({name:'Jugendherberge',unit:'Etage',v:'etage',min:0,max:3,key:'j',P:3,PN:'Personal-Etage',C:8642,P2:2,P2N:'Mädchen-Etage',C2:2222,
+    intro:'In der Jugendherberge öffnet eine Tür zum Treppenhaus die Etagen 0 bis 3. Etage 3 ist nur für das Personal, mit dem Code 8642.'})
+];
+const OPEN='Tür öffnet sich.',DENY='Zugang verweigert.',NONE=z=>`Diesen ${z.unit} gibt es nicht.`;
+function zProg(z,two,o={}){
+  const V=VR(z.v),codeIf=(C)=>[ASK('Code?'),o.codeGap&&C===z.C?IF(GAPB,[SAY2(OPEN)],[SAY2(DENY)]):IF(BOOL('=',ANS,IN(C)),[SAY2(OPEN)],o.denyGap&&C===z.C?[GAP]:[SAY2(DENY)])];
+  const inner=two?IF(BOOL('=',V,IN(z.P)),codeIf(z.C),[IF(BOOL('=',V,IN(z.P2)),codeIf(z.C2),[SAY2(OPEN)])]):IF(BOOL('=',V,IN(z.P)),codeIf(z.C),[SAY2(OPEN)]);
+  const range=BOOLX(`${BOOL('>',V,IN(z.max))} oder ${BOOL('<',V,IN(z.min))}`);
+  return `<div class="stack">${HATK(z.key)}${ASK(`Welcher ${z.unit}?`)}${SET(z.v,ANS)}${IF(range,[SAY2(NONE(z))],[inner])}</div>`}
+function zRun(z,two,r,c){if(r>z.max||r<z.min)return NONE(z);if(r===z.P)return c===z.C?OPEN:DENY;if(two&&r===z.P2)return c===z.C2?OPEN:DENY;return OPEN}
+function genCode(){const z=pick(ZC)(),two=Math.random()<.4,t=rnd(0,5);
+  const ctx=`<b>${z.name}:</b> ${z.intro}${two?` Zusätzlich: ${z.unit} ${z.P2} (${z.P2N}) nur mit dem Code ${z.C2}.`:''}`;
+  const frees=[];for(let i=z.min;i<=z.max;i++)if(i!==z.P&&!(two&&i===z.P2))frees.push(i);
+  if(t===0){
+    const cases=[[pick(frees),null],[z.P,z.C],[z.P,pick(two?[z.C2,1234,0]:[1234,0,z.C+1])],[z.max+1,null],[z.min-1,null]].concat(two?[[z.P2,z.C2],[z.P2,z.C]]:[]);
+    const [r,c]=pick(cases),asked=r===z.P||(two&&r===z.P2),res=zRun(z,two,r,c);
+    const why=r>z.max||r<z.min?`${r} liegt außerhalb von ${z.min} bis ${z.max}, also ist die erste Bedingung wahr. Nach dem Code wird gar nicht gefragt.`
+      :!asked?`${r} ist ein freier ${z.unit}: Die Code-Abfrage steht nur im dann-Teil von <q>${z.v} = ${z.P}</q>${two?` bzw. <q>${z.v} = ${z.P2}</q>`:''}. Also geht es direkt in den sonst-Teil.`
+      :`${z.unit} ${r} braucht den Code ${r===z.P?z.C:z.C2}. Eingegeben wurde ${c}: ${res===OPEN?'stimmt':'stimmt nicht'}.${two&&c!==null&&res===DENY&&(c===z.C||c===z.C2)?' Achtung: Jeder Bereich hat seinen eigenen Code.':''}`;
+    return mk({ctx,topic:'Was passiert?',prompt:`Jemand tippt ${z.unit} <b>${r}</b> ein${asked?` und danach den Code <b>${c}</b>`:''}. Was sagt das Programm?`,visual:zProg(z,two),
+      c:Q(res),w:[OPEN,DENY,NONE(z)].filter(x=>x!==res).map(Q).concat(['Gar nichts']),explain:why})}
+  if(t===1){const P=two?`Nur bei ${z.unit} ${z.P} und ${z.P2}`:`Nur bei ${z.unit} ${z.P}`;
+    return mk({ctx,topic:'Wann wird gefragt?',prompt:'Bei welcher Eingabe fragt das Programm überhaupt nach einem Code?',visual:zProg(z,two),
+      c:P,w:[`Bei jedem ${z.unit}`,`Bei jedem ${z.unit} außer ${z.P}`,`Nur wenn es den ${z.unit} nicht gibt`],
+      explain:`<q>frage Code?</q> steht nur im dann-Teil von <q>${z.v} = ${z.P}</q>${two?` und <q>${z.v} = ${z.P2}</q>`:''}. Wer in einen freien ${z.unit} will, muss keinen Code kennen.`})}
+  if(t===2)return mk({ctx,topic:'Fehlende Bedingung',prompt:`Welche Bedingung gehört in die Code-Prüfung für ${z.unit} ${z.P}?`,visual:zProg(z,two,{codeGap:true}),
+    c:BOOL('=',ANS,IN(z.C)),w:[BOOL('=',VR(z.v),IN(z.C)),BOOL('=',ANS,IN(z.P)),BOOL('>',ANS,IN(z.C))],layout:'code',
+    explain:`Nach <q>frage Code?</q> steht der eingetippte Code in Antwort. In ${z.v} steht weiterhin die ${z.unit}-Nummer, deshalb muss Antwort mit ${z.C} verglichen werden.`});
+  if(t===3)return mk({ctx,topic:'Fehlender Block',prompt:'Was gehört an die Stelle mit dem Fragezeichen?',visual:zProg(z,two,{denyGap:true}),
+    c:chip(SAY2(DENY)),w:[chip(SAY2(OPEN)),chip(SET(z.v,ANS)),chip(SAY2(NONE(z)))],layout:'code',
+    explain:`Das ist der sonst-Teil der Code-Prüfung: Der Code war falsch. Also <q>${DENY}</q>, die Tür bleibt zu. <q>${NONE(z)}</q> wäre falsch, denn ${z.unit} ${z.P} gibt es ja.`});
+  if(t===4){const bad=`<div class="stack">${HATK(z.key)}${ASK(`Welcher ${z.unit}?`)}${IF(BOOL('=',ANS,IN(z.P)),[ASK('Code?'),IF(BOOL('=',ANS,IN(z.C)),[SET('offen',ANS),SAYV('offen')])])}</div>`;
+    return mk({ctx,topic:'Antwort wird überschrieben',prompt:`Lio speichert die Nummer nicht in einer Variablen. Die Figur soll am Ende sagen, welcher ${z.unit} offen ist. Jemand tippt ${z.P} und dann den Code ${z.C}. Was sagt die Figur?`,visual:bad,
+      c:String(z.C),w:[String(z.P),'Antwort','Gar nichts'],
+      explain:`Die zweite Frage <q>Code?</q> überschreibt Antwort. Danach steht dort ${z.C}, die ${z.P} ist weg. Deshalb speichert man die erste Eingabe zuerst mit <q>setze ${z.v} auf Antwort</q>.`})}
+  const done=[[pick(frees),'—',`${Q(OPEN)}`],[z.P,z.C,`${Q(OPEN)}`]];
+  const tbl=`<table style="border-collapse:collapse;font-size:16px"><tr>${['Eingabe','Code','erwartet'].map(h=>`<th style="border:1px solid var(--line);padding:6px 12px;background:var(--blue-soft)">${h}</th>`).join('')}</tr>${done.map(r=>`<tr>${r.map(x=>`<td style="border:1px solid var(--line);padding:6px 12px">${x}</td>`).join('')}</tr>`).join('')}</table>`;
+  return mk({ctx,topic:'Testfall fehlt',prompt:'Diese Tests hat ein Paar schon gemacht. Welcher Test fehlt noch unbedingt?',visual:tbl,
+    c:`${z.unit} ${z.P} mit falschem Code`,w:[`${z.unit} ${pick(frees)} ohne Code`,`${z.unit} ${z.P} mit dem Code ${z.C}`,`${z.unit} ${frees[0]} mit dem Code ${z.C}`],
+    explain:'Bisher wurde nur getestet, ob Berechtigte hineinkommen. Mindestens genauso wichtig: Kommt jemand ohne den richtigen Code <b>nicht</b> hinein? Dafür braucht es einen Test mit falschem Code.'})}
+
+/* ================= VERZWEIGUNGEN: Durchspielen, Planen, Merken (eigene Kontexte, nicht die des AB) ================= */
+const GAPN=n=>`<div class="b gap">${n}</div>`;
+const L=(q,l)=>{q.lvl=l;return q};
+const NEST=[
+  ()=>({name:'Escape-Room',key:'r',intro:'Im Escape-Room gibt es zwei Rätsel. Das zweite Rätsel erscheint nur, wenn das erste gelöst ist.',
+    q1:'Rätsel 1: 7 · 6 = ?',a1:'42',w1:'48',q2:'Rätsel 2: Hauptstadt von Frankreich?',a2:'Paris',w2:'Lyon',ok:'Die Tür geht auf!',inner:'Leider falsch.',outer:'Leider falsch.'}),
+  ()=>({name:'Online-Shop',key:'g',intro:'Beim Bezahlen fragt der Shop, ob man einen Gutschein hat. Nur wer „ja“ sagt, wird nach dem Gutscheincode gefragt.',
+    q1:'Hast du einen Gutschein? (ja/nein)',a1:'ja',w1:'nein',q2:'Gutscheincode?',a2:'WINTER10',w2:'SOMMER10',ok:'10 % Rabatt!',inner:'Code ungültig.',outer:'Normaler Preis.'}),
+  ()=>({name:'Quiz-Show',key:'q',intro:'In der Quiz-Show kommt man nur ins Finale, wenn man die erste Frage richtig beantwortet.',
+    q1:'Wie viele Kontinente gibt es?',a1:'7',w1:'5',q2:'Finale: Wie viele Bit hat ein Byte?',a2:'8',w2:'4',ok:'Gewonnen!',inner:'Platz 2!',outer:'Ausgeschieden.'})
+];
+const nestP=(c,gap)=>{const g=x=>gap?GAPN(x):'';const s=(t,n)=>gap&&gap.has(n)?GAPN(n):SAY2(t);
+  return `<div class="stack">${HATK(c.key)}${ASK(c.q1)}${g('①')}${IF(BOOL('=',ANS,IN(c.a1)),[ASK(c.q2),IF(BOOL('=',ANS,IN(c.a2)),[s(c.ok,'②')],[s(c.inner,'③')])],[s(c.outer,'④')])}</div>`};
+const ASKED=t=>`Frage 2 wird gestellt, dann ${Q(t)}`,NOASK=t=>`${Q(t)}, Frage 2 wird gar nicht gestellt`,NIX2='Es passiert gar nichts';
+const kinoP=(o={})=>`<div class="stack">${HATK('k')}${ASK('Wie alt bist du?')}${o.early?ASK('Kommst du mit einem Erwachsenen? (ja/nein)'):''}${SET('alter',ANS)}${IF(BOOL('>',VR('alter'),IN(o.lim||11)),
+  o.inDann?[ASK('Kommst du mit einem Erwachsenen? (ja/nein)'),SAY2('Viel Spaß im Film!')]:[SAY2('Viel Spaß im Film!')],
+  o.inDann?[SAY2('Leider erst ab 12.')]:[ASK('Kommst du mit einem Erwachsenen? (ja/nein)'),IF(BOOL('=',ANS,IN('ja')),[SAY2('Viel Spaß im Film!')],[SAY2('Leider erst ab 12.')])])}</div>`;
+
+/* Station 1: Durchspielen */
+function genV1(t){t=t??rnd(0,4);
+  if(t===0){const code=pick(['1907','3141','2580']),inp=pick([code,'1234','0000']);
+    return L(mk({ctx:'<b>Schwimmbad:</b> Ein Schließfach öffnet sich nur mit dem richtigen Code.',topic:'Durchspielen',prompt:`Jemand tippt <b>${inp}</b> ein. Was sagt die Figur?`,
+      visual:`<div class="stack">${HATK('s')}${ASK('Code?')}${IF(BOOL('=',ANS,IN(code)),[SAY2('Fach öffnet sich.')],[SAY2('Falscher Code.')])}</div>`,
+      c:Q(inp===code?'Fach öffnet sich.':'Falscher Code.'),w:[Q(inp===code?'Falscher Code.':'Fach öffnet sich.'),NIX2,'Sie fragt noch einmal nach dem Code'],
+      explain:`${inp} ${inp===code?'ist':'ist nicht'} gleich ${code}, also wird der ${inp===code?'dann':'sonst'}-Teil ausgeführt.`}),1)}
+  if(t===1){const code='3141';
+    return L(mk({ctx:'<b>Schwimmbad:</b> Ein Schließfach öffnet sich nur mit dem richtigen Code.',topic:'Fehlt da was?',prompt:'Jemand tippt <b>1234</b> ein. Was sagt die Figur?',
+      visual:`<div class="stack">${HATK('s')}${ASK('Code?')}${IF(BOOL('=',ANS,IN(code)),[SAY2('Fach öffnet sich.')])}</div>`,
+      c:'Gar nichts',w:[Q('Falscher Code.'),Q('Fach öffnet sich.'),'Sie fragt noch einmal nach dem Code'],
+      explain:'Die Bedingung ist falsch und es gibt keinen sonst-Teil. Das Programm macht also nichts. Für eine Rückmeldung bei falschem Code braucht man <q>falls … dann … sonst</q>.'}),1)}
+  if(t===2){const c=pick(NEST)(),cs=[[c.a1,c.a2,ASKED(c.ok)],[c.a1,c.w2,ASKED(c.inner)],[c.w1,null,NOASK(c.outer)]],[x,y,res]=pick(cs);
+    const all=[ASKED(c.ok),ASKED(c.inner),NOASK(c.outer),NOASK(c.ok),NIX2];
+    return L(mk({ctx:`<b>${c.name}:</b> ${c.intro}`,topic:'Durchspielen',prompt:`Jemand antwortet zuerst <b>${x}</b>${y?` und dann <b>${y}</b>`:''}. Was passiert?`,visual:nestP(c),
+      c:res,w:shuffle(all.filter(z=>z!==res)),
+      explain:x!==c.a1?`${x} ist nicht ${c.a1}. Es geht sofort in den äußeren sonst-Teil. Frage 2 steht im dann-Teil und wird übersprungen.`
+        :`Die erste Antwort stimmt, also wird im dann-Teil Frage 2 gestellt. ${y===c.a2?'Auch die zweite Antwort stimmt.':`${y} ist nicht ${c.a2}, also der innere sonst-Teil.`}`}),2)}
+  if(t===3){const age=pick([13,12,11,10]),beg=age>11?null:pick(['ja','nein']);
+    const res=age>11?`${Q('Viel Spaß im Film!')}, ohne weitere Frage`:`Nach der Begleitung wird gefragt, dann ${Q(beg==='ja'?'Viel Spaß im Film!':'Leider erst ab 12.')}`;
+    const all=[`${Q('Viel Spaß im Film!')}, ohne weitere Frage`,`Nach der Begleitung wird gefragt, dann ${Q('Viel Spaß im Film!')}`,`Nach der Begleitung wird gefragt, dann ${Q('Leider erst ab 12.')}`,`${Q('Leider erst ab 12.')}, ohne weitere Frage`];
+    return L(mk({ctx:'<b>Kinokasse:</b> Der Film ist ab 12 Jahren. Wer jünger ist, darf nur mit einem Erwachsenen hinein.',topic:'Verzweigung im sonst-Teil',
+      prompt:`Jemand gibt <b>${age}</b> ein${beg?` und antwortet dann <b>${beg}</b>`:''}. Was passiert?`,visual:kinoP(),c:res,w:all.filter(z=>z!==res),
+      explain:`${age} &gt; 11 ist ${age>11?'wahr: dann-Teil, keine weitere Frage.':'falsch: Im sonst-Teil wird nach der Begleitung gefragt.'}${age===12?' Grenzwert: 12 ist größer als 11, also darf man ab 12 allein hinein.':''} Hier steckt die zweite Verzweigung im <b>sonst</b>-Teil.`}),3)}
+  const c=NEST[0]();
+  return L(mk({ctx:`<b>${c.name}:</b> ${c.intro}`,topic:'Sicherheitslücke?',prompt:`Jemand antwortet auf Rätsel 1 falsch mit <b>${c.w1}</b>, auf Rätsel 2 aber richtig mit <b>${c.a2}</b>. Was passiert?`,
+    visual:`<div class="stack">${HATK(c.key)}${ASK(c.q1)}${SET('antwort1',ANS)}${ASK(c.q2)}${IF(BOOLX(`${BOOL('=',VR('antwort1'),IN(c.a1))} oder ${BOOL('=',ANS,IN(c.a2))}`),[SAY2(c.ok)],[SAY2(c.inner)])}</div>`,
+    c:`${Q(c.ok)}, obwohl Rätsel 1 falsch war`,w:[Q(c.inner),NIX2,'Rätsel 2 wird gar nicht gestellt'],
+    explain:'Bei <q>oder</q> reicht es, wenn <b>eine</b> Bedingung stimmt. Hier müssten aber beide Rätsel gelöst sein, also <q>und</q>. Außerdem wird Rätsel 2 hier immer gestellt, auch wenn Rätsel 1 falsch war.'}),3)}
+
+/* Station 2: Planen und testen */
+function genV2(t){t=t??rnd(0,3);const c=pick(NEST)(),ctx=`<b>${c.name}:</b> ${c.intro}`;
+  if(t===0)return L(mk({ctx,topic:'Testfälle zählen',prompt:'Wie viele Testfälle braucht ihr mindestens, damit jeder sage-Block einmal ausgeführt wird?',visual:nestP(c),
+    c:'3',w:['2','4','1'],explain:`Ein Fall pro sage-Block: beide Antworten richtig, erste richtig und zweite falsch, erste falsch. Bei <q>erste falsch</q> wird Frage 2 gar nicht gestellt, deshalb sind es nicht 2 · 2 = 4 Fälle.`}),1);
+  if(t===1){const cell=x=>`<td style="border:1px solid var(--line);padding:6px 12px">${x}</td>`,th=x=>`<th style="border:1px solid var(--line);padding:6px 12px;background:var(--blue-soft)">${x}</th>`;
+    const tbl=`<table style="border-collapse:collapse;font-size:16px"><tr>${th('Antwort 1')+th('Antwort 2')+th('erwartet')}</tr><tr>${cell(c.a1)+cell(c.a2)+cell(c.ok)}</tr><tr>${cell(c.w1)+cell('—')+cell(c.outer)}</tr></table>`;
+    return L(mk({ctx,topic:'Testfall fehlt',prompt:'Diese Tests habt ihr schon gemacht. Welcher fehlt noch?',visual:tbl,
+      c:`${c.a1} und dann ${c.w2}`,w:[`${c.w1} und dann ${c.a2}`,`${c.a1} und dann ${c.a2}`,`${c.w1} und dann ${c.w2}`],
+      explain:`Noch nie ausgeführt wurde der innere sonst-Teil (${Q(c.inner)}). Dafür muss die erste Antwort stimmen und die zweite falsch sein. Ist die erste Antwort falsch, wird Frage 2 gar nicht gestellt, das bringt nichts Neues.`}),2)}
+  if(t===2){const which=pick([['②',c.ok],['③',c.inner],['④',c.outer]].filter(x=>c.inner!==c.outer||x[0]!=='④'||true)),gaps=new Set(['②','③','④']);
+    const amb=c.inner===c.outer&&which[0]!=='②';const tgt=amb?['②',c.ok]:which;
+    return L(mk({ctx,topic:'Wohin gehört der Block?',prompt:`Wohin gehört der Block ${chip(SAY2(tgt[1]))} ?`,visual:nestP(c,gaps),
+      c:`Stelle ${tgt[0]}`,w:['①','②','③','④'].filter(x=>x!==tgt[0]).map(x=>`Stelle ${x}`),
+      explain:{'②':'② wird nur erreicht, wenn beide Antworten stimmen.','③':'③ ist der sonst-Teil der zweiten Prüfung: erste Antwort richtig, zweite falsch.','④':'④ ist der sonst-Teil der ersten Prüfung: Die erste Antwort war schon falsch, Frage 2 kommt gar nicht.'}[tgt[0]]+' An ① würde der Block immer ausgeführt, noch bevor etwas geprüft wird.'}),2)}
+  return L(mk({ctx:'<b>Kinokasse:</b> Wer 12 oder älter ist, darf allein in den Film. Wer jünger ist, wird gefragt, ob ein Erwachsener mitkommt. Nur dann darf er hinein.',topic:'Welches Programm passt?',
+    prompt:'Welches Programm setzt genau diese Regel um?',c:kinoP(),w:[kinoP({early:true}),kinoP({inDann:true}),kinoP({lim:12})],layout:'code',
+    explain:'Richtig ist nur das Programm, das die Begleitung im <b>sonst</b>-Teil abfragt und mit alter &gt; 11 prüft. Eine Variante fragt alle nach der Begleitung, eine fragt die Älteren, eine lässt 12-Jährige nicht allein hinein (alter &gt; 12).'}),3)}
+
+/* Station 3: Merken und vergleichen */
+const VERB=(a,b)=>`<span class="rep op">verbinde ${a} ${b}</span>`;
+function genV3(t){t=t??rnd(0,3);const ST2='<b>Steckbrief-Programm:</b> Die Figur fragt nach dem Namen und danach nach dem Hobby. Am Ende begrüßt sie die Person mit Namen.';
+  if(t===0)return L(mk({ctx:ST2,topic:'Eingabe sichern',prompt:'Welcher Block muss direkt nach <q>frage Name?</q> stehen, damit der Name am Ende noch bekannt ist?',
+    c:chip(SET('name',ANS)),w:[chip(ASK('Name?')),chip(CHG('name',1)),chip(SET('name',IN('Name?')))],layout:'code',
+    explain:'Antwort wird bei der nächsten Frage überschrieben. Mit <q>setze name auf Antwort</q> wird der Name in einer eigenen Variablen gesichert.'}),1);
+  if(t===1){const n=pick(['Lea','Can','Mats']),h=pick(['Fußball','Gitarre','Schach']);
+    return L(mk({ctx:ST2,topic:'Antwort wird überschrieben',prompt:`Jemand tippt <b>${n}</b> und dann <b>${h}</b> ein. Was sagt die Figur?`,
+      visual:`<div class="stack">${HATK('h')}${ASK('Name?')}${ASK('Hobby?')}${B('lk',`sage ${VERB(IN('Hallo '),ANS)} für ${IN(2)} Sekunden`)}</div>`,
+      c:Q('Hallo '+h),w:[Q('Hallo '+n),Q('Hallo Antwort'),Q('Hallo '+n+' '+h)],
+      explain:`Antwort merkt sich nur die <b>letzte</b> Eingabe, also ${h}. Der Name ist weg. Darum sichert man ihn vorher mit <q>setze name auf Antwort</q>.`}),2)}
+  const MW={'lena@mail.de':'lenna@mail.de','tim.k@web.de':'tim.k@wed.de','ali99@post.de':'ali98@post.de'},m=pick(Object.keys(MW));
+  const ctx='<b>Newsletter der Schülerzeitung:</b> Damit sich niemand vertippt, gibt man seine E-Mail-Adresse zweimal ein.';
+  if(t===2){const same=Math.random()<.5,second=same?m:MW[m];
+    return L(mk({ctx,topic:'Zwei Eingaben vergleichen',prompt:`Jemand tippt zuerst <b>${m}</b> und dann <b>${second}</b> ein. Was sagt die Figur?`,
+      visual:`<div class="stack">${HATK('e')}${ASK('E-Mail-Adresse?')}${SET('email1',ANS)}${ASK('Bitte wiederholen')}${IF(BOOL('=',ANS,VR('email1')),[SAY2('Angemeldet!')],[SAY2('Stimmt nicht überein.')])}</div>`,
+      c:Q(same?'Angemeldet!':'Stimmt nicht überein.'),w:[Q(same?'Stimmt nicht überein.':'Angemeldet!'),'Gar nichts','Sie fragt noch einmal nach der Adresse'],
+      explain:`Die erste Eingabe steckt in email1, die zweite in Antwort. ${same?'Beide sind gleich.':'Schon ein Zeichen Unterschied macht die Bedingung falsch.'}`}),2)}
+  return L(mk({ctx,topic:'Fehlende Bedingung',prompt:'Nur wenn beide Eingaben gleich sind, ist man angemeldet. Welche Bedingung gehört an das Fragezeichen?',
+    visual:`<div class="stack">${HATK('e')}${ASK('E-Mail-Adresse?')}${SET('email1',ANS)}${ASK('Bitte wiederholen')}${IF(GAPB,[SAY2('Angemeldet!')],[SAY2('Stimmt nicht überein.')])}</div>`,
+    c:BOOL('=',ANS,VR('email1')),w:[BOOL('=',VR('email1'),VR('email1')),BOOL('=',ANS,ANS),BOOL('=',ANS,IN('Bitte wiederholen'))],layout:'code',
+    explain:'Verglichen werden müssen die erste Eingabe (in email1) und die zweite (in Antwort). email1 = email1 wäre immer wahr, egal was eingegeben wurde.'}),3)}
+
+/* ================= FACHBEGRIFFE ================= */
+const HL=h=>`<div class="hl">${h}</div>`,HLi=h=>`<span class="hl">${h}</span>`;
+const TERMS=['Verzweigung','Bedingung','dann-Zweig','sonst-Zweig','Anweisung','Ereignis','Schleife','Schleifenrumpf','Variable','geschachtelte Verzweigung','Sequenz'];
+const tW=(c,pref)=>shuffle((pref||[]).concat(shuffle(TERMS)).filter((x,i,a)=>x!==c&&a.indexOf(x)===i)).slice(0,3);
+const shopP=hl=>{const c=NEST[1](),h=(k,x)=>hl===k?HL(x):x;
+  const cond1=hl==='bed'?HLi(BOOL('=',ANS,IN(c.a1))):BOOL('=',ANS,IN(c.a1));
+  const inner=IF(BOOL('=',ANS,IN(c.a2)),[SAY2(c.ok)],[SAY2(c.inner)]);
+  const dann=[ASK(c.q2),hl==='nest'?HL(inner):inner],sonst=[SAY2(c.outer)];
+  const outer=CB('ctl',`falls ${cond1}, dann`,hl==='dann'?[HL(dann.join(''))]:dann,hl==='sonst'?[HL(sonst.join(''))]:sonst);
+  return `<div class="stack">${h('ev',HATK(c.key))}${h('anw',ASK(c.q1))}${hl==='verz'?HL(outer):outer}</div>`};
+const FT={verz:['Verzweigung','Der ganze falls-Block ist eine <b>Verzweigung</b> (bedingte Anweisung): Je nachdem, ob die Bedingung wahr oder falsch ist, läuft das Programm in einen anderen Zweig.',['Schleife','Bedingung']],
+  bed:['Bedingung','Die <b>Bedingung</b> (sechseckiger Block) ist entweder wahr oder falsch. Sie entscheidet, welcher Zweig ausgeführt wird.',['Variable','Verzweigung']],
+  dann:['dann-Zweig','Der <b>dann-Zweig</b> wird nur ausgeführt, wenn die Bedingung wahr ist.',['sonst-Zweig','Schleifenrumpf']],
+  sonst:['sonst-Zweig','Der <b>sonst-Zweig</b> wird nur ausgeführt, wenn die Bedingung falsch ist.',['dann-Zweig','Schleifenrumpf']],
+  nest:['geschachtelte Verzweigung','Steht eine Verzweigung <b>in</b> einem Zweig einer anderen Verzweigung, nennt man das eine <b>geschachtelte</b> (verschachtelte) Verzweigung.',['Schleife','Sequenz']],
+  ev:['Ereignis','<q>Wenn Taste … gedrückt wird</q> ist ein <b>Ereignis</b>-Block: Er startet das Skript, sobald das Ereignis eintritt.',['Bedingung','Anweisung']],
+  anw:['Anweisung','Ein einzelner Befehl, den das Programm ausführt, ist eine <b>Anweisung</b>.',['Bedingung','Ereignis']]};
+const loopP=hl=>{const body=[go(30),tr(90)];return `<div class="stack">${HAT}${PEN}${hl==='loop'?HL(LOOP(4,body)):CB('ctl',`wiederhole ${IN(4)} mal`,hl==='rumpf'?[HL(body.join(''))]:body)}</div>`};
+const DEFS=[
+  ['Verzweigung','Eine Anweisung wird nur ausgeführt, wenn eine Bedingung erfüllt ist. Sonst wird etwas anderes oder nichts ausgeführt.'],
+  ['Schleife','Eine oder mehrere Anweisungen werden mehrmals wiederholt.'],
+  ['Sequenz','Anweisungen werden nacheinander in einer festen Reihenfolge ausgeführt.'],
+  ['Bedingung','Eine Aussage, die entweder wahr oder falsch ist, z. B. alter &gt; 11.'],
+  ['Variable','Ein Speicherplatz mit Namen, dessen Wert sich während des Programms ändern kann.'],
+  ['Testfall','Eine geplante Eingabe zusammen mit dem Ergebnis, das man erwartet.'],
+  ['geschachtelte Verzweigung','In einem Zweig einer Verzweigung steht eine weitere Verzweigung.'],
+  ['Algorithmus','Eine endliche Folge eindeutiger, ausführbarer Anweisungen zur Lösung eines Problems.']
+];
+function genV4(t){t=t??rnd(0,4);
+  if(t===0){const k=pick(['verz','bed','dann','sonst','nest','ev','anw','loop','rumpf']);
+    if(k==='loop'||k==='rumpf'){const c=k==='loop'?'Schleife':'Schleifenrumpf';
+      return L(mk({topic:'Fachbegriffe',prompt:'Wie nennt man den rot umrandeten Teil?',visual:loopP(k),c,w:tW(c,k==='loop'?['Verzweigung','Sequenz']:['dann-Zweig','Bedingung']),
+        explain:k==='loop'?'Der ganze <q>wiederhole</q>-Block ist eine <b>Schleife</b>, genauer eine Zählschleife: Die Anzahl der Wiederholungen steht fest.':'Die Anweisungen <b>in</b> der Schleife bilden den <b>Schleifenrumpf</b>. Sie werden bei jedem Durchlauf ausgeführt.'}),1)}
+    const [c,e,pref]=FT[k];
+    return L(mk({ctx:'<b>Online-Shop:</b> Nur wer einen Gutschein hat, wird nach dem Code gefragt.',topic:'Fachbegriffe',prompt:'Wie nennt man den rot umrandeten Teil?',visual:shopP(k),c,w:tW(c,pref),explain:e}),k==='nest'?2:1)}
+  if(t===1){const [c,d]=pick(DEFS);const pool=DEFS.map(x=>x[0]).filter(x=>x!==c);
+    return L(mk({topic:'Fachbegriffe',prompt:`Welcher Fachbegriff passt zu dieser Beschreibung?<div class="ctxbox" style="margin-top:8px">${d}</div>`,c,w:shuffle(pool).slice(0,3),explain:`Das ist die Beschreibung von <b>${c}</b>.`}),1)}
+  if(t===2){const age=pick([10,11,12,13]),lim=11,r=age>lim;
+    return L(mk({topic:'Wahr oder falsch?',prompt:`Die Variable alter hat den Wert <b>${age}</b>. Welchen Wahrheitswert hat die Bedingung?`,visual:chip(BOOL('>',VR('alter'),IN(lim))),
+      c:r?'wahr':'falsch',w:[r?'falsch':'wahr',String(age),'sonst'],
+      explain:`${age} &gt; ${lim} ist <b>${r?'wahr':'falsch'}</b>. Eine Bedingung hat immer einen von zwei Wahrheitswerten: wahr oder falsch. ${r?'Also wird der dann-Zweig ausgeführt.':'Also wird der sonst-Zweig ausgeführt.'}${age===12?' Grenzwert: 12 ist größer als 11.':''}`}),1)}
+  if(t===3){const it=pick([
+      ['eine zweiseitige Verzweigung',chip(IF(BOOL('>',VR('alter'),IN(11)),[SAY('ja')],[SAY('nein')])),[chip(IF(BOOL('>',VR('alter'),IN(11)),[SAY('ja')])),chip(LOOP(3,[SAY('ja')])),chip(SAY('ja'))],'Zweiseitig heißt: Es gibt einen dann-Zweig <b>und</b> einen sonst-Zweig. <q>falls … dann</q> ohne sonst ist eine einseitige Verzweigung.'],
+      ['eine einseitige Verzweigung',chip(IF(BOOL('>',VR('alter'),IN(11)),[SAY('ja')])),[chip(IF(BOOL('>',VR('alter'),IN(11)),[SAY('ja')],[SAY('nein')])),chip(LOOP(3,[SAY('ja')])),chip(UNTIL(RAND,[go(10)]))],'Einseitig heißt: Es gibt nur einen dann-Zweig. Ist die Bedingung falsch, passiert nichts.'],
+      ['eine Bedingung',chip(BOOL('=',ANS,IN('ja'))),[chip(SET('punkte',IN(0))),chip(SAY('ja')),chip(VR('punkte'))],'Eine Bedingung ist sechseckig und liefert wahr oder falsch.'],
+      ['eine Endlosschleife',chip(FOREVER([go(10)])),[chip(LOOP(10,[go(10)])),chip(UNTIL(RAND,[go(10)])),chip(IF(RAND,[go(10)]))],'<q>wiederhole fortlaufend</q> hört nie von selbst auf: eine Endlosschleife.'],
+      ['eine bedingte Schleife',chip(UNTIL(RAND,[go(10)])),[chip(LOOP(10,[go(10)])),chip(FOREVER([go(10)])),chip(IF(RAND,[go(10)]))],'<q>wiederhole bis …</q> endet, sobald die Bedingung wahr ist: eine bedingte Schleife. <q>falls</q> ist keine Schleife, es prüft nur einmal.']]);
+    return L(mk({topic:'Fachbegriffe',prompt:`Welcher Block ist ${it[0]}?`,c:it[1],w:it[2],layout:'code',explain:it[3]}),2)}
+  const c=NEST[1]();
+  return L(mk({ctx:'<b>Online-Shop:</b> Nur wer einen Gutschein hat, wird nach dem Code gefragt.',topic:'Fachsprache',prompt:'Welche Beschreibung des Programms ist fachlich richtig?',visual:shopP(''),
+    c:'Im dann-Zweig der ersten Verzweigung steht eine zweite Verzweigung. Es ist eine geschachtelte Verzweigung.',
+    w:['Im sonst-Zweig der ersten Verzweigung steht eine Schleife.','Die Bedingung wird so lange wiederholt, bis der Code stimmt.','Das Programm ist eine reine Sequenz ohne Verzweigung.'],
+    explain:'Die Frage nach dem Code und ihre Prüfung stehen im dann-Zweig der ersten Verzweigung. Im Programm gibt es keine Schleife: Jede Frage wird höchstens einmal gestellt.'}),3)}
+
+/* ================= ZAHLENRATEN, FLUSSDIAGRAMM, TESTEN (AB Bedingte Anweisung) ================= */
+const zrProg=z=>`<div class="stack">${HAT}${SET('zahl',IN(z))}${ASK('Dein Tipp?')}${IF(BOOL('<',ANS,VR('zahl')),[SAY2('Zu klein!')],[IF(BOOL('>',ANS,VR('zahl')),[SAY2('Zu groß!')],[SAY2('Richtig!')])])}</div>`;
+const zrOut=(t,z)=>t<z?'Zu klein!':t>z?'Zu groß!':'Richtig!';
+function genZR(t){t=t??rnd(0,6);
+  if(t===0){const z=42,tip=pick([10,41,42,43,99]),r=zrOut(tip,z);
+    return L(mk({ctx:'<b>Zahlenraten:</b> Zum Testen ist die geheime Zahl fest auf 42 gesetzt.',topic:'Zahlenraten',prompt:`Jemand tippt <b>${tip}</b>. Was sagt die Katze?`,visual:zrProg(z),
+      c:Q(r),w:['Zu klein!','Zu groß!','Richtig!'].filter(x=>x!==r).map(Q).concat(['Gar nichts']),
+      explain:`${tip} &lt; 42 ist ${tip<42?'wahr: Zu klein!':`falsch, also geht es im sonst-Teil weiter: ${tip} &gt; 42 ist ${tip>42?'wahr: Zu groß!':'auch falsch: Richtig!'}`} Die zweite Verzweigung steckt im sonst-Teil der ersten.`}),1)}
+  if(t===1){const z=42,ins=shuffle([10,41,42,43,99]).slice(0,4),bad=pick(ins),wrongOut=pick(['Zu klein!','Zu groß!','Richtig!'].filter(x=>x!==zrOut(bad,z)));
+    const cell=x=>`<td style="border:1px solid var(--line);padding:6px 12px">${x}</td>`,th=x=>`<th style="border:1px solid var(--line);padding:6px 12px;background:var(--blue-soft)">${x}</th>`;
+    const tbl=`<table style="border-collapse:collapse;font-size:16px"><tr>${th('Eingabe')+th('erwartete Ausgabe')}</tr>${ins.map(i=>`<tr>${cell(i)+cell(i===bad?wrongOut:zrOut(i,z))}</tr>`).join('')}</table>`;
+    return L(mk({ctx:'<b>Zahlenraten:</b> Zum Testen ist zahl = 42.',topic:'Testtabelle',prompt:'In welcher Zeile ist die erwartete Ausgabe falsch eingetragen?',visual:tbl,
+      c:`Zeile mit Eingabe ${bad}`,w:ins.filter(i=>i!==bad).map(i=>`Zeile mit Eingabe ${i}`),
+      explain:`Bei ${bad} ist richtig: ${Q(zrOut(bad,z))}. Die erwartete Ausgabe überlegt man sich <b>vor</b> dem Test. Sonst merkt man nicht, ob das Programm falsch rechnet.`}),2)}
+  if(t===2){let lo=1,hi=100;const steps=rnd(0,2);const hist=[];
+    for(let i=0;i<=steps;i++){const m=Math.floor((lo+hi)/2),dir=pick(['klein','groß']);hist.push(`${m}: ${Q('Zu '+dir+'!')}`);if(dir==='klein')lo=m+1;else hi=m-1}
+    const ans=Math.floor((lo+hi)/2);
+    return L(mk({ctx:'<b>Zahlenraten:</b> Die Zahl liegt zwischen 1 und 100.',topic:'Strategie',prompt:`Bisher: ${hist.join(' · ')}. Welcher Tipp ist jetzt am geschicktesten?`,
+      c:String(ans),w:distinctW(ans,[lo,hi,ans+10,ans-10,lo+1]).slice(0,3).map(String),
+      explain:`Die Zahl liegt jetzt zwischen ${lo} und ${hi}. Wer die Mitte tippt (${ans}), halbiert den Bereich mit jedem Versuch, egal wie die Antwort lautet.`}),2)}
+  if(t===3)return L(mk({ctx:'<b>Zahlenraten:</b> Die Zahl liegt zwischen 1 und 100. Man tippt immer die Mitte des Bereichs, der noch übrig ist.',topic:'Strategie',
+    prompt:'Wie viele Versuche braucht man mit dieser Strategie höchstens?',c:'7',w:['10','50','100'],
+    explain:'Jeder Tipp halbiert den Bereich: 100 → 50 → 25 → 13 → 7 → 4 → 2 → 1. Nach spätestens 7 Versuchen ist die Zahl gefunden, denn 2 · 2 · 2 · 2 · 2 · 2 · 2 = 128 ist größer als 100.'}),3);
+  if(t===4)return L(mk({topic:'Testen',prompt:'Warum setzt man die geheime Zahl zum Testen vorübergehend fest, z. B. auf 42?',
+    c:'Dann weiß man vorher, welche Ausgabe richtig ist',w:['Weil Scratch keine Zufallszahlen über 50 kann','Damit das Spiel leichter wird','Weil die Zufallszahl sonst nicht gespeichert wird'],
+    explain:'Bei einer Zufallszahl kennt man die richtige Ausgabe nicht. Mit einer festen Zahl kann man eine Testtabelle mit erwarteten Ausgaben anlegen und Fehler sicher erkennen.'}),1);
+  if(t===5){const inp=pick(['mia','Mia','Mia␣','MIA','Mira']),eq=inp.toLowerCase()==='mia';
+    return L(mk({topic:'Groß, klein, Leerzeichen',prompt:`Jemand tippt <b>${inp}</b> ein${inp.includes('␣')?' (␣ = Leerzeichen am Ende)':''}. Was sagt die Katze?`,
+      visual:`<div class="stack">${HAT}${ASK('Wie heißt du?')}${IF(BOOL('=',ANS,IN('Mia')),[SAY2('Das ist aber ein schöner Name.')],[SAY2('Hallo, schön dich kennenzulernen!')])}</div>`,
+      c:Q(eq?'Das ist aber ein schöner Name.':'Hallo, schön dich kennenzulernen!'),w:[Q(eq?'Hallo, schön dich kennenzulernen!':'Das ist aber ein schöner Name.'),'Gar nichts','Scratch zeigt einen Fehler an'],
+      explain:inp.includes('␣')?'Das Leerzeichen am Ende ist ein eigenes Zeichen. „Mia␣“ ist deshalb nicht gleich „Mia“.':eq?'Scratch unterscheidet beim Vergleich mit = <b>nicht</b> zwischen Groß- und Kleinschreibung. „'+inp+'“ gilt als gleich „Mia“.':'„Mira“ ist ein anderer Name, die Bedingung ist falsch.'}),2)}
+  return L(mk({topic:'falls … dann … sonst',prompt:'Wann reicht <q>falls … dann</q> ohne sonst-Teil?',c:'Wenn bei falscher Bedingung einfach nichts passieren soll',
+    w:['Wenn es zwei verschiedene Reaktionen geben soll','Wenn die Bedingung immer wahr ist','Wenn man eine Schleife braucht'],
+    explain:'Beispiel: „Falls die Punkte über 100 sind, sage Bonus!“ Sonst passiert nichts. Soll es zwei Reaktionen geben (z. B. schöner Name / Hallo), braucht man falls … dann … sonst.'}),1)}
+
+/* Flussdiagramm */
+const FCs=(t,x,y,txt,w=150,h=44)=>{const s='stroke="currentColor" stroke-width="2.2" fill="var(--card)"';let g='';
+  if(t==='o')g=`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" ${s}/>`;
+  if(t==='r')g=`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" ${s}/>`;
+  if(t==='p')g=`<polygon points="${x-w/2+14},${y-h/2} ${x+w/2},${y-h/2} ${x+w/2-14},${y+h/2} ${x-w/2},${y+h/2}" ${s}/>`;
+  if(t==='d')g=`<polygon points="${x},${y-h/2} ${x+w/2},${y} ${x},${y+h/2} ${x-w/2},${y}" ${s}/>`;
+  return g+(txt?`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" fill="currentColor">${txt}</text>`:'')};
+const FCA=(pts,lab,lx,ly)=>`<polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>${lab?`<text x="${lx}" y="${ly}" font-size="14" font-weight="700" fill="var(--blue)">${lab}</text>`:''}`;
+const FCsvg=(w,h,inner)=>`<div class="figbox" style="padding:6px"><svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Flussdiagramm"><defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="currentColor"/></marker></defs>${inner}</svg></div>`;
+const SYM=[['o','Start / Ende'],['r','Anweisung (Verarbeitung)'],['p','Ein- oder Ausgabe'],['d','Verzweigung (Bedingung)']];
+const symSvg=t=>FCsvg(170,70,FCs(t,85,35,'',t==='d'?120:140,t==='d'?56:42));
+function fcSimple(){return FCsvg(520,420,FCs('o',260,30,'Start',120,36)+FCA('260,48 260,78')+FCs('p',260,100,'Eingabe: Name',190,40)+FCA('260,120 260,150')
+  +FCs('d',260,185,'Name = Mia?',190,70)+FCA('165,185 110,185 110,268','ja',122,177)+FCA('355,185 410,185 410,268','nein',372,177)
+  +FCs('p',110,290,'Ausgabe: Schöner Name!',200,40)+FCs('p',410,290,'Ausgabe: Hallo!',170,40)
+  +`<polyline points="110,310 110,345 410,345 410,310" fill="none" stroke="currentColor" stroke-width="2"/>`+FCA('260,345 260,362')+FCs('o',260,380,'Ende',120,36))}
+function fcNested(){return FCsvg(560,520,FCs('o',260,25,'Start',120,34)+FCA('260,42 260,68')+FCs('p',260,90,'Eingabe: Tipp',170,40)+FCA('260,110 260,135')
+  +FCs('d',260,170,'Tipp < zahl?',180,66)+FCA('170,170 75,170 75,228','ja',95,162)+FCs('p',75,250,'Zu klein!',130,40)
+  +FCA('260,203 260,240 340,240 340,275','nein',268,228)+FCs('d',340,310,'Tipp > zahl?',180,66)
+  +FCA('250,310 195,310 195,368','ja',205,302)+FCs('p',195,390,'Zu groß!',130,40)
+  +FCA('430,310 480,310 480,368','nein',440,302)+FCs('p',480,390,'Richtig!',130,40)
+  +`<polyline points="75,270 75,455 480,455 480,410" fill="none" stroke="currentColor" stroke-width="2"/><line x1="195" y1="410" x2="195" y2="455" stroke="currentColor" stroke-width="2"/>`
+  +FCA('300,455 300,478')+FCs('o',300,497,'Ende',120,34))}
+function genFD(t){t=t??rnd(0,4);
+  if(t===0){const [s,m]=pick(SYM);return L(mk({topic:'Flussdiagramm',prompt:'Wofür steht dieses Symbol im Flussdiagramm?',visual:symSvg(s),c:m,w:SYM.filter(x=>x[0]!==s).map(x=>x[1]),
+    explain:'Oval: Start / Ende · Rechteck: Anweisung · Parallelogramm: Ein- oder Ausgabe · Raute: Verzweigung mit Bedingung (Ausgänge ja / nein).'}),1)}
+  if(t===1){const it=pick([[chip(ASK('Wie heißt du?')),'p','Eingabe'],[chip(SAY('Zu klein!')),'p','Ausgabe'],[chip(SET('zahl',IN(42))),'r','Anweisung'],[chip(B('ctl',`falls ${BOOL('<',ANS,VR('zahl'))}, dann`)),'d','Verzweigung'],[chip(HAT),'o','Start']]);
+    return L(mk({topic:'Flussdiagramm',prompt:`Mit welchem Symbol zeichnet man diesen Block im Flussdiagramm?<div style="margin-top:8px">${it[0]}</div>`,
+      c:symSvg(it[1]),w:SYM.filter(x=>x[0]!==it[1]).map(x=>symSvg(x[0])),layout:'fig',
+      explain:`Der Block ist eine ${it[2]}. Oval: Start / Ende · Rechteck: Anweisung · Parallelogramm: Ein-/Ausgabe · Raute: Verzweigung.`}),1)}
+  if(t===2){const n=pick(['Mia','Tom','mia']),eq=n.toLowerCase()==='mia';
+    return L(mk({topic:'Flussdiagramm lesen',prompt:`Die Eingabe ist <b>${n}</b>. Welche Ausgabe liefert das Flussdiagramm?`,visual:fcSimple(),
+      c:eq?'Schöner Name!':'Hallo!',w:[eq?'Hallo!':'Schöner Name!','Beide Ausgaben','Keine Ausgabe'],
+      explain:`An der Raute wird die Bedingung geprüft. ${eq?'Sie ist wahr, also geht es über „ja“.':'Sie ist falsch, also geht es über „nein“.'}${n==='mia'?' (In Scratch zählt „mia“ wie „Mia“, weil = Groß- und Kleinschreibung nicht unterscheidet.)':''}`}),2)}
+  if(t===3){const tip=pick([10,41,42,43,99]),r=zrOut(tip,42).replace('!','!');
+    return L(mk({ctx:'Die geheime Zahl ist <b>zahl = 42</b>.',topic:'Flussdiagramm lesen',prompt:`Die Eingabe ist <b>${tip}</b>. Welche Ausgabe liefert das Flussdiagramm?`,visual:fcNested(),
+      c:r,w:['Zu klein!','Zu groß!','Richtig!'].filter(x=>x!==r).concat(['Keine Ausgabe']),
+      explain:`Erste Raute: ${tip} &lt; 42 ist ${tip<42?'wahr → Zu klein!':'falsch → weiter über „nein“ zur zweiten Raute: '+tip+' &gt; 42 ist '+(tip>42?'wahr → Zu groß!':'falsch → Richtig!')}`}),2)}
+  const right=zrProg(42),swap=`<div class="stack">${HAT}${SET('zahl',IN(42))}${ASK('Dein Tipp?')}${IF(BOOL('<',ANS,VR('zahl')),[SAY2('Zu groß!')],[IF(BOOL('>',ANS,VR('zahl')),[SAY2('Zu klein!')],[SAY2('Richtig!')])])}</div>`;
+  const two=`<div class="stack">${HAT}${SET('zahl',IN(42))}${ASK('Dein Tipp?')}${IF(BOOL('<',ANS,VR('zahl')),[SAY2('Zu klein!')])}${IF(BOOL('>',ANS,VR('zahl')),[SAY2('Zu groß!')])}</div>`;
+  const inDann=`<div class="stack">${HAT}${SET('zahl',IN(42))}${ASK('Dein Tipp?')}${IF(BOOL('<',ANS,VR('zahl')),[IF(BOOL('>',ANS,VR('zahl')),[SAY2('Zu groß!')],[SAY2('Richtig!')])],[SAY2('Zu klein!')])}</div>`;
+  return L(mk({topic:'Flussdiagramm → Programm',prompt:'Welches Programm passt genau zu diesem Flussdiagramm?',visual:fcNested(),c:right,w:[swap,two,inDann],layout:'code',
+    explain:'Der nein-Ausgang der ersten Raute führt zur zweiten Raute: Die zweite Verzweigung steht also im <b>sonst</b>-Teil der ersten. Bei zwei einzelnen falls-Blöcken gäbe es kein „Richtig!“.'}),3)}
+
+/* ================= PIN ÄNDERN (AB Schul-Tablet) ================= */
+const SENDT=n=>B('ev',`sende ${DD(n)} an alle und warte`);
+const tabCtx='<b>Schul-Tablet:</b> Mias Tablet ist mit einer PIN geschützt. Mit Taste P meldet sie sich an, mit Taste N ändert sie ihre PIN.';
+const pScript=fixed=>`<div class="stack">${HATK('p')}${ASK('PIN?')}${IF(BOOL('=',ANS,fixed?IN('6789'):VR('PIN')),[SENDT('entsperren')],[SENDT('falsch')])}</div>`;
+const nScript=(o={})=>`<div class="stack">${HATK('n')}${ASK('Bisherige PIN?')}${IF(BOOL('=',ANS,o.fixed?IN('6789'):VR('PIN')),[ASK('Neue PIN?'),SET('neuePIN',ANS),ASK('Neue PIN wiederholen'),IF(BOOL('=',ANS,VR('neuePIN')),(o.gap?[GAP]:o.fixed?[]:[SET('PIN',VR('neuePIN'))]).concat([SENDT('geändert')]),[SENDT('falsch')])],[SENDT('falsch')])}</div>`;
+const flag=`<div class="stack">${HAT}${SET('PIN',IN('6789'))}</div>`;
+function genPin(t){t=t??rnd(0,5);
+  if(t===0)return L(mk({ctx:tabCtx,topic:'PIN ändern',prompt:'Mia ändert ihre PIN mit Taste N auf <b>1111</b>, das Tablet meldet <q>geändert</q>. Danach drückt sie P und gibt <b>1111</b> ein. Was passiert?',
+    visual:`<div class="duo">${capd('Taste P',pScript(true))}${capd('Taste N',nScript({fixed:true}))}</div>`,
+    c:'Das Tablet zeigt ABGELEHNT',w:['Das Tablet wird entsperrt','Das Tablet fragt nach der neuen PIN','Es passiert gar nichts'],
+    explain:'Taste P vergleicht immer noch mit der festen Zahl 6789. Die neue PIN wurde nirgends gespeichert, deshalb kennt P sie nicht. Lösung: eine Variable PIN, die alle Teilprogramme benutzen.'}),2);
+  if(t===1)return L(mk({ctx:tabCtx,topic:'PIN ändern',prompt:'Welcher Block gehört an das Fragezeichen, damit die neue PIN danach bei Taste P funktioniert?',visual:nScript({gap:true}),
+    c:chip(SET('PIN',VR('neuePIN'))),w:[chip(SET('neuePIN',VR('PIN'))),chip(SET('PIN',IN('6789'))),chip(CHG('PIN',1))],layout:'code',
+    explain:'<q>setze PIN auf neuePIN</q> überschreibt den gespeicherten Wert. Danach vergleicht Taste P automatisch mit der neuen PIN. Umgekehrt (setze neuePIN auf PIN) würde die alte PIN in neuePIN kopiert.'}),2);
+  if(t===2){const inp=pick(['6789','1111']);
+    return L(mk({ctx:tabCtx+' Mia hat ihre PIN gerade von 6789 auf 1111 geändert, ohne das Programm neu zu starten.',topic:'Mit Variable PIN',prompt:`Jetzt drückt jemand P und gibt <b>${inp}</b> ein. Was passiert?`,
+      visual:`<div class="duo">${capd('Grüne Flagge',flag)}${capd('Taste P',pScript(false))}</div>`,
+      c:inp==='1111'?'Das Tablet wird entsperrt':'Das Tablet zeigt ABGELEHNT',w:[inp==='1111'?'Das Tablet zeigt ABGELEHNT':'Das Tablet wird entsperrt','Es passiert gar nichts','Das Tablet wird blockiert'],
+      explain:`In der Variable PIN steht jetzt 1111, die 6789 wurde überschrieben. Taste P vergleicht mit PIN, also ${inp==='1111'?'passt 1111.':'wird die alte PIN 6789 abgewiesen.'}`}),2)}
+  if(t===3)return L(mk({ctx:tabCtx,topic:'Neustart',prompt:'Mia ändert ihre PIN auf <b>1111</b>. Danach klickt jemand auf die <b>grüne Flagge</b>. Dann gibt Mia bei Taste P <b>1111</b> ein. Was passiert?',
+    visual:`<div class="duo">${capd('Grüne Flagge',flag)}${capd('Taste P',pScript(false))}</div>`,
+    c:'Das Tablet zeigt ABGELEHNT',w:['Das Tablet wird entsperrt','Scratch zeigt einen Fehler an','Das Tablet fragt nach der alten PIN'],
+    explain:'Die grüne Flagge setzt PIN wieder auf 6789. Damit ist die neue PIN 1111 weg. Deshalb testet man die Änderung <b>ohne</b> Neustart.'}),3);
+  if(t===4){const k=rnd(1,3),right=Math.random()<.5;
+    const prog=`<div class="stack">${HATK('n')}${SET('versuche',IN(0))}${LOOP(3,[ASK('Bisherige PIN?'),IF(BOOL('=',ANS,VR('PIN')),[SENDT('PIN ändern'),B('ctl','stoppe dieses Skript')],[CHG('versuche',1)])])}${SENDT('blockieren')}</div>`;
+    const res=right&&k<=3?'Nach der richtigen PIN geht es zum PIN-Ändern, das Skript stoppt':'Das Tablet wird blockiert';
+    const seq=right?(k===1?'gleich beim ersten Versuch richtig':`${k-1}-mal falsch, dann richtig`):'dreimal falsch';
+    return L(mk({ctx:tabCtx+' Zusatz: Für die bisherige PIN gibt es höchstens drei Versuche.',topic:'Drei Versuche',prompt:`Jemand gibt die bisherige PIN ${seq} ein. Was passiert?`,visual:prog,
+      c:res,w:[res==='Das Tablet wird blockiert'?'Nach der richtigen PIN geht es zum PIN-Ändern, das Skript stoppt':'Das Tablet wird blockiert','Man darf unbegrenzt weiter probieren','Das Tablet wird nach dem ersten Fehler blockiert'],
+      explain:right?`Beim ${k}. Versuch ist die Bedingung wahr. <q>stoppe dieses Skript</q> beendet alles, der Block <q>blockieren</q> unter der Schleife wird nie erreicht.`:'Dreimal ist die Bedingung falsch, versuche zählt bis 3. Danach ist die Schleife zu Ende und es geht mit <q>blockieren</q> weiter.'}),3)}
+  return L(mk({ctx:tabCtx,topic:'Begründen',prompt:'Warum ist für die drei Versuche eine Wiederholung (Schleife) sinnvoll?',
+    c:'Fragen und Prüfen laufen bis zu dreimal gleich ab, und bei richtiger PIN wird vorzeitig abgebrochen',w:['Damit das Programm schneller läuft','Weil man Variablen nur in Schleifen benutzen darf','Damit man unbegrenzt viele Versuche hat'],
+    explain:'Ohne Schleife müsste man dieselben Blöcke dreimal untereinander kopieren. Mit Schleife ändert man die Anzahl an einer einzigen Stelle, z. B. auf 5 Versuche.'}),2)}
+
+/* ================= ZEICHENKETTEN (AB Zeichenkettenanalyse) ================= */
+const LEN=x=>`<span class="rep op">Länge von ${x}</span>`,CHAR=(n,x)=>`<span class="rep op">Zeichen ${n} von ${x}</span>`,CONT=(a,b)=>`<span class="bool op">${a} enthält ${b}?</span>`;
+const zkShow=h=>`<div class="stack">${h}</div>`;
+function genZK1(t){t=t??rnd(0,5);
+  if(t===0){const w=pick(['Apfel','Banane','Hallo Welt','Scratch','Informatik','Bersenbrück']),n=w.length;
+    return L(mk({topic:'Länge von',prompt:'Welchen Wert liefert dieser Block?',visual:zkShow(LEN(IN(w))),c:String(n),w:distinctW(n,[n-1,n+1,w.split(' ').length,n+2]).slice(0,3).map(String),
+      explain:`„${w}“ hat ${n} Zeichen.${w.includes(' ')?' Auch das Leerzeichen zählt als Zeichen.':''}`}),1)}
+  if(t===1){const w=pick(['Apfel','Banane','Scratch','Tablet']),k=rnd(1,w.length),c=w[k-1];
+    const ws=[w[k]||w[0],w[k-2]||w[w.length-1],String(k)].filter(x=>x!==c);
+    return L(mk({topic:'Zeichen … von',prompt:'Welchen Wert liefert dieser Block?',visual:zkShow(CHAR(IN(k),IN(w))),c:`„${c}“`,w:[...new Set(ws)].map(x=>`„${x}“`).concat(['„'+w+'“']),
+      explain:`Scratch beginnt bei 1 zu zählen: Das ${k}. Zeichen von „${w}“ ist „${c}“.`}),1)}
+  if(t===2){const it=pick([['Apfel','a',true],['Apfel','pf',true],['Apfel','x',false],['Banane','NAN',true],['Tablet','b',true],['Tablet','tt',false]]);
+    return L(mk({topic:'enthält',prompt:'Ist diese Bedingung wahr oder falsch?',visual:zkShow(CONT(IN(it[0]),IN(it[1]))),c:it[2]?'wahr':'falsch',w:[it[2]?'falsch':'wahr',String(it[0].length),'Fehler'],
+      explain:`${it[2]?`„${it[1]}“ kommt in „${it[0]}“ vor.`:`„${it[1]}“ kommt in „${it[0]}“ nicht vor.`} Groß- und Kleinschreibung spielen bei <q>enthält</q> keine Rolle.`}),2)}
+  if(t===3){const a=pick(['Hallo','Apfel','Guten']),b=pick(['Lea','Banane','Morgen']);
+    return L(mk({topic:'verbinde',prompt:'Welchen Text liefert dieser Block?',visual:zkShow(VERB(IN(a),IN(b))),c:`„${a}${b}“`,w:[`„${a} ${b}“`,`„${b}${a}“`,`„${a}+${b}“`],
+      explain:'verbinde hängt die Texte direkt aneinander, ohne Leerzeichen. Für ein Leerzeichen muss man es selbst einfügen, z. B. verbinde „Hallo “ und „Lea“.'}),1)}
+  if(t===4){const p=pick(['sommer26','katze','geheim123','abcdefg']),n=p.length,r=n<8?'Zu kurz!':'Passwort OK';
+    return L(mk({topic:'Eingaben prüfen',prompt:`Jemand gibt <b>${p}</b> ein. Was sagt die Katze?`,visual:zkShow(`${HAT}${ASK('Neues Passwort?')}${IF(BOOL('<',LEN(ANS),IN(8)),[SAY2('Zu kurz!')],[SAY2('Passwort OK')])}`),
+      c:Q(r),w:[Q(r==='Zu kurz!'?'Passwort OK':'Zu kurz!'),'Gar nichts',`${Q('Zu kurz!')} und ${Q('Passwort OK')}`],
+      explain:`„${p}“ hat ${n} Zeichen. ${n} &lt; 8 ist ${n<8?'wahr':'falsch'}.${n===8?' Grenzwert: Mit genau 8 Zeichen ist das Passwort lang genug.':''}`}),2)}
+  const it=pick([['0123 = 123',BOOL('=',IN('0123'),IN('123')),'wahr',['falsch','0123','Fehler'],'Beim Vergleich mit = behandelt Scratch beide als <b>Zahlen</b>: 0123 ist dieselbe Zahl wie 123.'],
+    ['Länge von 0123',LEN(IN('0123')),'4',['3','123','0'],'<q>Länge von</q> zählt die <b>Zeichen</b>. Die führende 0 ist ein Zeichen, also 4.'],
+    ['verbinde 0123 und 123',VERB(IN('0123'),IN('123')),'„0123123“',['„246“','„123123“','„0123 123“'],'verbinde arbeitet mit <b>Zeichenketten</b> und rechnet nicht: Die Zeichen werden einfach aneinandergehängt.']]);
+  return L(mk({topic:'Zahl oder Zeichenkette?',prompt:'Welches Ergebnis liefert Scratch?',visual:zkShow(it[1]),c:it[2],w:it[3],explain:it[4]}),3)}
+
+function qsProg(o={}){return `<div class="stack">${HATK('q')}${ASK('Zahl?')}${SET('summe',IN(0))}${SET('position',IN(o.p0??1))}${CB('ctl',`wiederhole ${LEN(ANS)} mal`,[B('vr',`ändere ${DD('summe')} um ${CHAR(VR('position'),ANS)}`),CHG('position',1)])}${SAYV('summe')}</div>`}
+function genZK2(t){t=t??rnd(0,4);
+  if(t===0){const z=String(rnd(100,9999)),s=[...z].reduce((a,b)=>a+ +b,0);
+    return L(mk({topic:'Quersumme',prompt:`Jemand gibt <b>${z}</b> ein. Welche Zahl sagt die Katze?`,visual:qsProg(),c:String(s),w:distinctW(s,[s-+z[z.length-1],s+1,z.length,+z[0],s-1,s+2]).slice(0,3).map(String),
+      explain:`Die Schleife geht die Zeichen von links nach rechts durch: ${[...z].join(' + ')} = ${s}.`}),2)}
+  if(t===1){const z=String(rnd(10,99999));
+    return L(mk({topic:'Wie oft?',prompt:`Jemand gibt <b>${z}</b> ein. Wie oft läuft die Schleife?`,visual:qsProg(),c:String(z.length),w:distinctW(z.length,[+z[0],z.length+1,z.length-1,10]).slice(0,3).map(String),
+      explain:`Die Schleife läuft <q>Länge von Antwort</q> mal. „${z}“ hat ${z.length} Zeichen.`}),1)}
+  if(t===2){const z=String(rnd(100,999)),s=[...z].slice(0,-1).reduce((a,b)=>a+ +b,0),full=[...z].reduce((a,b)=>a+ +b,0);
+    return L(mk({topic:'Fehler finden',prompt:`In diesem Programm startet position bei 0. Jemand gibt <b>${z}</b> ein. Welche Zahl sagt die Katze?`,visual:qsProg({p0:0}),
+      c:String(s),w:distinctW(s,[full,full-+z[0],0,s+1,s+2]).slice(0,3).map(String),
+      explain:`Scratch zählt ab 1. <q>Zeichen 0 von …</q> ist leer und zählt nichts. Danach kommen die Positionen 1 und 2, die letzte Ziffer wird nie erreicht: ${[...z].slice(0,-1).join(' + ')} = ${s} statt ${full}.`}),3)}
+  if(t===3){const w=pick(['melone','tablet','erdbeere','scratch','computer']),n=[...w].filter(c=>c==='e').length;
+    return L(mk({topic:'Zeichen zählen',prompt:`Jemand gibt <b>${w}</b> ein. Welche Zahl sagt die Katze?`,
+      visual:`<div class="stack">${HATK('e')}${ASK('Wort?')}${SET('anzahl',IN(0))}${SET('position',IN(1))}${CB('ctl',`wiederhole ${LEN(ANS)} mal`,[IF(BOOL('=',CHAR(VR('position'),ANS),IN('e')),[CHG('anzahl',1)]),CHG('position',1)])}${SAYV('anzahl')}</div>`,
+      c:String(n),w:distinctW(n,[w.length,n+1,n-1,1]).slice(0,3).map(String),explain:`Die Schleife prüft jedes Zeichen einzeln. In „${w}“ kommt e ${n}-mal vor.`}),3)}
+  return L(mk({topic:'Text durchlaufen',prompt:'Ein Programm soll jedes Zeichen einer Eingabe einzeln prüfen. Welche Wiederholungsanzahl passt?',
+    c:chip(CB('ctl',`wiederhole ${LEN(ANS)} mal`,[])),w:[chip(CB('ctl',`wiederhole ${IN(10)} mal`,[])),chip(CB('ctl',`wiederhole ${ANS} mal`,[])),chip(CB('ctl','wiederhole fortlaufend',[]))],layout:'code',
+    explain:'Wie lang die Eingabe ist, steht erst beim Ausführen fest. Mit <q>Länge von Antwort</q> passt die Schleife zu jeder Eingabe.'}),2)}
+
+/* ---------- Stationen ---------- */
+const GEN={alg:genAlg,robo:genRobo,fig:genFig,bug:genBug,cnt:genCnt,val:genVal,varv:genVarv,sitm:genSitM,sitt:genSitT,sitg:genSitG,code:genCode,say:genSay,cond:genCond,zr:genZR,fd:genFD,loopk:genLoopk,v4:genV4,v1:genV1,v2:genV2,v3:genV3,pin:genPin,zk1:genZK1,zk2:genZK2};
+const LV={alg:1,robo:1,fig:2,bug:2,cnt:2,val:1,varv:1,sitm:1,sitt:2,sitg:3,code:3,say:1,cond:2,loopk:2};
+const GROUPS={1:'Algorithmen und Sequenzen',2:'Schleifen',3:'Variablen (Aufzug)',4:'Bedingte Anweisung',5:'Das Schul-Tablet: Anmelden und PIN ändern',6:'Zeichenketten',7:'Gemischte Tests'};
+const T1=['alg','robo','fig','bug','cnt','val','varv','sitm','sitt','sitg'],T2=['code','say','cond','zr','fd','loopk','v4','v1','v2','v3','pin'],T3=['zk1','zk2'];
+const LEVELS=[
+  {id:'alg',g:1,name:'Was ist ein Algorithmus?',ex:'Eigenschaften, Sequenz, Programm'},
+  {id:'robo',g:1,name:'Sterne sammeln',ex:'Welches Programm führt zum Stern?'},
+  {id:'fig',g:2,name:'Programm ↔ Figur',ex:'Was zeichnet die Katze?'},
+  {id:'bug',g:2,name:'Fehler finden',ex:'Was gehört in den Schleifenrumpf?'},
+  {id:'cnt',g:2,name:'Wie oft?',ex:'verschachtelte Schleifen, Eieruhr'},
+  {id:'val',g:3,name:'Welchen Wert hat die Variable?',ex:'setze, ändere, Schleife'},
+  {id:'varv',g:3,name:'Variablen verstehen',ex:'Namen, Antwort, Stern mit Zacken'},
+  {id:'sitm',g:3,name:'Was merkt sich das Programm?',ex:'Variable, Startwert, fehlender Block'},
+  {id:'sitt',g:3,name:'Durchspielen',ex:'Tasten drücken, Wert vorhersagen'},
+  {id:'sitg',g:3,name:'Grenzen und Testfälle',ex:'falls-Bedingung, falsche Eingaben, Tests'},
+  {id:'code',g:3,name:'Zugangscodes',ex:'Wer darf wohin? Code prüfen'},
+  {id:'say',g:4,name:'Was sagt die Katze?',ex:'falls … dann … sonst'},
+  {id:'cond',g:4,name:'Die richtige Bedingung',ex:'Grenzwerte, und / oder'},
+  {id:'zr',g:4,name:'Zahlenraten',ex:'zu klein, zu groß, Strategie, Testtabelle'},
+  {id:'fd',g:4,name:'Flussdiagramm',ex:'Symbole, Diagramm lesen'},
+  {id:'loopk',g:4,name:'Welche Schleife passt?',ex:'Zählschleife, wiederhole bis, fortlaufend'},
+  {id:'v4',g:4,name:'Fachbegriffe',ex:'Verzweigung, Bedingung, Zweig …'},
+  {id:'v1',g:5,name:'Anmeldung durchspielen',ex:'Was passiert bei welcher Eingabe?'},
+  {id:'v2',g:5,name:'Planen und testen',ex:'Testfälle, Aufbau'},
+  {id:'v3',g:5,name:'Eingaben merken',ex:'Antwort, Variable, zweimal eingeben'},
+  {id:'pin',g:5,name:'PIN ändern',ex:'Variable PIN, Neustart, drei Versuche'},
+  {id:'zk1',g:6,name:'Operatoren für Texte',ex:'Länge, Zeichen, enthält, verbinde'},
+  {id:'zk2',g:6,name:'Texte durchlaufen',ex:'Quersumme, Zeichen zählen'},
+  {id:'t1',g:7,mix:true,test:true,name:'Test 1: Grundlagen',ex:'Algorithmen, Schleifen, Variablen',pool:T1},
+  {id:'t2',g:7,mix:true,test:true,name:'Test 2: Verzweigungen',ex:'Bedingte Anweisung, Schul-Tablet',pool:T2},
+  {id:'t3',g:7,mix:true,test:true,name:'Abschlusstest ohne Zeichenketten',ex:'alles außer Zeichenketten',pool:T1.concat(T2)},
+  {id:'t4',g:7,mix:true,test:true,name:'Abschlusstest mit Zeichenketten',ex:'alle Themen',pool:T1.concat(T2,T3)}
+];
+
+let team=false,S=null,SEEN=new Set();
+function best(id){try{return +localStorage.getItem('sl-best-'+id)||0}catch(e){return 0}}
+function saveBest(id,v){try{if(v>best(id))localStorage.setItem('sl-best-'+id,v)}catch(e){}}
+const starsFor=c=>c>=9?3:c>=7?2:c>=5?1:0;
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+let VIS=[];
+const UB=()=>{try{return location.hash==='#ub'}catch(e){return false}};
+function renderHome(){
+  const ub=UB(),L=VIS=ub?LEVELS.filter(l=>l.ub||l.ubOnly).sort((a,b)=>(b.id==='code')-(a.id==='code')||(a.ubOnly?1:0)-(b.ubOnly?1:0)):LEVELS.filter(l=>!l.ubOnly);
+  $('levels').innerHTML=(ub?`<h3 class="grp">Für heute: Verzweigungen in neuen Situationen</h3>`:'')+L.map((l,i)=>(!ub&&(i===0||L[i-1].g!==l.g)?`<h3 class="grp">${GROUPS[l.g]}</h3>`:'')+`<button class="lvl${l.mix?' mix':''}" data-id="${l.id}">
+    <span class="no">Station ${i+1}</span><span class="name">${l.name}</span><span class="ex">${l.ex}</span>
+    <span class="stars" aria-label="Bestwert ${best(l.id)} von 3 Sternen">${starStr(best(l.id))}</span></button>`).join('')}
+window.addEventListener('hashchange',()=>{if(!$('home').hidden)renderHome()});
+$('levels').addEventListener('click',e=>{const b=e.target.closest('.lvl');if(b)start(b.dataset.id)});
+function show(id){['home','game','end'].forEach(x=>$(x).hidden=x!==id)}
+const sig=q=>q.ctx+q.prompt+q.visual+q.options.map(o=>o.html).sort().join('');
+function newQ(gk){let q,t=0;do{q=GEN[gk]();t++}while(SEEN.has(sig(q))&&t<40);SEEN.add(sig(q));q._g=gk;return q}
+function start(id){
+  DECK={};SEEN=new Set();
+  const lvl=LEVELS.find(l=>l.id===id),pool=lvl.pool?shuffle(lvl.pool):null,qs=[];
+  for(let i=0;i<10;i++)qs.push(newQ(pool?pool[i%pool.length]:id));
+  const lv=q=>q.lvl||LV[q._g]||2,len=q=>((q.ctx||'')+q.prompt).replace(/<[^>]*>/g,'').length+q.visual.length/40;
+  if(lvl.test)qs.sort((x,y)=>(lv(x)-lv(y))||(len(x)-len(y)));
+  S={id,qs:(pool&&!lvl.test)?shuffle(qs):qs,i:0,res:[],pts:[0,0],correct:[0,0],streak:0};
+  show('game');ask();try{window.scrollTo(0,0)}catch(e){}
+}
+function scoreBox(){
+  if(!team)return `<span class="pill">Punkte: ${S.pts[0]}</span><span class="pill">Serie: ${S.streak}</span>`;
+  const t=S.i%2;
+  return `<span class="pill team-a">${t===0?'▶ ':''}Team Orange: ${S.pts[0]}</span><span class="pill team-b">${t===1?'▶ ':''}Team Blau: ${S.pts[1]}</span>`}
+function ask(){
+  const q=S.qs[S.i];
+  $('dots').innerHTML=S.qs.map((_,i)=>`<span class="dot ${i<S.i?(S.res[i]?'ok':'no'):i===S.i?'now':''}"></span>`).join('');
+  $('scorebox').innerHTML=scoreBox();
+  {const n=VIS.findIndex(l=>l.id===S.id),lv=LEVELS.find(l=>l.id===S.id);$('topic').textContent=`Station ${n+1} · ${lv.name} — Aufgabe ${S.i+1} von 10 · ${q.topic}`;}
+  $('prompt').innerHTML=(q.ctx?`<div class="ctxbox">${q.ctx}</div>`:'')+q.prompt;$('visual').innerHTML=q.visual;
+  $('fb').hidden=true;$('next').hidden=true;$('skip').hidden=false;
+  $('answer').innerHTML=`<div class="opts ${q.layout}">${q.options.map((op,i)=>`<button class="opt" data-k="${op.k}" aria-keyshortcuts="${'ABCD'[i]}"><span class="let">${'ABCD'[i]}</span><span class="otx">${op.html}</span></button>`).join('')}</div>`;
+  $('answer').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.k===q.answer;
+    $('answer').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.k===q.answer)x.classList.add('right')});
+    if(!ok)b.classList.add('wrong');done(ok)});
+  fitAll();
+}
+/* Breite Inhalte verkleinern statt seitlich scrollen */
+function fitEl(el,box){el.style.zoom='';const w=el.scrollWidth,a=box.clientWidth;if(w>a&&a>0)el.style.zoom=Math.max(.45,(a-2)/w).toFixed(3)}
+function fitAll(){
+  document.querySelectorAll('#answer .opt').forEach(o=>{const t=o.querySelector('.otx');if(!t)return;const cs=getComputedStyle(o);
+    const box={clientWidth:o.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)};fitEl(t,box)});
+  const v=$('visual');[...v.children].forEach(c=>fitEl(c,v));
+}
+window.addEventListener('resize',()=>{if(!$('game').hidden)fitAll()});
+function done(ok){
+  const q=S.qs[S.i],t=team?S.i%2:0;S.res.push(ok);
+  if(ok){S.correct[t]++;S.streak++;S.pts[t]+=10+(!team&&S.streak>=3?5:0)}else S.streak=0;
+  $('scorebox').innerHTML=scoreBox();
+  const idx=q.options.findIndex(x=>x.k===q.answer),fb=$('fb');fb.className='fb '+(ok?'ok':'no');
+  fb.innerHTML=`<b class="h">${ok?'Richtig!':'Nicht ganz.'}</b>${ok?'':`<span>Richtig wäre <b>${'ABCD'[idx]}</b>.</span>`}<span>${q.explain}</span>`;
+  fb.hidden=false;$('skip').hidden=true;$('next').hidden=false;$('next').textContent=S.i===9?'Ergebnis zeigen':'Weiter';
+}
+$('skip').onclick=()=>{S.qs[S.i]=newQ(S.qs[S.i]._g);ask()};
+$('next').onclick=()=>{if(S.i<9){S.i++;ask();try{$('game').scrollIntoView({block:'start'})}catch(e){}}else finish()};
+$('quit').onclick=()=>{renderHome();show('home')};
+function finish(){
+  const lvl=LEVELS.find(l=>l.id===S.id);let html;
+  if(!team){const c=S.correct[0],st=starsFor(c);saveBest(S.id,st);
+    html=`<h2>${lvl.name}</h2><div class="bigstars" aria-label="${st} von 3 Sternen">${starStr(st)}</div>
+      <div class="score">${c} von 10 richtig</div><p class="note">${S.pts[0]} Punkte · ${st===3?'Stark! Nehmt euch die nächste Station vor.':st>=1?'Gut! Noch eine Runde für drei Sterne?':'Lest die Erklärungen noch einmal und versucht es erneut.'}</p>`;
+  }else{const [a,b]=S.pts;
+    html=`<h2>${lvl.name} · Team-Duell</h2><div class="score"><span class="team-a">Orange ${a}</span> : <span class="team-b">${b} Blau</span></div>
+      <p class="note">${a===b?'Unentschieden!':(a>b?'Team Orange':'Team Blau')+' gewinnt.'}</p>`}
+  $('end').innerHTML=html+`<div class="row" style="justify-content:center"><button class="btn" id="again">Neue Runde</button><button class="btn ghost" id="back">Andere Station</button></div>`;
+  show('end');$('again').onclick=()=>start(S.id);$('back').onclick=()=>{renderHome();show('home')};
+}
+function setMode(t){team=t;$('mSolo').setAttribute('aria-pressed',!t);$('mTeam').setAttribute('aria-pressed',t)}
+$('mSolo').onclick=()=>setMode(false);$('mTeam').onclick=()=>setMode(true);
+document.addEventListener('keydown',e=>{if($('game').hidden||e.ctrlKey||e.metaKey||e.altKey)return;const i='abcd'.indexOf(e.key.toLowerCase());
+  if(i<0)return;const b=$('answer').querySelectorAll('.opt')[i];if(b&&!b.disabled)b.click()});
+renderHome();
+(function(){const d=document,el=d.documentElement,b=$('fs');
+const req=el.requestFullscreen||el.webkitRequestFullscreen,ex=d.exitFullscreen||d.webkitExitFullscreen;
+const on=()=>d.fullscreenElement||d.webkitFullscreenElement;
+if(!req){b.hidden=true;return}
+const upd=()=>{b.textContent=on()?'✕ Vollbild beenden':'⛶ Vollbild'};
+b.onclick=()=>{try{const r=on()?ex.call(d):req.call(el);if(r&&r.catch)r.catch(()=>{b.hidden=true})}catch(e){b.hidden=true}};
+d.addEventListener('fullscreenchange',upd);d.addEventListener('webkitfullscreenchange',upd);})();
+</script>
+</body></html>
