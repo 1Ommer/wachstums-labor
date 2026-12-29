@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Robo-Werkstatt</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{
+  --bg:#f6f7fb;--card:#fff;--fg:#1b2340;--dim:#5d6683;--line:#d9ddea;--wall:#4a5270;
+  --accent:#c94b08;--accent-ink:#fff;--blue:#2f5bd3;--blue-soft:#e6ecfb;
+  --ok:#1f8a5b;--ok-soft:#e3f4ec;--no-soft:#fbe7e7;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#11141d;--card:#1a1f2c;--fg:#e8ebf4;--dim:#9aa3bd;--line:#2e3547;--wall:#59627f;
+  --accent:#ff8a3d;--accent-ink:#1a1206;--blue:#86a6ff;--blue-soft:#222c48;
+  --ok:#4fc58e;--ok-soft:#173327;--no-soft:#3a1d1f;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:20px}
+.home-link{color:var(--blue);font-weight:700;align-self:flex-start}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,6.5vw,44px);line-height:1;margin:0;letter-spacing:-.5px}
+h2{font-family:var(--display);font-weight:600;font-size:24px;margin:0;text-wrap:balance}
+.sub{color:var(--dim);margin:6px 0 0;font-size:16px}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.grp{grid-column:1/-1;margin:8px 0 -4px;font-size:18px;color:var(--dim)}
+.lvl{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.lvl:hover{border-color:var(--blue)}
+.lvl .no{font-size:14px;font-weight:700;color:var(--blue)}
+.lvl .name{font-family:var(--display);font-size:20px;font-weight:600;line-height:1.2}
+.lvl .ex{color:var(--dim);font-size:15px}
+.lvl .stars{color:var(--accent);font-size:16px;letter-spacing:2px;margin-top:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.task{margin:0;max-width:46em}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.maps{display:flex;gap:8px;flex-wrap:wrap}
+.maps button{border:2px solid var(--line);background:transparent;border-radius:999px;padding:6px 16px;font-weight:700;font-size:16px}
+.maps button[aria-pressed="true"]{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+#board svg{display:block;max-width:100%;max-height:400px;margin:0 auto;border-radius:10px}
+#robot{transition:transform .28s ease-in-out}
+#robot.fast{transition-duration:.1s}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:700;background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--fg);padding:10px 16px}
+.btn:disabled{opacity:.45;cursor:default}
+.check{display:inline-flex;gap:8px;align-items:center;font-size:16px;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--blue)}
+.fb{border-radius:12px;padding:12px 16px}
+.fb.ok{background:var(--ok-soft)} .fb.no{background:var(--no-soft)}
+.fb b.h{font-family:var(--display);font-size:20px;display:block}
+.fb p{margin:4px 0 0}
+.bigstars{color:var(--accent);font-size:28px;letter-spacing:4px;line-height:1.2}
+h3{font-size:16px;margin:0;color:var(--dim)}
+.head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.count{font-size:16px;color:var(--dim)}
+/* Blöcke */
+.pal{display:flex;flex-wrap:wrap;gap:8px}
+.bk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:0;border-radius:6px;padding:8px 14px;min-height:44px;color:#fff;font-weight:700;font-size:17px;text-align:left;cursor:pointer}
+.mo{background:#2f6fd0}.ctl{background:#a05f00}.hat{background:#806000;border-radius:20px 20px 6px 6px;cursor:default}
+.bk select{color:#1b2340;background:#fff;border:0;border-radius:999px;padding:4px 8px;font-weight:700;font-size:16px;min-height:32px;max-width:100%}
+.prog{display:flex;flex-direction:column;align-items:flex-start;gap:3px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:200px;overflow-x:auto}
+.cont{display:flex;flex-direction:column;align-items:flex-start;max-width:100%}
+.cont>.bk{border-radius:6px 6px 6px 0}
+.cont>.mid{border-radius:0 6px 6px 0;cursor:default;min-height:34px;padding-block:4px}
+.in{display:flex;flex-direction:column;align-items:flex-start;gap:3px;border-left:14px solid #a05f00;padding:3px 0 3px 4px;max-width:100%}
+.ft{height:14px;width:110px;background:#a05f00;border-radius:0 0 6px 6px}
+.slot{border:2px dashed var(--line);background:transparent;color:var(--dim);border-radius:6px;min-height:40px;padding:4px 14px;font-size:15px;font-weight:700}
+.slot.on{border-color:var(--accent);color:var(--fg)}
+.caret{height:5px;width:150px;border-radius:3px;background:var(--accent)}
+.sel{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--accent);z-index:1}
+.run{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ok);z-index:1}
+.crash{box-shadow:0 0 0 3px var(--card),0 0 0 6px #d32f2f;z-index:1}
+@media (max-width:780px){.play{grid-template-columns:1fr}.card{padding:16px}#board svg{max-height:300px}}
+@media (prefers-reduced-motion:reduce){#robot{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home-link" href="../">← Alle Spiele</a>
+  <header>
+    <h1>Robo-Werkstatt</h1>
+    <p class="sub">Baut ein Programm aus Blöcken und bringt den Roboter ans Ziel.</p>
+  </header>
+
+  <section id="home"><div class="levels" id="levels"></div></section>
+
+  <section id="game" class="card" hidden>
+    <h2 id="title"></h2>
+    <p class="task" id="task"></p>
+    <div class="play">
+      <div class="col">
+        <div class="maps" id="maps" role="group" aria-label="Karte"></div>
+        <div id="board"></div>
+        <div class="row">
+          <button class="btn" id="go">▶ Start</button>
+          <button class="btn ghost" id="step">Ein Schritt</button>
+          <button class="btn ghost" id="reset">Zurücksetzen</button>
+          <label class="check"><input type="checkbox" id="fast">schnell</label>
+        </div>
+        <div class="fb" id="fb" aria-live="polite" hidden></div>
+        <div class="row"><button class="btn" id="next" hidden>Nächste Mission</button></div>
+      </div>
+      <div class="col">
+        <h3>Blöcke: antippen zum Einfügen</h3>
+        <div class="pal" id="pal"></div>
+        <div class="head"><h3>Euer Programm</h3><span class="count" id="count"></span></div>
+        <div class="row">
+          <button class="btn ghost" id="del">Löschen</button>
+          <button class="btn ghost" id="up" aria-label="Block nach oben">↑</button>
+          <button class="btn ghost" id="down" aria-label="Block nach unten">↓</button>
+          <button class="btn ghost" id="clear">Alles löschen</button>
+        </div>
+        <div class="prog" id="prog"></div>
+      </div>
+    </div>
+    <div><button class="btn ghost" id="quit">Zurück zur Auswahl</button></div>
+  </section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const DIR=[[1,0],[0,1],[-1,0],[0,-1]];
+const COND={wall:'Wand vorne',left:'Weg links frei',right:'Weg rechts frei'};
+const stairs=k=>{const m=[];for(let y=0;y<=k;y++){let r='';for(let x=0;x<=k;x++)r+=(x===y||x===y+1)?'.':'#';m.push(r)}return {m,s:[0,0,0],z:[k,k]}};
+/* Karten: # Wand, . Boden, * Stern. s = Start [x, y, Richtung], z = Ziel. par = Blöcke für drei Sterne */
+const LEVELS=[
+  {g:'Sequenz',name:'Erste Schritte',ex:'Anweisungen nacheinander',pal:['go','l','r'],par:5,
+   t:'Bringt den Roboter zur Fahne. Rechts und links gelten aus Sicht des Roboters.',
+   e:'Euer Programm ist eine <b>Sequenz</b>: Die Anweisungen laufen nacheinander von oben nach unten.',
+   maps:[{m:['...','##.','##.'],s:[0,0,0],z:[2,2]}]},
+  {g:'Sequenz',name:'Stern im Knick',ex:'die Reihenfolge entscheidet',pal:['go','l','r'],par:7,
+   t:'Sammelt den Stern ein und lauft dann zur Fahne.',
+   e:'Dreht ihr zu früh oder zu spät, landet der Roboter woanders. In einer Sequenz ist die <b>Reihenfolge</b> entscheidend.',
+   maps:[{m:['..#','#*.','##.'],s:[0,0,0],z:[2,2]}]},
+  {g:'Zählschleife',name:'Langer Flur',ex:'wiederholen statt kopieren',pal:['go','l','r','rep'],par:2,
+   t:'Der Weg ist lang. Schafft ihr es mit nur 2 Blöcken?',
+   e:'Die Anzahl der Schritte steht fest. Dafür passt eine <b>Zählschleife</b>. Was wiederholt wird, heißt <b>Schleifenrumpf</b>.',
+   maps:[{m:['........'],s:[0,0,0],z:[7,0]}]},
+  {g:'Zählschleife',name:'Treppe',ex:'das Muster finden',pal:['go','l','r','rep'],par:5,
+   t:'Sucht das Muster, das sich wiederholt. Es passt in eine Schleife.',
+   e:'Eine Stufe besteht aus vier Anweisungen. Nach jeder Stufe schaut der Roboter wieder nach rechts, deshalb passt derselbe <b>Schleifenrumpf</b> dreimal.',
+   maps:[stairs(3)]},
+  {g:'Zählschleife',name:'Rundgang',ex:'Schleife in der Schleife',pal:['go','l','r','rep'],par:4,
+   t:'Lauft einmal außen herum, sammelt alle Sterne und kommt zurück zum Start.',
+   e:'Die innere Schleife läuft eine Seite, die äußere wiederholt das für vier Seiten. Das ist eine <b>verschachtelte Schleife</b>.',
+   maps:[{m:['...*','.##.','.##.','*..*'],s:[0,0,0],z:[0,0]}]},
+  {g:'Bedingte Schleife',name:'Flur ohne Maß',ex:'ein Programm, zwei Karten',pal:['go','l','r','rep','until'],par:2,
+   t:'Euer Programm muss auf <b>beiden</b> Karten funktionieren. Die Flure sind verschieden lang.',
+   e:'Eine feste Anzahl passt nur zu einer Karte. Mit <b>wiederhole bis</b> entscheidet eine Bedingung. So wird das Programm <b>allgemeingültig</b>.',
+   maps:[{m:['....'],s:[0,0,0],z:[3,0]},{m:['.......'],s:[0,0,0],z:[6,0]}]},
+  {g:'Bedingte Schleife',name:'Treppe in zwei Größen',ex:'Muster mit Bedingung',pal:['go','l','r','rep','until'],par:5,
+   t:'Eine kleine und eine große Treppe, aber nur ein Programm für <b>beide</b> Karten.',
+   e:'Der Schleifenrumpf bleibt gleich, nur die Anzahl der Durchläufe ist verschieden. Die prüft das Programm selbst.',
+   maps:[stairs(2),stairs(4)]},
+  {g:'Verzweigung',name:'Wand voraus',ex:'falls Wand vorne',pal:['go','l','r','rep','until','if','ife'],conds:['wall'],par:4,
+   t:'Der Weg biegt immer nach rechts ab, aber jedes Mal woanders. Lasst den Roboter prüfen, ob vor ihm eine Wand ist.',
+   e:'Die <b>Verzweigung</b> steht in der Schleife. Deshalb wird die Bedingung bei jedem Durchlauf neu geprüft.',
+   maps:[{m:['....','###.','###.','#...'],s:[0,0,0],z:[1,3]},{m:['..','#.','#.'],s:[0,0,0],z:[1,2]}]},
+  {g:'Verzweigung',name:'Links abbiegen',ex:'den Weg selbst finden',pal:['go','l','r','rep','until','if','ife'],conds:['wall','left','right'],par:4,
+   t:'Jetzt geht es nach links. Der Roboter kann auch prüfen, ob neben ihm ein Weg frei ist.',
+   e:'Ohne sonst-Zweig ist es eine <b>einseitige Verzweigung</b>: Ist die Bedingung falsch, passiert an dieser Stelle nichts.',
+   maps:[{m:['#...','###.','###.','....'],s:[0,3,0],z:[1,0]},{m:['#.','#.','..'],s:[0,2,0],z:[1,0]}]},
+  {g:'Verzweigung',name:'Labyrinth',ex:'für Profis',pal:['go','l','r','rep','until','if','ife'],conds:['wall','left','right'],par:7,
+   t:'Ein Programm für <b>beide</b> Labyrinthe. Tipp: Stellt euch vor, ihr haltet immer die linke Hand an der Wand.',
+   e:'Das ist die <b>Linke-Hand-Regel</b>. Sie löst jedes Labyrinth ohne Rundwege, auch wenn der Roboter in Sackgassen läuft. Im sonst-Zweig steckt eine zweite Verzweigung, sie ist also <b>geschachtelt</b>.',
+   maps:[{m:['...','#.#','#..'],s:[0,0,0],z:[2,2]},{m:['..#..','#.#.#','#...#','#.###','#....'],s:[0,0,0],z:[4,4]}]}
+];
+const LIMIT=600;
+
+let lv=0,mapI=0,prog=[],cur={p:0,s:'body',i:0},sel=null,uid=1,saved={};
+let W=null,run=null,timer=null,rot=0,mark=null;
+const best=i=>{try{return +localStorage.getItem('rw-best-'+i)||0}catch(e){return 0}};
+const saveBest=(i,v)=>{try{if(v>best(i))localStorage.setItem('rw-best-'+i,v)}catch(e){}};
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+
+/* ---------- Programm bearbeiten ---------- */
+const isC=t=>t==='rep'||t==='until'||t==='if'||t==='ife';
+const make=t=>({id:uid++,t,...(t==='rep'?{n:2}:{}),...(t==='if'||t==='ife'?{c:LEVELS[lv].conds[0]}:{}),...(isC(t)?{body:[]}:{}),...(t==='ife'?{els:[]}:{})});
+function find(id,list=prog,p=0,s='body'){for(let i=0;i<list.length;i++){const n=list[i];if(n.id===id)return {n,list,i,p,s};
+  for(const k of ['body','els'])if(n[k]){const r=find(id,n[k],n.id,k);if(r)return r}}return null}
+const listOf=c=>c.p?find(c.p).n[c.s]:prog;
+const count=l=>l.reduce((a,n)=>a+1+(n.body?count(n.body):0)+(n.els?count(n.els):0),0);
+function insert(t){stop();const n=make(t);listOf(cur).splice(cur.i,0,n);sel=n.id;
+  cur=isC(t)?{p:n.id,s:'body',i:0}:{...cur,i:cur.i+1};edited()}
+function select(id){const f=find(id);sel=id;cur={p:f.p,s:f.s,i:f.i+1};renderProg()}
+function edited(){resetWorld();renderProg()}
+
+function txt(t){return {go:'gehe einen Schritt',l:'drehe dich nach links ↺',r:'drehe dich nach rechts ↻',rep:'wiederhole … mal',until:'wiederhole bis Ziel erreicht',if:'falls … dann',ife:'falls … dann … sonst'}[t]}
+const selOpt=(id,k,vals,v)=>`<select data-id="${id}" data-k="${k}" aria-label="${k==='n'?'Anzahl':'Bedingung'}">${vals.map(([a,b])=>`<option value="${a}"${String(a)===String(v)?' selected':''}>${b}</option>`).join('')}</select>`;
+function nodeHTML(n){
+  const cls=(n.id===mark?.id?(mark.crash?' crash':' run'):n.id===sel?' sel':'');
+  if(!isC(n.t))return `<button type="button" class="bk mo${cls}" data-id="${n.id}">${txt(n.t)}</button>`;
+  const h=n.t==='rep'?`wiederhole ${selOpt(n.id,'n',[2,3,4,5,6,7,8,9,10].map(x=>[x,x]),n.n)} mal`:n.t==='until'?txt('until'):`falls ${selOpt(n.id,'c',LEVELS[lv].conds.map(c=>[c,COND[c]]),n.c)} dann`;
+  return `<div class="cont"><div class="bk ctl${cls}" data-id="${n.id}" role="button" tabindex="0">${h}</div>${listHTML(n.body,n.id,'body')}${n.els?`<div class="bk ctl mid">sonst</div>${listHTML(n.els,n.id,'els')}`:''}<div class="ft"></div></div>`;
+}
+function listHTML(l,p,s){
+  const here=cur.p===p&&cur.s===s,end=here&&cur.i>=l.length;let h='';
+  l.forEach((n,i)=>{if(here&&cur.i===i)h+='<div class="caret"></div>';h+=nodeHTML(n)});
+  h+=`<button type="button" class="slot${end?' on':''}" data-p="${p}" data-s="${s}">${end?'Hier kommt der nächste Block hin':'+ hier einfügen'}</button>`;
+  return p?`<div class="in">${h}</div>`:h;
+}
+function renderProg(){
+  $('prog').innerHTML=`<div class="bk hat">Wenn Start gedrückt wird</div>`+listHTML(prog,0,'body');
+  const n=count(prog),f=sel&&find(sel);
+  $('count').textContent=`${n} ${n===1?'Block':'Blöcke'} · drei Sterne mit höchstens ${LEVELS[lv].par}`;
+  $('del').disabled=!f;$('up').disabled=!f||f.i===0;$('down').disabled=!f||f.i===f.list.length-1;$('clear').disabled=!n;
+}
+$('pal').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)insert(b.dataset.t)});
+$('prog').addEventListener('click',e=>{
+  if(e.target.closest('select'))return;
+  const s=e.target.closest('.slot');
+  if(s){stop();const p=+s.dataset.p,k=s.dataset.s;cur={p,s:k,i:0};cur.i=listOf(cur).length;sel=null;edited();return}
+  const b=e.target.closest('[data-id]');if(b){stop();resetWorld();select(+b.dataset.id)}});
+$('prog').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('div[data-id]')){e.preventDefault();e.target.click()}});
+$('prog').addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;stop();
+  const n=find(+s.dataset.id).n;n[s.dataset.k]=s.dataset.k==='n'?+s.value:s.value;edited()});
+$('del').onclick=()=>{const f=find(sel);if(!f)return;stop();f.list.splice(f.i,1);cur={p:f.p,s:f.s,i:f.i};sel=f.i>0?f.list[f.i-1].id:null;edited()};
+const move=d=>{const f=find(sel);if(!f||!f.list[f.i+d])return;stop();f.list.splice(f.i,1);f.list.splice(f.i+d,0,f.n);cur={p:f.p,s:f.s,i:f.i+d+1};edited()};
+$('up').onclick=()=>move(-1);$('down').onclick=()=>move(1);
+$('clear').onclick=()=>{stop();prog=[];cur={p:0,s:'body',i:0};sel=null;edited()};
+
+/* ---------- Welt ---------- */
+const map=()=>LEVELS[lv].maps[mapI];
+const free=(x,y)=>{const m=map().m;return y>=0&&y<m.length&&x>=0&&x<m[0].length&&m[y][x]!=='#'};
+function resetWorld(){
+  const {m,s}=map(),stars=new Set();m.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='*')stars.add(x+','+y)}));
+  W={x:s[0],y:s[1],d:s[2],stars,steps:0};rot=s[2]*90;run=null;mark=null;
+  $('fb').hidden=true;$('next').hidden=true;drawBoard();
+}
+function drawBoard(){
+  const {m,z}=map(),C=60,w=m[0].length*C,h=m.length*C;let g='';
+  m.forEach((r,y)=>[...r].forEach((c,x)=>{g+=`<rect x="${x*C+1}" y="${y*C+1}" width="${C-2}" height="${C-2}" rx="7" fill="var(--${c==='#'?'wall':'blue-soft'})"/>`}));
+  g+=`<g transform="translate(${z[0]*C} ${z[1]*C})"><path d="M19 50V11" stroke="var(--fg)" stroke-width="4" stroke-linecap="round"/><path d="M21 11h25l-7 9 7 9H21z" fill="var(--ok)"/></g>`;
+  for(const s of W.stars){const [x,y]=s.split(',').map(Number);g+=`<text x="${x*C+30}" y="${y*C+43}" text-anchor="middle" font-size="38" fill="#e0a100">★</text>`}
+  g+=`<g id="robot"><rect x="-17" y="-22" width="32" height="7" rx="3" fill="var(--fg)"/><rect x="-17" y="15" width="32" height="7" rx="3" fill="var(--fg)"/><rect x="-19" y="-17" width="36" height="34" rx="9" fill="var(--accent)"/><path d="M17 -9L27 0L17 9z" fill="var(--fg)"/><circle cx="6" cy="-7" r="4.5" fill="#fff"/><circle cx="6" cy="7" r="4.5" fill="#fff"/></g>`;
+  $('board').innerHTML=`<svg viewBox="0 0 ${w} ${h}" width="${w*1.25}" role="img" aria-label="Karte mit Roboter, Wänden${W.stars.size?', Sternen':''} und Zielfahne">${g}</svg>`;
+  placeRobot();
+  $('maps').hidden=LEVELS[lv].maps.length<2;
+  $('maps').innerHTML=LEVELS[lv].maps.map((_,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===mapI}">Karte ${i+1}</button>`).join('');
+}
+function placeRobot(){const r=$('robot');r.classList.toggle('fast',$('fast').checked);r.style.transform=`translate(${W.x*60+30}px,${W.y*60+30}px) rotate(${rot}deg)`}
+$('maps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stop();mapI=+b.dataset.i;edited()}});
+
+/* ---------- Ausführen ---------- */
+const atGoal=()=>W.x===map().z[0]&&W.y===map().z[1];
+const test=c=>{const d=(W.d+(c==='left'?3:c==='right'?1:0))%4,f=free(W.x+DIR[d][0],W.y+DIR[d][1]);return c==='wall'?!f:f};
+function* exec(list){
+  for(const n of list){
+    if(n.t==='go')yield {n,a:'go'};
+    else if(n.t==='l'||n.t==='r')yield {n,a:n.t};
+    else if(n.t==='rep')for(let i=0;i<n.n;i++){yield {n};yield* exec(n.body)}
+    else if(n.t==='until')while(true){yield {n};if(atGoal())break;yield* exec(n.body)}
+    else{yield {n};if(test(n.c))yield* exec(n.body);else if(n.els)yield* exec(n.els)}
+  }
+}
+/* Ein Schritt; liefert true, solange das Programm weiterläuft */
+function tick(){
+  if(!run)run=exec(prog);
+  const r=run.next();
+  if(r.done){mark=null;finish();return false}
+  if(++W.steps>LIMIT){mark={id:r.value.n.id,crash:true};fail('Das Programm wird nicht fertig','Der Roboter steckt in einer <b>Endlosschleife</b>. Ein Algorithmus muss nach endlich vielen Schritten enden.');return false}
+  const {n,a}=r.value;mark={id:n.id};
+  if(a==='l'){W.d=(W.d+3)%4;rot-=90}
+  if(a==='r'){W.d=(W.d+1)%4;rot+=90}
+  if(a==='go'){const x=W.x+DIR[W.d][0],y=W.y+DIR[W.d][1];
+    if(!free(x,y)){mark.crash=true;fail('Rums!','Vor dem Roboter ist kein Weg. Der rot umrandete Block hat ihn gegen die Wand geschickt.');return false}
+    W.x=x;W.y=y;if(W.stars.delete(x+','+y)){const old=$('robot').style.transform;drawBoard();$('robot').style.transform=old;$('robot').getBoundingClientRect()}}
+  placeRobot();renderProg();return true;
+}
+function message(ok,h,p){const f=$('fb');f.className='fb '+(ok?'ok':'no');f.innerHTML=`<b class="h">${h}</b><p>${p}</p>`;f.hidden=false}
+function halt(){clearTimeout(timer);timer=null;$('go').textContent='▶ Start'}
+function fail(h,p){halt();run='over';renderProg();const two=LEVELS[lv].maps.length>1;message(false,h,(two?`Karte ${mapI+1}: `:'')+p)}
+function finish(){
+  if(!count(prog))return fail('Noch kein Programm','Tippt auf einen Block, um ihn einzufügen.');
+  if(!atGoal())return fail('Noch nicht am Ziel','Das Programm ist zu Ende, aber der Roboter steht nicht bei der Fahne. Geht es mit „Ein Schritt“ langsam durch.');
+  if(W.stars.size)return fail('Da fehlt noch etwas',`Der Roboter ist am Ziel, aber ${W.stars.size===1?'ein Stern liegt':W.stars.size+' Sterne liegen'} noch auf der Karte.`);
+  const L=LEVELS[lv],wasRunning=!!timer;passed.add(mapI);
+  const open=L.maps.findIndex((_,i)=>!passed.has(i));
+  if(open>=0){const done=mapI+1,p=passed;mapI=open;resetWorld();passed=p;message(true,`Karte ${done} geschafft`,`Jetzt muss dasselbe Programm auch auf Karte ${open+1} funktionieren.`);
+    halt();if(wasRunning){play()}else renderProg();return}
+  halt();run='over';renderProg();
+  const n=count(prog),st=n<=L.par?3:n<=L.par+3?2:1;saveBest(lv,st);
+  message(true,'Mission geschafft!',`<span class="bigstars" role="img" aria-label="${st} von 3 Sternen">${starStr(st)}</span><br>${L.e}${st<3?` Euer Programm hat ${n} Blöcke. Es geht auch mit ${L.par}.`:''}`);
+  $('next').hidden=false;$('next').textContent=lv<LEVELS.length-1?'Nächste Mission':'Zur Auswahl';
+}
+let passed=new Set();
+let delay=()=>$('fast').checked?120:420;
+function play(){$('go').textContent='❚❚ Pause';const loop=()=>{if(tick()&&timer)timer=setTimeout(loop,delay())};timer=setTimeout(loop,delay())}
+function stop(){halt();passed=new Set()}
+/* Neuer Lauf nach einem beendeten Lauf beginnt wieder am Start */
+function fresh(){if(run==='over'){passed=new Set();if(LEVELS[lv].maps.length>1&&!$('next').hidden)mapI=0;resetWorld()}}
+$('go').onclick=()=>{if(timer){halt();return}fresh();$('fb').hidden=true;play()};
+$('step').onclick=()=>{halt();fresh();if(run===null)$('fb').hidden=true;tick()};
+$('reset').onclick=()=>{stop();edited()};
+
+/* ---------- Seiten ---------- */
+function renderHome(){
+  $('levels').innerHTML=LEVELS.map((l,i)=>(i===0||LEVELS[i-1].g!==l.g?`<h2 class="grp">${l.g}</h2>`:'')+
+    `<button type="button" class="lvl" data-i="${i}"><span class="no">Mission ${i+1}</span><span class="name">${l.name}</span><span class="ex">${l.ex}</span><span class="stars" role="img" aria-label="${best(i)} von 3 Sternen">${starStr(best(i))}</span></button>`).join('');
+}
+const keep=()=>{saved[lv]=prog};
+function open(i){
+  stop();lv=i;mapI=0;prog=saved[i]||[];cur={p:0,s:'body',i:prog.length};sel=null;
+  const l=LEVELS[i];$('title').textContent=`Mission ${i+1}: ${l.name}`;$('task').innerHTML=l.t;
+  $('pal').innerHTML=l.pal.map(t=>`<button type="button" class="bk ${isC(t)?'ctl':'mo'}" data-t="${t}">${txt(t)}</button>`).join('');
+  $('home').hidden=true;$('game').hidden=false;edited();window.scrollTo(0,0);
+}
+function home(){keep();stop();renderHome();$('game').hidden=true;$('home').hidden=false;window.scrollTo(0,0)}
+$('levels').addEventListener('click',e=>{const b=e.target.closest('.lvl');if(b)open(+b.dataset.i)});
+$('quit').onclick=home;
+$('next').onclick=()=>{keep();if(lv<LEVELS.length-1)open(lv+1);else home()};
+renderHome();
+</script>
+</body>
+</html>
