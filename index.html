@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wachstums-Labor: Mathe-Quiz für Klasse 10</title>
+<meta name="description" content="Kostenloses Mathe-Quiz zu exponentiellem Wachstum, Zinseszins, Exponentialfunktionen und Logarithmus. Klasse 10, ohne Anmeldung.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --bg:#f6f7fb;--card:#fff;--fg:#1b2340;--dim:#5d6683;--line:#d9ddea;
+  --accent:#c94b08;--accent-ink:#fff;--blue:#2f5bd3;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#11141d;--card:#1a1f2c;--fg:#e8ebf4;--dim:#9aa3bd;--line:#2e3547;
+  --accent:#ff8a3d;--accent-ink:#1a1206;--blue:#86a6ff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.55 var(--body)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,8vw,72px);font-weight:800;line-height:1;letter-spacing:-.02em}
+h2{font-size:28px;font-weight:600}
+.hero{display:grid;grid-template-columns:3fr 2fr;gap:40px;align-items:end;padding-top:72px;padding-bottom:56px}
+.hero p{font-size:20px;color:var(--dim);max-width:34em;margin:20px 0 28px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:20px;
+  padding:14px 28px;border-radius:12px;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:256px;border-bottom:2px solid var(--line)}
+.bars i{flex:1;background:var(--blue);border-radius:4px 4px 0 0}
+.bars i:last-child{background:var(--accent)}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.topics{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.topics li{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.topics b{color:var(--blue);font-family:var(--display);min-width:40px}
+.facts{margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+.facts dt{font-weight:700}
+.facts dd{margin:4px 0 0;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--dim);font-size:16px}
+@media (max-width:700px){
+  .hero{grid-template-columns:1fr;padding-top:40px;padding-bottom:40px;gap:32px}
+  .bars{height:128px}
+  .topics,.facts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Wachstums-Labor</h1>
+      <p>Das Mathe-Quiz zu exponentiellem Wachstum für Klasse 10. Zehn Aufgaben pro Runde, jede Runde neu, mit Erklärung nach jeder Antwort.</p>
+      <a class="btn" href="spiel/">Quiz starten</a>
+    </div>
+    <div class="bars" aria-hidden="true"><i style="height:3.125%"></i><i style="height:6.25%"></i><i style="height:12.5%"></i><i style="height:25%"></i><i style="height:50%"></i><i style="height:100%"></i></div>
+  </div>
+
+  <section>
+    <h2>Themen</h2>
+    <ul class="topics">
+      <li><b>3.1</b>Exponentielles Wachstum</li>
+      <li><b>3.2</b>Prozentuale Wachstumsrate und Zinseszins</li>
+      <li><b>3.3</b>Exponentielle Abnahme</li>
+      <li><b>3.4</b>Exponentialfunktionen</li>
+      <li><b>3.5</b>Wachstumsvorgänge modellieren</li>
+      <li><b>3.6</b>Exponentialgleichungen und Logarithmus</li>
+      <li><b>3.7</b>Vermischte Aufgaben</li>
+      <li><b>A–C</b>Drei Probearbeiten zur Vorbereitung</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>So wird gespielt</h2>
+    <dl class="facts">
+      <div><dt>Allein oder zusammen</dt><dd>Allein, zu zweit oder zu dritt an einem Gerät. Im Team-Duell treten zwei Teams am Beamer gegeneinander an.</dd></div>
+      <div><dt>Antworten A bis D</dt><dd>Alle Aufgaben sind Multiple Choice. Passt eine Frage gerade nicht, kann man sie überspringen.</dd></div>
+      <div><dt>Im Unterricht und zu Hause</dt><dd>Läuft im Browser auf Tablet, Handy und Computer.</dd></div>
+      <div><dt>Ohne Anmeldung</dt><dd>Es werden keine Namen abgefragt. Die Sterne werden nur auf dem eigenen Gerät gespeichert.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer><div class="wrap">Wachstums-Labor · Mathematik Klasse 10</div></footer>
+</body>
+</html>

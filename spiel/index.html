@@ -1,0 +1,1255 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Wachstums-Labor: Quiz</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../fonts/fonts.css"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<style>
+/* Layout: Kopfzeile mit Verdopplungs-Balken, Stationen-Raster, eine Aufgabenkarte; max. 780px, weißer Hintergrund */
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --fg:#1b2340; --dim:#5d6683; --line:#d9ddea;
+  --accent:#e8590c; --accent-ink:#ffffff; --blue:#2f5bd3; --blue-soft:#e6ecfb;
+  --ok:#1f8a5b; --ok-soft:#e3f4ec; --no:#c92a2a; --no-soft:#fbe7e7;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11141d; --card:#1a1f2c; --fg:#e8ebf4; --dim:#9aa3bd; --line:#2e3547;
+  --accent:#ff8a3d; --accent-ink:#1a1206; --blue:#86a6ff; --blue-soft:#222c48;
+  --ok:#4fc58e; --ok-soft:#173327; --no:#ff7676; --no-soft:#3a1d1f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11141d; --card:#1a1f2c; --fg:#e8ebf4; --dim:#9aa3bd; --line:#2e3547;
+  --accent:#ff8a3d; --accent-ink:#1a1206; --blue:#86a6ff; --blue-soft:#222c48;
+  --ok:#4fc58e; --ok-soft:#173327; --no:#ff7676; --no-soft:#3a1d1f; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:18px;line-height:1.5}
+.wrap{max-width:780px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:flex-end;gap:14px}
+.growth{display:flex;align-items:flex-end;gap:4px;height:52px}
+.growth i{display:block;width:9px;background:var(--blue);border-radius:2px 2px 0 0}
+.growth i:last-child{background:var(--accent)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,6.5vw,44px);line-height:1;margin:0;letter-spacing:-.5px;text-wrap:balance}
+h1 sup{font-size:.5em;color:var(--accent);margin-left:2px}
+h2{font-family:var(--display);font-weight:600;font-size:24px;margin:0;text-wrap:balance}
+.sub{color:var(--dim);margin:4px 0 0;font-size:15px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;padding:6px 14px;border-radius:999px;font-weight:700;font-size:15px}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.grp{grid-column:1/-1;margin:8px 0 -4px;font-family:var(--display);font-size:18px;font-weight:600;color:var(--dim)}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.lvl{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px 16px;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;transition:transform .15s,border-color .15s}
+.lvl:hover{transform:translateY(-2px);border-color:var(--blue)}
+.lvl .no{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
+.lvl .name{font-family:var(--display);font-size:20px;font-weight:600;line-height:1.2}
+.lvl .ex{color:var(--dim);font-size:15px}
+.lvl .stars{color:var(--accent);font-size:16px;letter-spacing:2px}
+.lvl.mix{border:2px solid var(--accent)}
+.lvl.mix .no{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.dots{display:flex;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+.dot.ok{background:var(--ok);border-color:var(--ok)} .dot.no{background:var(--no);border-color:var(--no)}
+.dot.now{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+.pill{background:var(--bg);border:1px solid var(--line);padding:3px 12px;border-radius:999px;font-size:15px;font-variant-numeric:tabular-nums}
+.team-a{color:var(--accent)} .team-b{color:var(--blue)}
+.topic{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
+.prompt{font-size:21px;font-weight:700;line-height:1.4;text-wrap:balance}
+.visual{display:flex;justify-content:center;overflow-x:auto}
+.visual:empty{display:none}
+table.vt{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:19px}
+table.vt th,table.vt td{border:1px solid var(--line);padding:8px 14px;text-align:center;min-width:56px}
+table.vt th{background:var(--blue-soft);font-weight:700}
+table.vt td.q{color:var(--accent);font-weight:700}
+.formula{font-family:var(--display);font-size:24px;font-weight:600;background:var(--blue-soft);padding:8px 18px;border-radius:10px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px;font-size:19px;font-weight:700;min-height:64px;
+  display:flex;align-items:center;justify-content:center;text-align:center;transition:border-color .15s}
+.opt{position:relative;padding-left:56px}
+.let{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--blue-soft);color:var(--blue);font-family:var(--display);font-size:18px;font-weight:800}
+.opt.right .let{background:var(--ok);color:var(--card)} .opt.wrong .let{background:var(--no);color:var(--card)}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)} .opt.wrong{background:var(--no-soft);border-color:var(--no)}
+.opt:disabled{cursor:default}
+.inrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.inrow input{font:inherit;font-size:22px;font-weight:700;width:170px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--fg)}
+.unit{font-size:19px;font-weight:700;color:var(--dim)}
+.hint{color:var(--dim);font-size:14px;width:100%;margin:0}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:700;background:var(--accent);color:var(--accent-ink);font-size:18px}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--fg)}
+.fb{border-radius:12px;padding:12px 16px;gap:4px;flex-direction:column;display:flex}
+.fb.ok{background:var(--ok-soft);border-left:5px solid var(--ok)}
+.fb.no{background:var(--no-soft);border-left:5px solid var(--no)}
+.fb b.h{font-family:var(--display);font-size:20px}
+.fbox{display:flex;flex-direction:column;gap:4px;margin-top:6px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fr2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.fr2 span{min-width:84px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--blue)}
+.fl{font-size:14px;font-weight:700;color:var(--dim);margin-top:4px}
+fr-c{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .15em;font-size:.88em;font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+fr-n{border-bottom:1.5px solid currentColor;padding:0 .2em}
+fr-n,fr-d{display:block;text-align:center}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.end{text-align:center;align-items:center}
+.bigstars{font-size:46px;color:var(--accent);letter-spacing:6px}
+.score{font-family:var(--display);font-size:34px;font-weight:800}
+.note{color:var(--dim);font-size:15px;margin:0}
+sup{font-size:.62em;line-height:0}
+sub{font-size:.62em;line-height:0}
+@media (max-width:420px){.prompt{font-size:19px}.opt{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="growth" aria-hidden="true"><i style="height:3px"></i><i style="height:6px"></i><i style="height:12px"></i><i style="height:24px"></i><i style="height:48px"></i></div>
+      <div>
+        <h1><a href="../" style="color:inherit;text-decoration:none">Wachstums-Labor</a><sup>bⁿ</sup></h1>
+        <p class="sub">Kapitel 3 · Klasse 10 · 10 Aufgaben pro Runde, jede Runde neu</p>
+      </div>
+    </div>
+    <div class="seg" role="group" aria-label="Spielmodus">
+      <button id="mSolo" aria-pressed="true">Allein</button>
+      <button id="mTeam" aria-pressed="false">Team-Duell</button>
+    </div>
+    <button class="btn ghost" id="fs" type="button" style="padding:8px 14px;font-size:15px">⛶ Vollbild</button>
+  </header>
+
+  <section id="home" style="display:flex;flex-direction:column;gap:12px">
+    <h2>Wählt eine Station</h2>
+    <div class="levels" id="levels"><h3 class="grp">3.1 Exponentielles Wachstum</h3><button class="lvl" data-id="erk">
+    <span class="no">Station 1</span><span class="name">Linear oder exponentiell?</span><span class="ex">Differenzen oder Quotienten</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl" data-id="fak">
+    <span class="no">Station 2</span><span class="name">Wachstumsfaktor</span><span class="ex">b aus Tabelle oder Text</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl" data-id="rek">
+    <span class="no">Station 3</span><span class="name">Rekursive Formel</span><span class="ex">erkennen und Schritt für Schritt rechnen</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl" data-id="luecke">
+    <span class="no">Station 4</span><span class="name">Fehlender Wert</span><span class="ex">Tabellenlücken füllen</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl" data-id="auf">
+    <span class="no">Station 5</span><span class="name">Sachsituation → Formel</span><span class="ex">B(n) = B(0) · bⁿ aus dem Text</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl" data-id="umw">
+    <span class="no">Station 6</span><span class="name">Rekursiv ↔ explizit (exponentiell)</span><span class="ex">B(n) = b · B(n−1) ↔ B(n) = B(0) · bⁿ</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl" data-id="ber">
+    <span class="no">Station 7</span><span class="name">Berechnen</span><span class="ex">n einsetzen, im Kopf rechenbar</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl" data-id="lin">
+    <span class="no">Station 8</span><span class="name">Rekursiv ↔ explizit (linear)</span><span class="ex">B(n) = B(0) + c · n</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl mix" data-id="mix">
+    <span class="no">Station 9</span><span class="name">Mix 3.1</span><span class="ex">alle Stationen aus 3.1 außer der linearen</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><h3 class="grp">3.2 Prozentuale Wachstumsrate und Zinseszins</h3><button class="lvl" data-id="rate">
+    <span class="no">Station 10</span><span class="name">Wachstumsrate ↔ Wachstumsfaktor</span><span class="ex">um und auf p %, dann Formel und Rechnen</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl" data-id="zins">
+    <span class="no">Station 11</span><span class="name">Zinseszins</span><span class="ex">erst wie die Führerschein-Aufgabe, zum Schluss rechnen</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl" data-id="sach">
+    <span class="no">Station 12</span><span class="name">Sachaufgaben</span><span class="ex">erst Gleichung finden, zum Schluss mit CAS</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl mix" data-id="mix32">
+    <span class="no">Station 13</span><span class="name">Mix 3.2</span><span class="ex">alle Stationen aus 3.2</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><h3 class="grp">3.3 Exponentielle Abnahme</h3><button class="lvl" data-id="abr">
+    <span class="no">Station 14</span><span class="name">Abnahmerate ↔ Faktor</span><span class="ex">um und auf p %, b zwischen 0 und 1</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl" data-id="abf">
+    <span class="no">Station 15</span><span class="name">Abnahme erkennen und Formel</span><span class="ex">Tabelle, Sachsituation, rekursiv und explizit</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl" data-id="abb">
+    <span class="no">Station 16</span><span class="name">Abnahme berechnen</span><span class="ex">im Kopf rechnen, Halbwertszeit</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl mix" data-id="mix33">
+    <span class="no">Station 17</span><span class="name">Mix 3.3</span><span class="ex">alle Stationen aus 3.3</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><h3 class="grp">3.4 Exponentialfunktionen</h3><button class="lvl" data-id="fb">
+    <span class="no">Station 18</span><span class="name">f(x) = bˣ</span><span class="ex">S(0 | 1), steigend oder fallend, Basis bestimmen</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl" data-id="fp">
+    <span class="no">Station 19</span><span class="name">Parameter a, c und d</span><span class="ex">g(x) = a · b^(x − c) + d: strecken, spiegeln, verschieben</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl" data-id="fg">
+    <span class="no">Station 20</span><span class="name">Graph zuordnen</span><span class="ex">Graph lesen, Gleichung finden</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl" data-id="fa">
+    <span class="no">Station 21</span><span class="name">Graph ablesen: a, b, d</span><span class="ex">Abstand zur Asymptote zählen</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl" data-id="fz">
+    <span class="no">Station 22</span><span class="name">Gleichung → Graph</span><span class="ex">Asymptote und charakteristischer Punkt</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl" data-id="wdh">
+    <span class="no">Station 23</span><span class="name">Wiederholung: Basis b</span><span class="ex">b = 1, Zunahme/Abnahme, S(0 | 1), Asymptote, a als Anfangswert</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl mix" data-id="mix34">
+    <span class="no">Station 24</span><span class="name">Mix 3.4</span><span class="ex">alle Stationen aus 3.4</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><h3 class="grp">3.5 Wachstumsvorgänge modellieren</h3><button class="lvl" data-id="bg1">
+    <span class="no">Station 25</span><span class="name">Begrenztes Wachstum verstehen</span><span class="ex">Grenze, Anfangswert, von oben oder unten</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl" data-id="bg2">
+    <span class="no">Station 26</span><span class="name">Begrenztes Wachstum aufstellen</span><span class="ex">f(t) = S − (S − f(0)) · bᵗ aus dem Text</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl mix" data-id="mix35">
+    <span class="no">Station 27</span><span class="name">Mix 3.5</span><span class="ex">alle Stationen zum begrenzten Wachstum</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><h3 class="grp">3.7 Vermischte Aufgaben</h3><button class="lvl mix" data-id="mix2">
+    <span class="no">Station 28</span><span class="name">Großer Mix</span><span class="ex">alles aus 3.1 bis 3.5 durcheinander</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><h3 class="grp">Prüfe dein neues Fundament</h3><button class="lvl mix" data-id="ka1">
+    <span class="no">Station 29</span><span class="name">Probearbeit A</span><span class="ex">linear/exponentiell, Formeln, Prozent, Abnahme, Graphen</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl mix" data-id="ka2">
+    <span class="no">Station 30</span><span class="name">Probearbeit B</span><span class="ex">linear/exponentiell, um/auf p %, Zinseszins, CAS-Gleichung, Abnahme, Graphen</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button><button class="lvl mix" data-id="ka3">
+    <span class="no">Station 31</span><span class="name">Probearbeit C</span><span class="ex">Exponentialfunktionen: Basis, a, c, d, Gleichung ↔ Graph</span>
+    <span class="stars" aria-label="Bestwert 0 von 3 Sternen">☆☆☆</span></button></div>
+    <p class="note" id="err" hidden></p>
+    <p class="note">Team-Duell: Team Orange und Team Blau antworten abwechselnd, z. B. am Beamer.</p>
+  </section>
+
+  <section id="game" class="card" hidden aria-live="polite">
+    <h2 id="stname" style="font-size:22px;color:var(--blue)"></h2>
+    <div class="bar"><div class="dots" id="dots"></div><div style="display:flex;gap:8px;flex-wrap:wrap" id="scorebox"></div></div>
+    <div class="topic" id="topic"></div>
+    <div class="prompt" id="prompt"></div>
+    <div class="visual" id="visual"></div>
+    <div id="answer"></div>
+    <div class="fb" id="fb" hidden></div>
+    <div class="row">
+      <button class="btn ghost" id="quit">Zurück zur Auswahl</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="skip" type="button">Frage überspringen ⏭</button><button class="btn" id="next" hidden>Weiter</button></div>
+    </div>
+  </section>
+
+  <section id="end" class="card end" hidden></section>
+</div>
+
+<script>
+window.addEventListener('error',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='Fehler: '+e.message}});
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const r4=x=>Math.round(x*10000)/10000;
+const fmt=x=>r4(x).toLocaleString('de-DE',{maximumFractionDigits:4});
+const P=(b,e)=>`${b}<sup>${e}</sup>`;
+const sgn=x=>(x>=0?'+':'−')+fmt(Math.abs(x));
+
+function table(vals,miss=-1,ns){
+  ns=ns||vals.map((_,i)=>i);
+  return `<table class="vt"><tr><th>n</th>${ns.map(n=>`<th>${n}</th>`).join('')}</tr><tr><th>B(n)</th>${vals.map((v,i)=>i===miss?'<td class="q">?</td>':`<td>${fmt(v)}</td>`).join('')}</tr></table>`;
+}
+function opts(correct,wrongs){
+  const vis=x=>x.html.replace(/<[^>]+>/g,'|');const seen=new Set([correct.k]),sv=new Set([vis(correct)]);const out=[correct];
+  for(const w of wrongs){if(out.length>=4)break;if(!seen.has(w.k)&&!sv.has(vis(w))){seen.add(w.k);sv.add(vis(w));out.push(w)}}
+  return shuffle(out);
+}
+const o=(k,html)=>({k,html:html||k});
+const EXP=[{b:2,as:[1,3,5,6,7,0.5]},{b:3,as:[1,2,4,5]},{b:1.5,as:[8,16,32,64]},{b:4,as:[1,2,3]},
+  {b:5,as:[1,2]},{b:2.5,as:[4,8,16]},{b:10,as:[0.3,0.05,2]},{b:1.2,as:[25,50,100]},{b:6,as:[1,2]}];
+function expSeq(len){const e=pick(EXP),a=pick(e.as);return {a,b:e.b,vals:Array.from({length:len},(_,n)=>r4(a*e.b**n))}}
+function linSeq(len){const a=rnd(1,30),d=pick([2,3,4,5,6,7,8,1.5,2.5,0.5]);return {a,d,vals:Array.from({length:len},(_,n)=>r4(a+d*n))}}
+const add=x=>x>=0?`B(n) = B(n−1) + ${fmt(x)}`:`B(n) = B(n−1) − ${fmt(-x)}`;
+/* Sachkontexte (bewusst ohne Papierfalten, das kommt im Unterricht) */
+const CTX0=[
+  ['bak',[2,3,5,10],2,'Stunden','Bakterien',a=>`In einer Petrischale sind am Anfang ${a} Bakterien. Ihre Anzahl verdoppelt sich jede Stunde.`],
+  ['cor',[2,3,5,10],2,'Wochen','Infizierte',a=>`Zu Beginn einer Corona-Welle sind in einer Stadt ${a*100} Menschen infiziert. Die Zahl der Infizierten verdoppelt sich jede Woche.`,100],
+  ['ger',[2,3,4,5],3,'Tagen','Personen',a=>`Am Montag kennen ${a} Schülerinnen und Schüler ein Gerücht. Jeden Tag verdreifacht sich die Zahl der Personen, die es kennen.`],
+  ['see',[1,2,3,5],3,'Wochen','m²',a=>`Seerosen bedecken ${a} m² eines Teichs. Die Fläche verdreifacht sich jede Woche.`],
+  ['kan',[2,5,10],2,'Monaten','Kaninchen',a=>`Auf einer Insel leben ${a} Kaninchen. Ihre Anzahl verdoppelt sich jeden Monat.`],
+  ['vid',[1,2,5],10,'Tagen','Aufrufe',a=>`Ein neues Video hat zu Beginn ${a*10} Aufrufe. Jeden Tag verzehnfacht sich die Zahl der Aufrufe.`,10],
+  ['ket',[1,2,3],5,'Runden','Nachrichten',a=>`Kettennachricht: In Runde 0 verschicken ${a} Personen eine WhatsApp-Nachricht. In jeder Runde verfünffacht sich die Zahl der Nachrichten.`],
+  ['pod',[2,3,5],3,'Wochen','Fans',a=>`Ein Schul-Podcast hat am Start ${a} Fans. Jede Woche verdreifacht sich die Zahl der Fans.`],
+  ['caf',[1,2,3,5],2,'Jahren','Filialen',a=>`Eine Café-Kette hat ${a} Filialen. Die Zahl der Filialen verdoppelt sich jedes Jahr.`],
+  ['zel',[1,2,4],2,'Stunden','Zellen',a=>`Bei der Zellteilung teilt sich jede Zelle einmal pro Stunde. Am Anfang sind es ${a} Zellen.`],
+  ['tik',[1,2,3,5],4,'Tagen','Videos',a=>`Ein TikTok-Trend: Zu Beginn gibt es ${a*10} Videos dazu. Jeden Tag vervierfacht sich die Zahl der Videos.`,10],
+  ['alg',[1,2,3],2,'Tagen','m²',a=>`Algen bedecken ${a} m² eines Sees. Die Fläche verdoppelt sich jeden Tag.`],
+  ['mau',[2,3,4],3,'Monaten','Mäuse',a=>`In einer Scheune leben ${a*2} Mäuse. Ihre Zahl verdreifacht sich jeden Monat.`,2],
+  ['fli',[1,2,5],4,'Wochen','Fruchtfliegen',a=>`In einer Obstschale sind ${a*5} Fruchtfliegen. Ihre Zahl vervierfacht sich jede Woche.`,5],
+  ['grp',[1,2,3],5,'Tagen','Mitglieder',a=>`Eine neue Klassen-Chatgruppe hat am Anfang ${a*2} Mitglieder. Jeden Tag verfünffacht sich die Zahl der Mitglieder.`,2],
+  ['lwz',[1,2,4],2,'Wochen','Pflanzen',a=>`Im Schulgarten wachsen ${a*3} Löwenzahn-Pflanzen. Ihre Zahl verdoppelt sich jede Woche.`,3]
+];
+let RECENT=[];
+const CTX=CTX0.map(([id,as,b,e,x,t,m])=>()=>{const k=pick(as),a=k*(m||1);return {id,a,b,e,x,t:t(k)}});
+function pickCtx(){let i,t=0;do{i=rnd(0,CTX0.length-1);t++}while(RECENT.includes(i)&&t<50);RECENT.push(i);if(RECENT.length>10)RECENT.shift();return CTX[i]()}
+/* Kopfrechnen: kleine Exponenten, Ergebnis höchstens 1000 */
+function ctxN(c,min){let n,t=0;do{n=rnd(min||2,c.b>=4?3:c.b===3?4:5);t++}while(c.a*c.b**n>(c.a>=100?20000:1000)&&t<30);if(c.a*c.b**n>(c.a>=100?20000:1000))n=min||2;return n}
+const LCTX=[
+  ()=>{const a=pick([20,50,80]),d=pick([10,15,25]);return {a,d,e:'Monaten',x:'€',t:`Lena hat ${a} € gespart. Jeden Monat legt sie ${d} € dazu.`}},
+  ()=>{const a=pick([30,45,60]),d=pick([5,8,12]);return {a,d,e:'Wochen',x:'cm',t:`Eine Sonnenblume ist ${a} cm hoch. Sie wächst jede Woche um ${d} cm.`}},
+  ()=>{const a=pick([2,4,6]),d=pick([4,5]);return {a,d,e:'Stunden',x:'km',t:`Ein Wanderer ist schon ${a} km gelaufen. Jede Stunde schafft er weitere ${d} km.`}},
+  ()=>{const a=pick([100,150,250]),d=pick([20,25,40]);return {a,d,e:'Wochen',x:'Seiten',t:`Mia hat schon ${a} Seiten ihres Buchprojekts geschrieben. Jede Woche kommen ${d} Seiten dazu.`}},
+  ()=>{const a=pick([120,150,200]),d=pick([15,20,30]);return {a,d,e:'Tagen',x:'Follower',t:`Ein Schulaccount hat ${a} Follower. Jeden Tag kommen ${d} neue dazu.`}}
+].map(f=>()=>{const c=f();if(c.neg){c.a=c.a*10;c.d=-c.d}return c});
+const linF=(a,d)=>d>=0?`B(n) = ${fmt(a)} + ${fmt(d)} · n`:`B(n) = ${fmt(a)} − ${fmt(-d)} · n`;
+let LIN=false;
+/* Sachsituation -> explizite Formel (wie AB Freitag: Text, evtl. Wertetabelle, dann B(n) = B(0) · b^n) */
+function sachExp(v){
+  const c=pickCtx(),A=fmt(c.a),B=fmt(c.b);
+  const why=`Anfangswert B(0) = ${A} (Wert zu Beginn). Wachstumsfaktor b = ${B} (damit wird pro Schritt multipliziert). Also B(n) = B(0) · bⁿ = <b>${A} · ${B}ⁿ</b>.`;
+  if(v<.4)return {topic:'Sachsituation → explizite Formel',prompt:c.t+' Stellt die explizite Formel auf.',visual:'',type:'formula',w:[],a:c.a,b:c.b,fm:{t:'e',a:c.a,b:c.b},explain:why};
+  if(v<.62){const vals=[0,1,2,3].map(n=>r4(c.a*c.b**n));
+    return {topic:'Sachsituation → explizite Formel',prompt:c.t+' Die Tabelle zeigt die ersten Werte. Stellt die explizite Formel auf.',visual:table(vals),type:'formula',w:[],a:c.a,b:c.b,
+      fm:{t:'e',a:c.a,b:c.b},explain:`Rechnungen aufschreiben: B(1) = ${A} · ${B}, B(2) = ${A} · ${B} · ${B} = ${A} · ${B}², B(3) = ${A} · ${B}³ … ${why}`}}
+  const k=ctxN(c,2),ans=r4(c.a*c.b**k);
+  return {topic:'Sachsituation → Formel → Wert',prompt:`${c.t} Stellt im Kopf die explizite Formel auf: Wie viele ${c.x} sind es nach ${k} ${c.e}?`,visual:'',type:'input',w:[c.a*c.b*k,c.a+c.b*k,c.a*c.b**(k-1),c.a*c.b**(k+1),c.b**k],unit:'',answer:ans,
+    fm:{t:'e',a:c.a,b:c.b},explain:`Formel: B(n) = ${A} · ${B}ⁿ. Einsetzen: B(${k}) = ${A} · ${P(B,k)} = <b>${fmt(ans)}</b>.`};
+}
+const GEN={
+  erk(){
+    const t=pick(['lin','exp','exp','weder']);let vals,sq=null;
+    if(t==='lin'){sq=linSeq(5);vals=sq.vals}
+    else if(t==='exp'){sq=expSeq(5);vals=sq.vals}
+    else{const c=rnd(0,5);vals=pick([()=>[0,1,2,3,4].map(n=>n*n+c),()=>[0,1,2,3,4].map(n=>n**3),()=>[1,2,6,24,120],()=>[1,2,4,7,11].map(v=>v+c),()=>[2,4,8,14,22]])()}
+    const d=vals.slice(1).map((v,i)=>sgn(v-vals[i])).join(', ');
+    const q=vals.slice(1).map((v,i)=>vals[i]===0?'nicht definiert':'·'+fmt(v/vals[i])).join(', ');
+    const ex={lin:`Differenzen: ${d}. Sie sind immer gleich, also <b>linear</b>.`,
+      exp:`Quotienten: ${q}. Der Faktor ist immer gleich, also <b>exponentiell</b>.`,
+      weder:`Differenzen: ${d}. Quotienten: ${q}. Beides ist nicht konstant, also <b>weder noch</b>.`};
+    return {topic:'Linear oder exponentiell?',prompt:'Welche Art von Zuordnung zeigt die Tabelle?',visual:table(vals),type:'choice',
+      options:[o('linear'),o('exponentiell'),o('weder noch')],answer:t==='lin'?'linear':t==='exp'?'exponentiell':'weder noch',fm:t==='lin'?{t:'l',a:sq.a,d:sq.d}:t==='exp'?{t:'e',a:sq.a,b:sq.b}:null,explain:ex[t]};
+  },
+  fak(){
+    if(Math.random()<.35){const c=pickCtx();
+      return {topic:'Wachstumsfaktor',prompt:c.t+' Wie groß ist der Wachstumsfaktor b?',visual:'',type:'input',w:[c.b+1,c.b*2,c.a,c.b+0.5],unit:'',answer:c.b,
+        fm:{t:'e',a:c.a,b:c.b},explain:`„verdoppeln“ heißt · 2, „verdreifachen“ · 3, „vervierfachen“ · 4. Hier also <b>b = ${fmt(c.b)}</b>.`}}
+    const s=expSeq(4);
+    return {topic:'Wachstumsfaktor',prompt:'Bestimmt den Wachstumsfaktor b.',visual:table(s.vals),type:'input',w:[s.vals[1]-s.vals[0],s.b+1,s.b*s.b,s.vals[1]],unit:'',answer:s.b,
+      fm:{t:'e',a:s.a,b:s.b},explain:`Teilt einen Wert durch seinen Vorgänger: ${fmt(s.vals[1])} : ${fmt(s.vals[0])} = <b>${fmt(s.b)}</b>. Probe: ${fmt(s.vals[2])} : ${fmt(s.vals[1])} = ${fmt(s.b)}.${s.b<1?' Ein Faktor kleiner als 1 bedeutet Abnahme.':''}`};
+  },
+  rek(){
+    const v=Math.random();
+    if(v<.4){
+      const s=expSeq(4),c=o(`B(n) = ${fmt(s.b)} · B(n−1)`);
+      return {topic:'Rekursive Formel',prompt:`Welche rekursive Formel passt? (B(0) = ${fmt(s.a)})`,visual:table(s.vals),type:'choice',
+        options:opts(c,[o(add(s.vals[1]-s.vals[0])),o(`B(n) = ${fmt(s.a)} · B(n−1)`),o(add(s.b)),o(`B(n) = ${fmt(s.b+1)} · B(n−1)`)]),answer:c.k,
+        fm:{t:'e',a:s.a,b:s.b},explain:`Von Spalte zu Spalte wird immer mit ${fmt(s.b)} multipliziert. Also <b>B(n) = ${fmt(s.b)} · B(n−1)</b>. „${add(s.vals[1]-s.vals[0]).slice(14)}“ passt nur beim ersten Schritt.`};
+    }
+    if(v<.65){
+      const s=linSeq(4),c=o(add(s.d));
+      return {topic:'Rekursive Formel',prompt:`Welche rekursive Formel passt? (B(0) = ${fmt(s.a)})`,visual:table(s.vals),type:'choice',
+        options:opts(c,[o(`B(n) = ${fmt(Math.abs(s.d))} · B(n−1)`),o(add(s.a)),o(add(-s.d)),o(`B(n) = ${fmt(r4(s.vals[1]/s.vals[0]))} · B(n−1)`)]),answer:c.k,
+        fm:{t:'l',a:s.a,d:s.d},explain:`Von Spalte zu Spalte kommt immer ${sgn(s.d)} dazu (lineares Wachstum). Also <b>${add(s.d)}</b>.`};
+    }
+    const lin=Math.random()<.4,s=lin?linSeq(4):expSeq(4),k=rnd(2,3);
+    const f=lin?add(s.d):`B(n) = ${fmt(s.b)} · B(n−1)`;
+    const steps=s.vals.slice(1,k+1).map((x,i)=>`B(${i+1}) = ${fmt(x)}`).join(', ');
+    return {topic:'Rekursiv rechnen',prompt:`Gegeben: ${f} und B(0) = ${fmt(s.a)}. Berechnet B(${k}).`,visual:'',type:'input',w:lin?[s.vals[k-1],s.a+s.d*(k+1),s.a*s.d*k,s.a+s.d]:[s.vals[k-1],s.a*s.b**(k+1),s.a*s.b*k,s.a+s.b*k],unit:'',answer:s.vals[k],
+      fm:lin?{t:'l',a:s.a,d:s.d}:{t:'e',a:s.a,b:s.b},explain:`Schritt für Schritt: ${steps}. Also <b>B(${k}) = ${fmt(s.vals[k])}</b>.`};
+  },
+  luecke(){
+    const s=expSeq(5),m=rnd(0,4);
+    let ex;
+    if(m===0)ex=`Der Faktor ist b = ${fmt(s.vals[2])} : ${fmt(s.vals[1])} = ${fmt(s.b)}. Rückwärts teilen: ${fmt(s.vals[1])} : ${fmt(s.b)} = <b>${fmt(s.a)}</b>.`;
+    else ex=`Der Wachstumsfaktor ist b = ${fmt(s.b)} (Quotient zweier Nachbarn). Dann ${fmt(s.vals[m-1])} · ${fmt(s.b)} = <b>${fmt(s.vals[m])}</b>.`;
+    return {topic:'Fehlender Wert',prompt:'Exponentielles Wachstum: Welcher Wert fehlt?',visual:table(s.vals,m),type:'input',w:[m>0?s.vals[m-1]+(s.vals[1]-s.vals[0]):s.vals[1]-s.vals[0],m>0?s.vals[m-1]+s.b:s.a*2,s.vals[m]*s.b,s.vals[m]/s.b],unit:'',answer:s.vals[m],fm:{t:'e',a:s.a,b:s.b},explain:ex};
+  },
+  auf(){
+    if(LIN){const c=pick(LCTX)(),k=linF(c.a,c.d);const ok=o('c',k);
+      return {topic:'Explizite Formel aufstellen',prompt:c.t+' Welche Formel beschreibt die Situation?',visual:'',type:'choice',
+        options:opts(ok,[o('w1',`B(n) = ${fmt(c.a)} · ${P(fmt(Math.abs(c.d)),'n')}`),o('w2',linF(Math.abs(c.d),c.d<0?-c.a:c.a)),o('w3',`B(n) = ${fmt(c.a)} · ${fmt(Math.abs(c.d))} · n`),o('w4',linF(c.a,-c.d))]),answer:'c',
+        fm:{t:'l',a:c.a,d:c.d},explain:`Pro Schritt kommt immer derselbe Betrag ${sgn(c.d)} dazu: <b>lineares</b> Wachstum. Startwert B(0) = ${fmt(c.a)}, also <b>${k}</b>.`}}
+    const v=Math.random();if(v<.8)return sachExp(v);
+    const ctx=pickCtx(),A=fmt(ctx.a),B=fmt(ctx.b);
+    const c=o('c',`B(n) = ${A} · ${P(B,'n')}`);
+    return {topic:'Explizite Formel aufstellen',prompt:ctx.t+' Welche Formel beschreibt die Situation?',visual:'',type:'choice',
+      options:opts(c,[o('w1',`B(n) = ${B} · ${P(A,'n')}`),o('w2',`B(n) = ${A} + ${B} · n`),o('w3',`B(n) = ${A} · ${B} · n`),o('w4',`B(n) = ${P('('+A+' · '+B+')','n')}`)]),answer:'c',
+      fm:{t:'e',a:ctx.a,b:ctx.b},explain:`Es wird immer mit demselben Faktor multipliziert: <b>exponentielles</b> Wachstum. Anfangswert B(0) = ${A}, Wachstumsfaktor b = ${B}. Also B(n) = B(0) · bⁿ = <b>${A} · ${B}ⁿ</b>. Nur b steht im Exponenten.`};
+  },
+  umw(){
+    if(LIN){const l=linSeq(2),k=linF(l.a,l.d);
+      if(Math.random()<.5){const ok=o('c',k);
+        return {topic:'Rekursiv → explizit (linear)',prompt:`Rekursiv: ${add(l.d)} mit B(0) = ${fmt(l.a)}. Welche explizite Formel gehört dazu?`,visual:'',type:'choice',
+          options:opts(ok,[o('w1',`B(n) = ${fmt(l.a)} · ${P(fmt(Math.abs(l.d)),'n')}`),o('w2',linF(Math.abs(l.d),l.d<0?-l.a:l.a)),o('w3',linF(l.a,-l.d))]),answer:'c',
+          fm:{t:'l',a:l.a,d:l.d},explain:`Bei linearem Wachstum kommt pro Schritt ${sgn(l.d)} dazu. Nach n Schritten also n-mal: <b>${k}</b>.`}}
+      const ok=o('c',`${add(l.d)}, B(0) = ${fmt(l.a)}`);
+      return {topic:'Explizit → rekursiv (linear)',prompt:`Explizit: ${k}. Welche rekursive Beschreibung gehört dazu?`,visual:'',type:'choice',
+        options:opts(ok,[o('w1',`B(n) = ${fmt(Math.abs(l.d))} · B(n−1), B(0) = ${fmt(l.a)}`),o('w2',`${add(l.a)}, B(0) = ${fmt(l.d)}`),o('w3',`${add(-l.d)}, B(0) = ${fmt(l.a)}`)]),answer:'c',
+        fm:{t:'l',a:l.a,d:l.d},explain:`Der Faktor vor n ist die Änderung pro Schritt, die Zahl davor ist der Startwert: <b>${add(l.d)}, B(0) = ${fmt(l.a)}</b>.`}}
+    let s;do{s=expSeq(3)}while(s.a===1);const A=fmt(s.a),B=fmt(s.b);
+    if(Math.random()<.5){
+      const c=o('c',`B(n) = ${A} · ${P(B,'n')}`);
+      return {topic:'Rekursiv → explizit',prompt:`Rekursiv: B(n) = ${B} · B(n−1) mit B(0) = ${A}. Welche explizite Formel gehört dazu?`,visual:'',type:'choice',
+        options:opts(c,[o('w1',`B(n) = ${B} · ${P(A,'n')}`),o('w2',`B(n) = ${A} + ${B} · n`),o('w3',`B(n) = ${A} · ${P(B,'n−1')}`),o('w4',`B(n) = ${P(B,'n')}`)]),answer:'c',
+        fm:{t:'e',a:s.a,b:s.b},explain:`Der Faktor aus der rekursiven Formel wird zur Basis der Potenz, B(0) wird zum Vorfaktor: <b>B(n) = ${A} · ${B}ⁿ</b>.`};
+    }
+    const c=o('c',`B(n) = ${B} · B(n−1), B(0) = ${A}`);
+    return {topic:'Explizit → rekursiv',prompt:`Explizit: B(n) = ${A} · ${P(B,'n')}. Welche rekursive Beschreibung gehört dazu?`,visual:'',type:'choice',
+      options:opts(c,[o('w1',`B(n) = ${A} · B(n−1), B(0) = ${B}`),o('w2',`${add(s.b)}, B(0) = ${A}`),o('w3',`B(n) = ${B} · B(n−1), B(0) = ${fmt(s.vals[1])}`)]),answer:'c',
+      fm:{t:'e',a:s.a,b:s.b},explain:`Die Basis ${B} ist der Faktor pro Schritt, der Vorfaktor ${A} ist der Startwert B(0): <b>B(n) = ${B} · B(n−1), B(0) = ${A}</b>.`};
+  },
+  ber(){
+    if(LIN){
+      if(Math.random()<.5){const c=pick(LCTX)(),n=rnd(4,12),ans=c.a+c.d*n;
+        return {topic:'Sachaufgabe berechnen (linear)',prompt:`${c.t} Wie groß ist der Wert nach ${n} ${c.e}?`,visual:'',type:'input',w:[(c.a+c.d)*n,c.a+c.d*(n-1),c.a+c.d*(n+1),c.a*c.d+n],unit:c.x.length<4?c.x:'',answer:ans,
+          fm:{t:'l',a:c.a,d:c.d},explain:`${linF(c.a,c.d)}, also B(${n}) = ${fmt(c.a)} ${c.d<0?'−':'+'} ${fmt(Math.abs(c.d))} · ${n} = <b>${fmt(ans)} ${c.x}</b>.`}}
+      const l=linSeq(2),n=rnd(5,30),ans=r4(l.a+l.d*n);
+      return {topic:'Explizit berechnen (linear)',prompt:`Berechnet B(${n}).`,visual:`<div class="formula">${linF(l.a,l.d)}</div>`,type:'input',w:[(l.a+l.d)*n,l.a+l.d*(n-1),l.a*l.d+n,l.a+l.d+n],unit:'',answer:ans,
+        fm:{t:'l',a:l.a,d:l.d},explain:`n = ${n} einsetzen: B(${n}) = ${fmt(l.a)} ${l.d<0?'−':'+'} ${fmt(Math.abs(l.d))} · ${n} = <b>${fmt(ans)}</b>.`}}
+    if(Math.random()<.5){
+      const ctx=pickCtx(),n=ctxN(ctx,2);
+      const ans=r4(ctx.a*ctx.b**n),q=ctx.t.replace(/\s*\(n = .*\)$/,'');
+      return {topic:'Sachaufgabe berechnen',prompt:`${q} Wie viele ${ctx.x} sind es nach ${n} ${ctx.e}?`,visual:'',type:'input',w:[ctx.a*ctx.b*n,ctx.a+ctx.b*n,ctx.a*ctx.b**(n-1),ctx.a*ctx.b**(n+1)],unit:ctx.x==='m²'?'m²':'',answer:ans,
+        fm:{t:'e',a:ctx.a,b:ctx.b},explain:`B(n) = ${fmt(ctx.a)} · ${fmt(ctx.b)}ⁿ, also B(${n}) = ${fmt(ctx.a)} · ${P(fmt(ctx.b),n)} = ${fmt(ctx.a)} · ${fmt(ctx.b**n)} = <b>${fmt(ans)}${ctx.x.length<4?' '+ctx.x:' '+ctx.x}</b>.`};
+    }
+    let a,b,k;
+    do{a=pick([1,2,3,4,5,10]);b=pick([2,2,3,3,4,5,10]);k=rnd(2,b===2?5:b===3?4:3)}while(a*b**k>1000);
+    const ans=r4(a*b**k);
+    return {topic:'Explizit berechnen',prompt:`Berechnet B(${k}).`,visual:`<div class="formula">B(n) = ${fmt(a)} · ${P(fmt(b),'n')}</div>`,type:'input',w:[(a*b)**k,a*b*k,a*b**(k-1),a+b**k],unit:'',answer:ans,
+      fm:{t:'e',a:a,b:b},explain:`n = ${k} einsetzen: B(${k}) = ${fmt(a)} · ${P(fmt(b),k)} = ${fmt(a)} · ${fmt(b**k)} = <b>${fmt(ans)}</b>. Erst die Potenz, dann mal ${fmt(a)}.`};
+  }
+};
+/* ===== 3.2 Wachstumsrate und Zinseszins (nur Zunahme, im Kopf rechenbar) ===== */
+const pb=p=>r4(1+p/100);
+const FR=(n,d)=>`<fr-c><fr-n>${n}</fr-n><fr-d>${d}</fr-d></fr-c>`;
+const eur=x=>{x=Math.round(x*100)/100;return x.toLocaleString('de-DE',{minimumFractionDigits:Number.isInteger(x)?0:2,maximumFractionDigits:2})+' €'};
+function valOpts(ans,ws,f){const seen=new Set([f(ans)]),out=[o('c',f(ans))];
+  for(const x of ws.concat([ans*2,ans+10,ans/2,ans+100])){const v=Math.round(x*100)/100;if(!isFinite(v)||v<=0||seen.has(f(v)))continue;seen.add(f(v));out.push(o('w'+out.length,f(v)));if(out.length>=4)break}
+  return shuffle(out)}
+const NAMES=['Lena','Tim','Aylin','Jonas','Mia','Emre','Sophie','Ben','Leyla','Paul'];
+const RCTX=[
+  ()=>{const a=pick([10000,20000,50000]),p=pick([2,3,5]);return {a,p,t:`Eine Stadt hat ${fmt(a)} Einwohner. Die Einwohnerzahl wächst jedes Jahr um ${p} %.`}},
+  ()=>{const a=pick([200,500,1000]),p=pick([10,20,25]);return {a,p,t:`Ein Instagram-Account hat ${fmt(a)} Follower. Die Zahl wächst jede Woche um ${p} %.`}},
+  ()=>{const a=pick([100,400,800]),p=pick([50,100]);return {a,p,t:`In einer Nährlösung sind ${a} Bakterien. Ihre Zahl wächst jede Stunde um ${p} %.`}},
+  ()=>{const a=pick([20,40,50]),p=pick([10,15,20]);return {a,p,t:`Eine seltene Sammelkarte kostet ${a} €. Ihr Wert steigt jedes Jahr um ${p} %.`}},
+  ()=>{const a=pick([300,600]),p=pick([20,30]);return {a,p,t:`In einem Ort gibt es ${a} Solaranlagen. Ihre Zahl wächst jedes Jahr um ${p} %.`}},
+  ()=>{const a=pick([5,8,12]),p=pick([4,5,8]);return {a,p,t:`Ein Wald ist ${a} km² groß. Durch Aufforstung wächst die Fläche jedes Jahr um ${p} %.`}}
+];
+function rateGen(v){
+  if(v==null)v=Math.random();
+  if(v<.28){const p=pick([2,3,4,5,6,8,10,12,15,20,25,30,40,50,75,100,150]),b=pb(p);
+    return {topic:'Wachstumsrate → Wachstumsfaktor',prompt:`Eine Größe wächst um ${fmt(p)} % pro Schritt. Wie groß ist der Wachstumsfaktor b?`,visual:'',type:'choice',
+      options:valOpts(b,[p/100,p<10?1+p/10:1+p/1000,p,b+1],fmt),answer:'c',
+      fm:{t:'e',a:null,b:b},explain:`${fmt(p)} % = ${FR(fmt(p),100)} = ${fmt(p/100)}. Zu den 100 % (also 1) kommt der Zuwachs dazu: b = 1 + ${FR(fmt(p),100)} = 1 + ${fmt(p/100)} = <b>${fmt(b)}</b>.`}}
+  if(v<.5){const p=pick([2,3,5,7,8,10,15,20,25,40,50,60,100]),b=pb(p);const c=o('c',fmt(p)+' %');
+    return {topic:'Wachstumsfaktor → Wachstumsrate',prompt:`Der Wachstumsfaktor ist b = ${fmt(b)}. Um wie viel Prozent wächst die Größe pro Schritt?`,visual:'',type:'choice',
+      options:opts(c,[o('w1',fmt(b*100)+' %'),o('w2',fmt(r4(p/100))+' %'),o('w3',fmt(b)+' %'),o('w4',fmt(p*10)+' %')]),answer:'c',
+      fm:{t:'e',a:null,b:b},explain:`b = ${fmt(b)} = 1 + ${fmt(r4(p/100))} = 1 + ${FR(fmt(p),100)}. Die 1 steht für die alten 100 %, dazu kommen ${fmt(r4(p/100))} = <b>${fmt(p)} %</b>.`}}
+  if(v<.75){const c=RCTX[rnd(0,RCTX.length-1)](),A=fmt(c.a),B=fmt(pb(c.p)),Z=fmt(r4(c.a*c.p/100));const k=o('c',`B(n) = ${A} · ${P(B,'n')}`);
+    return {topic:'Prozentuales Wachstum → Formel',prompt:c.t+' Welche Formel beschreibt die Situation?',visual:'',type:'choice',
+      options:opts(k,[o('w1',`B(n) = ${A} · ${P(fmt(c.p/100),'n')}`),o('w2',`B(n) = ${A} + ${Z} · n`),o('w3',c.p<10?`B(n) = ${A} · ${P(fmt(pb(c.p*10)),'n')}`:`B(n) = ${A} · ${B} · n`),o('w4',`B(n) = ${A} · ${P(fmt(c.p),'n')}`)]),answer:'c',
+      fm:{t:'e',a:c.a,b:pb(c.p)},explain:`Wachstum um ${c.p} % bedeutet Faktor b = 1 + ${FR(fmt(c.p),100)} = 1 + ${fmt(c.p/100)} = ${B}. Mit B(0) = ${A}: <b>B(n) = ${A} · ${B}ⁿ</b>. „+ ${Z} · n“ wäre linear: Dann käme jedes Mal nur ${Z} dazu.`}}
+  let a,p,n;do{a=pick([100,200,500,1000]);p=pick([10,20,50,5]);n=pick([1,2,2])}while(p===5&&(a<1000||n>1));
+  const b=pb(p),ans=r4(a*b**n),u=pick(['Fans','Pflanzen','Besucher','Mitglieder']);
+  return {topic:'Prozentuales Wachstum berechnen',prompt:`Ein Verein hat ${fmt(a)} ${u}. Die Zahl wächst jedes Jahr um ${p} %. Wie viele ${u} sind es nach ${n} ${n===1?'Jahr':'Jahren'}?`.replace('Ein Verein hat',u==='Pflanzen'?'Ein Garten hat':u==='Besucher'?'Ein Museum hat pro Jahr':'Ein Verein hat'),visual:'',type:'choice',
+    options:valOpts(ans,[a+a*p/100*n,a*p/100*n,n===2?a*b:a*b*b,a*(1+p/10)**n],fmt),answer:'c',
+    fm:{t:'e',a:a,b:b},explain:`b = 1 + ${FR(fmt(p),100)} = 1 + ${fmt(p/100)} = ${fmt(b)}. ${n===1?`${fmt(a)} · ${fmt(b)}`:`${fmt(a)} · ${fmt(b)}² = ${fmt(a)} · ${fmt(b)} · ${fmt(b)}`} = <b>${fmt(ans)}</b>.${n===2?` Achtung: Nicht ${fmt(a+a*p/100*2)}! Im 2. Jahr wächst auch der Zuwachs aus dem 1. Jahr mit.`:''}`};
+}
+function zinsGen(v){
+  if(v==null)v=Math.random();const nm=pick(NAMES);
+  if(v>=.07&&v<.28){ /* Gleichung aufstellen wie bei der Führerschein-Aufgabe, ohne Rechnen */
+    const K=pick([500,800,1000,1500,2000]),p=pick([1.5,2,2.5,3,4,5]),b=pb(p),B=fmt(b),n=pick([10,12,15,16,18,20]),Z=pick(GOALS),goal=pick([2500,3000,4000,5000]);
+    const who=pick([`die Großeltern bei ${nm}s Geburt`,`die Eltern bei ${nm}s Geburt`,`die Patentante bei ${nm}s Geburt`]);
+    if(v<.14){const c=o('c',`K(${n}) = ${fmt(K)} · ${P(B,n)}`);
+      return {topic:'Zinseszins: Rechnung aufstellen',prompt:`Bei ${nm}s Geburt wurden ${eur(K)} zu ${fmt(p)} % Zinsen angelegt (Zinseszins). Mit welcher Rechnung bestimmt man das Guthaben an ${nm}s ${n}. Geburtstag?`,visual:'',type:'choice',
+        options:opts(c,[o('w1',`K(${n}) = ${fmt(K)} · ${P(fmt(p/100),n)}`),o('w2',`K(${n}) = ${fmt(K)} + ${fmt(K*p/100)} · ${n}`),o('w3',`K(${n}) = ${fmt(K)} · ${B} · ${n}`),o('w4',`K(${n}) = ${B} · ${P(fmt(K),n)}`)]),answer:'c',
+        fm:{t:'e',a:K,b:b,S:'K'},explain:`Explizite Formel K(n) = K(0) · bⁿ mit K(0) = ${fmt(K)}, b = 1 + ${FR(fmt(p),100)} = 1 + ${fmt(p/100)} = ${B} und n = ${n}: <b>K(${n}) = ${fmt(K)} · ${B}<sup>${n}</sup></b>. Das Ausrechnen macht dann der Taschenrechner.`}}
+    if(v<.21){const c=o('c',`${fmt(goal)} = K(0) · ${P(B,n)}`);
+      return {topic:'Zinseszins: Gleichung für das Startkapital',prompt:`${nm} braucht mit ${n} Jahren ${eur(goal)}. Welche Gleichung muss man lösen, um zu bestimmen, wie viel ${who} zu ${fmt(p)} % anlegen müssen?`,visual:'',type:'choice',
+        options:opts(c,[o('w1',`K(0) = ${fmt(goal)} · ${P(B,n)}`),o('w2',`${fmt(goal)} = K(0) + ${B} · ${n}`),o('w3',`${fmt(goal)} = K(0) · ${P(fmt(p/100),n)}`),o('w4',`${fmt(goal)} = ${B} · K(0) · ${n}`)]),answer:'c',
+        fm:{t:'e',a:null,b:b,S:'K'},explain:`In K(n) = K(0) · bⁿ ist K(${n}) = ${fmt(goal)} bekannt, K(0) gesucht: <b>${fmt(goal)} = K(0) · ${B}<sup>${n}</sup></b>. Dann teilen (oder solve im CAS).`}}
+    const c=o('c',`${fmt(goal)} = ${fmt(K)} · ${P('b',n)}`);
+    return {topic:'Zinseszins: Gleichung für den Zinssatz',prompt:`Bei ${nm}s Geburt werden ${eur(K)} angelegt. Mit ${n} Jahren sollen ${eur(goal)} auf dem Konto sein. Welche Gleichung muss man lösen, um den nötigen Wachstumsfaktor b zu bestimmen?`,visual:'',type:'choice',
+      options:opts(c,[o('w1',`${fmt(goal)} = b · ${P(fmt(K),n)}`),o('w2',`${fmt(goal)} = ${fmt(K)} + b · ${n}`),o('w3',`${fmt(goal)} = ${fmt(K)} · b · ${n}`),o('w4',`${fmt(K)} = ${fmt(goal)} · ${P('b',n)}`)]),answer:'c',
+      fm:null,explain:`K(n) = K(0) · bⁿ mit K(0) = ${fmt(K)}, K(${n}) = ${fmt(goal)}, b gesucht: <b>${fmt(goal)} = ${fmt(K)} · b<sup>${n}</sup></b>. Aus b dann den Zinssatz: b = 1 + ${FR('p',100)}.`}}
+  if(v<.28){const K=pick([300,500,800,1000,2000,5000]),p=pick([2,3,4,5,6]),B=fmt(pb(p)),Z=eur(K*p/100);const k=o('c',`K(n) = ${fmt(K)} · ${P(B,'n')}`);
+    return {topic:'Zinseszins: Formel',prompt:`${nm} legt ${eur(K)} auf ein Sparkonto. Die Bank zahlt jedes Jahr ${p} % Zinsen, die Zinsen bleiben auf dem Konto (Zinseszins). Welche Formel beschreibt das Kapital K(n) nach n Jahren?`,visual:'',type:'choice',
+      options:opts(k,[o('w1',`K(n) = ${fmt(K)} · ${P(fmt(p/100),'n')}`),o('w2',`K(n) = ${fmt(K)} + ${Z.replace(' €','')} · n`),o('w3',`K(n) = ${fmt(K)} · ${P(fmt(pb(p*10)),'n')}`),o('w4',`K(n) = ${fmt(K)} · ${P(p,'n')}`)]),answer:'c',
+      fm:{t:'e',a:K,b:pb(p),S:'K'},explain:`Startkapital K(0) = ${eur(K)}, Zinssatz ${p} % → Faktor b = 1 + ${FR(fmt(p),100)} = ${B}. Also <b>K(n) = ${fmt(K)} · ${B}ⁿ</b>. „+ ${Z.replace(' €','')} · n“ wären feste Zinsen ohne Zinseszins (linear).`}}
+  if(v<.52){let K,p,n;do{K=pick([100,200,500,1000,2000]);p=pick([10,5,20,2]);n=pick([2,2,3])}while((n===3&&!(K===1000&&p===10))||(p===5&&n>1&&K<1000)||(p===2&&n>1&&K<500));
+    const b=pb(p),ans=K*b**n;
+    return {topic:'Zinseszins: Kapital berechnen',prompt:`${nm} legt ${eur(K)} zu ${p} % Zinsen an (Zinseszins). Wie hoch ist das Kapital nach ${n} ${n===1?'Jahr':'Jahren'}?`,visual:'',type:'choice',
+      options:valOpts(ans,[K+K*p/100*n,K*p/100*n,K*b**(n===1?2:n-1),K*(1+p/10)**n],eur),answer:'c',
+      fm:{t:'e',a:K,b:b,S:'K'},explain:`b = 1 + ${FR(fmt(p),100)} = ${fmt(b)}. K(${n}) = ${fmt(K)} · ${n===1?fmt(b):P(fmt(b),n)} = <b>${eur(ans)}</b>.${n>1?` Mit festen Zinsen wären es nur ${eur(K+K*p/100*n)}, weil dann die Zinsen nicht mitverzinst werden.`:''}`}}
+  if(v<.68){const K=pick([1000,2000,500,200]),p=pick([10,5,20]);const z1=K*p/100,z2=K*pb(p)*p/100;
+    return {topic:'Zinseszins: Zinsen im 2. Jahr',prompt:`${nm} legt ${eur(K)} zu ${p} % Zinsen an (Zinseszins). Wie viele Zinsen bekommt ${nm} im 2. Jahr?`,visual:'',type:'choice',
+      options:valOpts(z2,[z1,K*pb(p)**2,2*z1,z1+p],eur),answer:'c',
+      fm:{t:'e',a:K,b:pb(p),S:'K'},explain:`1. Jahr: ${p} % von ${eur(K)} = ${eur(z1)}, Kapital danach ${eur(K+z1)}. 2. Jahr: ${p} % von ${eur(K+z1)} = <b>${eur(z2)}</b>. Die Zinsen aus Jahr 1 werden mitverzinst.`}}
+  if(v<.84){const q=pick([
+      {p:'Was bedeutet Zinseszins?',c:'Auch die Zinsen aus den Vorjahren werden mitverzinst.',w:['Man bekommt jedes Jahr doppelt so viele Zinsen.','Die Zinsen werden immer nur auf das Startkapital berechnet.','Die Bank zahlt die Zinsen zweimal im Jahr.'],e:'Beim Zinseszins bleiben die Zinsen auf dem Konto. Im nächsten Jahr werden sie <b>mitverzinst</b>, deshalb wächst das Kapital jedes Jahr um einen größeren Betrag.'},
+      {p:'Jedes Jahr gibt es feste Zinsen, immer nur vom Startkapital. Welche Art von Wachstum ist das?',c:'linear',w:['exponentiell','weder noch'],e:'Jedes Jahr kommt <b>derselbe Betrag</b> dazu: konstante Differenz, also <b>lineares</b> Wachstum.'},
+      {p:'Ein Kapital wird mit Zinseszins verzinst. Welche Art von Wachstum ist das?',c:'exponentiell',w:['linear','weder noch'],e:'Jedes Jahr wird mit <b>demselben Faktor</b> 1 + p/100 multipliziert: konstanter Quotient, also <b>exponentielles</b> Wachstum.'},
+      {p:'Warum wächst ein Kapital mit Zinseszins jedes Jahr um einen größeren Betrag?',c:'Weil der Zinssatz auf ein immer größeres Kapital angewendet wird.',w:['Weil der Zinssatz jedes Jahr steigt.','Weil die Bank jedes Jahr einen Bonus zahlt.','Das stimmt nicht, der Betrag ist jedes Jahr gleich.'],e:'Der Zinssatz bleibt gleich. Aber das Kapital wird jedes Jahr größer, also werden auch <b>die Zinsen</b> jedes Jahr größer.'}]);
+    const c=o('c',q.c);return {topic:'Zinseszins verstehen',prompt:q.p,visual:'',type:'choice',options:opts(c,q.w.map((x,i)=>o('w'+i,x))),answer:'c',explain:q.e}}
+  const t=pick([{F:60,p:5},{F:50,p:5},{F:100,p:10},{F:110,p:10},{F:210,p:20},{F:200,p:20}]),K=1000;
+  const A=K+2*t.F,Bv=K*pb(t.p)**2,ans=A>Bv?'A':'B';
+  return {topic:'Feste Zinsen oder Zinseszins?',prompt:`${nm} hat ${eur(K)}. Angebot A: jedes Jahr feste ${eur(t.F)} Zinsen. Angebot B: ${t.p} % Zinsen mit Zinseszins. Welches Angebot bringt nach 2 Jahren mehr?`,visual:'',type:'choice',
+    options:[o('A','Angebot A'),o('B','Angebot B'),o('gleich','beide gleich viel')],answer:ans,
+    fm:[{t:'l',a:K,d:t.F,S:'K',lab:'A (feste Zinsen)'},{t:'e',a:K,b:pb(t.p),S:'K',lab:'B (Zinseszins)'}],explain:`A: ${eur(K)} + 2 · ${eur(t.F)} = ${eur(A)}. B: ${fmt(K)} · ${P(fmt(pb(t.p)),2)} = ${eur(Bv)}. Also bringt <b>Angebot ${ans}</b> mehr.${ans==='A'?' Auf lange Sicht holt B aber auf, weil B exponentiell wächst.':''}`};
+}
+
+/* ===== 3.2 Sachaufgaben wie „Führerschein mit 18“: vorwärts, rückwärts, Zinssatz, Zeit ===== */
+const GOALS=[['einen Roller-Führerschein',1300],['ein E-Bike',1500],['eine Klassenfahrt nach London',700],['einen Laptop',1200],['eine Interrail-Reise',1800],['ein neues Handy',900],['ein Musikfestival-Ticket',300],['einen Gitarrenkurs',1600]];
+const yrs=n=>n===1?'1 Jahr':n+' Jahren';
+function sachGen(v){
+  if(v==null)v=Math.random();const nm=pick(NAMES);
+  if(v<.2){ // vorwärts: reicht das Geld?
+    let K,p,n,goal,t=0;do{K=pick([500,1000,2000]);p=pick([10,20]);n=pick([2,3]);goal=pick(GOALS);t++}while((Math.abs(K*pb(p)**n-goal[1])>goal[1]*.25||K*pb(p)**n===goal[1])&&t<200);
+    const Kn=K*pb(p)**n,ok=Kn>=goal[1];
+    return {topic:'Sachaufgabe: Reicht das Geld?',prompt:`${nm} möchte in ${yrs(n)} ${goal[0]} für ${eur(goal[1])} kaufen. Heute legt ${nm} ${eur(K)} zu ${p} % Zinsen an (Zinseszins). Reicht das Geld?`,visual:'',type:'choice',
+      options:[o('ja','Ja, es reicht.'),o('nein','Nein, es reicht nicht.')],answer:ok?'ja':'nein',fm:{t:'e',a:K,b:pb(p),S:'K'},
+      explain:`K(${n}) = ${fmt(K)} · ${P(fmt(pb(p)),n)} = ${eur(Kn)}. Das ist ${ok?'mehr':'weniger'} als ${eur(goal[1])}, also <b>${ok?'reicht es':'reicht es nicht'}</b>.${ok?'':` Es fehlen ${eur(goal[1]-Kn)}.`}`}}
+  if(v<.4){ // Startkapital rückwärts
+    let K,p,n;[K,p,n]=pick([[1000,10,2],[2000,10,2],[100,10,2],[500,20,1],[1000,20,1],[1000,50,1],[200,10,1],[1000,20,2]]);const b=pb(p),Kn=r4(K*b**n),g=pick(GOALS)[0];
+    return {topic:'Sachaufgabe: Startkapital gesucht',prompt:`${nm} möchte in ${yrs(n)} ${eur(Kn)} für ${g} haben. Die Bank zahlt ${p} % Zinsen (Zinseszins). Wie viel Geld muss ${nm} heute anlegen?`,visual:'',type:'choice',
+      options:valOpts(K,[Kn*b**n,Kn-Kn*p/100*n,n===2?Kn/b:Kn-p,Kn],eur),answer:'c',fm:{t:'e',a:K,b:b,S:'K'},
+      explain:`Formel K(n) = K(0) · bⁿ mit b = ${fmt(b)}, n = ${n}: ${eur(Kn)} = K(0) · ${n===1?fmt(b):P(fmt(b),n)}. Rückwärts rechnen: K(0) = ${fmt(Kn)} : ${fmt(r4(b**n))} = <b>${eur(K)}</b>.`}}
+  if(v<.58){ // Zinssatz gesucht
+    const K=pick([1000,100]),p=pick([10,20,50]),b=pb(p),Kn=K*b*b;
+    const c=o('c',fmt(p)+' %');
+    return {topic:'Sachaufgabe: Zinssatz gesucht',prompt:`${nm} legt ${eur(K)} an. Nach 2 Jahren sind mit Zinseszins ${eur(Kn)} auf dem Konto. Welchen Zinssatz zahlt die Bank?`,visual:'',type:'choice',
+      options:opts(c,[o('w1',fmt(r4((b*b-1)*100))+' %'),o('w2',fmt(r4((b*b-1)*50))+' %'),o('w3',fmt(p/2)+' %'),o('w4',fmt(p*2)+' %')]),answer:'c',fm:{t:'e',a:K,b:b,S:'K'},
+      explain:`${eur(Kn)} = ${fmt(K)} · b². Also b² = ${fmt(Kn)} : ${fmt(K)} = ${fmt(r4(b*b))}, b = ${fmt(b)} (denn ${fmt(b)} · ${fmt(b)} = ${fmt(r4(b*b))}). b = 1 + ${fmt(p/100)} = 1 + ${FR(fmt(p),100)}, also <b>${fmt(p)} %</b>. Nicht ${fmt(r4((b*b-1)*100))} %, das ist der Zuwachs für beide Jahre zusammen.`}}
+  if(v<.76){ // Zeit gesucht
+    let K,p,goal,n,t=0;do{K=pick([1000,100]);p=pick([10,50,100]);goal=K*pick([1.2,1.3,1.5,2,2.5,3]);n=0;while(K*pb(p)**n<goal)n++;t++}while((n<2||n>4||K*pb(p)**n===goal)&&t<200);
+    const rows=[];for(let i=0;i<=n;i++)rows.push(`K(${i}) = ${eur(K*pb(p)**i)}`);
+    const c=o('c',`nach ${yrs(n)}`);
+    return {topic:'Sachaufgabe: Zeit gesucht',prompt:`${nm} legt ${eur(K)} zu ${p} % Zinsen an (Zinseszins). Nach wie vielen Jahren sind zum ersten Mal mindestens ${eur(goal)} auf dem Konto?`,visual:'',type:'choice',
+      options:opts(c,[o('w1',`nach ${yrs(n-1)}`),o('w2',`nach ${yrs(n+1)}`),o('w3',`nach ${yrs(Math.ceil((goal-K)/(K*p/100)))}`),o('w4',`nach ${yrs(n+2)}`)]),answer:'c',fm:{t:'e',a:K,b:pb(p),S:'K'},
+      explain:`Rekursiv Jahr für Jahr mal ${fmt(pb(p))}: ${rows.join(', ')}. Erst nach <b>${yrs(n)}</b> sind es mindestens ${eur(goal)}.`}}
+  if(v<.9){ // Wachstum rückwärts (kein Geld)
+    let c;do{c=pickCtx()}while(c.id==='see'||c.id==='alg');const n=ctxN(c,2),Bn=r4(c.a*c.b**n);
+    return {topic:'Sachaufgabe: Anfangswert gesucht',prompt:`${c.t.replace(/\d[\d.]*/,'einige')} Nach ${n} ${c.e} sind es ${fmt(Bn)} ${c.x}. Wie viele ${c.x} waren es am Anfang?`.replace(/^\s*/,''),visual:'',type:'choice',
+      options:valOpts(c.a,[Bn/c.b,Bn-c.b*n,Bn/(c.b*n),Bn/c.b**(n-1)],fmt),answer:'c',fm:{t:'e',a:c.a,b:c.b},
+      explain:`B(${n}) = B(0) · ${P(fmt(c.b),n)}, also ${fmt(Bn)} = B(0) · ${fmt(c.b**n)}. Rückwärts: B(0) = ${fmt(Bn)} : ${fmt(c.b**n)} = <b>${fmt(c.a)}</b>.`}}
+  // Wachstumsrate aus zwei Werten (kein Geld)
+  const a=pick([100,200,500,50]),p=pick([10,20,50]),b=pb(p),B2=a*b*b,u=pick(['Follower','Mitglieder','Besucher']);
+  const c=o('c',fmt(p)+' %');
+  return {topic:'Sachaufgabe: Wachstumsrate gesucht',prompt:`Ein Schulclub hat ${fmt(a)} ${u}. Nach 2 Jahren sind es ${fmt(B2)}. Die Zahl wächst jedes Jahr um denselben Prozentsatz. Um wie viel Prozent pro Jahr?`,visual:'',type:'choice',
+    options:opts(c,[o('w1',fmt(r4((b*b-1)*100))+' %'),o('w2',fmt(r4((b*b-1)*50))+' %'),o('w3',fmt(p/2)+' %'),o('w4',fmt(p*2)+' %')]),answer:'c',fm:{t:'e',a:a,b:b},
+    explain:`${fmt(B2)} = ${fmt(a)} · b², also b² = ${fmt(r4(b*b))} und b = ${fmt(b)}. Das sind <b>${fmt(p)} %</b> pro Jahr.`};
+}
+
+/* ===== Station 12 neu: erst die passende Gleichung finden, zum Schluss einige Aufgaben mit dem CAS lösen ===== */
+const EQS=[];
+function eqChoice(c,ws){return opts(o('c',c),ws.map((w,i)=>o('w'+i,w)))}
+function sachEq(v){
+  if(v==null)v=Math.random();const nm=pick(NAMES);
+  const K=pick([500,800,1000,1500,2000]),p=pick([1.5,2,2.5,3,3.5,4,5]),b=pb(p),B=fmt(b),n=pick([5,8,10,12,15,16,18]),G=pick(GOALS),goal=pick([1500,2000,2500,3000,4000]);
+  const pw=(x,e)=>`${x}<sup>${e}</sup>`;
+  if(v<.17){ // reicht das Geld? -> Rechnung
+    return {topic:'Gleichung finden: Reicht das Geld?',prompt:`${nm} legt ${eur(K)} zu ${fmt(p)} % Zinsen an (Zinseszins) und möchte in ${n} Jahren ${G[0]} kaufen. Mit welcher Rechnung bestimmt man, wie viel Geld dann auf dem Konto ist?`,visual:'',type:'choice',
+      options:eqChoice(`K(${n}) = ${fmt(K)} · ${pw(B,n)}`,[`K(${n}) = ${fmt(K)} + ${fmt(K*p/100)} · ${n}`,`K(${n}) = ${fmt(K)} · ${pw(fmt(p/100),n)}`,`K(${n}) = ${fmt(K)} · ${B} · ${n}`,`K(${n}) = ${B} · ${pw(fmt(K),n)}`]),answer:'c',
+      fm:{t:'e',a:K,b:b,S:'K'},explain:`K(n) = K(0) · bⁿ mit K(0) = ${fmt(K)}, b = 1 + ${FR(fmt(p),100)} = 1 + ${fmt(p/100)} = ${B}, n = ${n}: <b>K(${n}) = ${fmt(K)} · ${B}<sup>${n}</sup></b>. Das Ergebnis vergleicht man dann mit dem Preis.`}}
+  if(v<.34){ // Startkapital
+    return {topic:'Gleichung finden: Startkapital gesucht',prompt:`${nm} möchte in ${n} Jahren ${eur(goal)} für ${G[0]} haben. Die Bank zahlt ${fmt(p)} % Zinsen (Zinseszins). Mit welcher Gleichung bestimmt man, wie viel ${nm} heute anlegen muss?`,visual:'',type:'choice',
+      options:eqChoice(`${fmt(goal)} = K(0) · ${pw(B,n)}`,[`K(0) = ${fmt(goal)} · ${pw(B,n)}`,`${fmt(goal)} = K(0) + ${B} · ${n}`,`${fmt(goal)} = K(0) · ${pw(fmt(p/100),n)}`,`${fmt(goal)} = K(0) · ${B} · ${n}`]),answer:'c',
+      fm:{t:'e',a:null,b:b,S:'K'},explain:`Bekannt: K(${n}) = ${fmt(goal)}, b = ${B}, n = ${n}. Gesucht: K(0). Einsetzen in K(n) = K(0) · bⁿ: <b>${fmt(goal)} = K(0) · ${B}<sup>${n}</sup></b>.`}}
+  if(v<.51){ // Zinssatz
+    return {topic:'Gleichung finden: Zinssatz gesucht',prompt:`${nm} legt ${eur(K)} an und möchte nach ${n} Jahren ${eur(goal)} haben. Mit welcher Gleichung bestimmt man den nötigen Wachstumsfaktor b?`,visual:'',type:'choice',
+      options:eqChoice(`${fmt(goal)} = ${fmt(K)} · ${pw('b',n)}`,[`${fmt(goal)} = b · ${pw(fmt(K),n)}`,`${fmt(goal)} = ${fmt(K)} + b · ${n}`,`${fmt(K)} = ${fmt(goal)} · ${pw('b',n)}`,`${fmt(goal)} = ${fmt(K)} · b · ${n}`]),answer:'c',
+      fm:null,explain:`Bekannt: K(0) = ${fmt(K)}, K(${n}) = ${fmt(goal)}, n = ${n}. Gesucht: b. <b>${fmt(goal)} = ${fmt(K)} · b<sup>${n}</sup></b>. Danach: Zinssatz aus b = 1 + ${FR('p',100)}.`}}
+  if(v<.68){ // Zeit
+    return {topic:'Gleichung finden: Zeit gesucht',prompt:`${nm} legt ${eur(K)} zu ${fmt(p)} % Zinsen an (Zinseszins) und wartet, bis ${eur(goal)} auf dem Konto sind. Mit welcher Gleichung bestimmt man, wie viele Jahre das dauert?`,visual:'',type:'choice',
+      options:eqChoice(`${fmt(goal)} = ${fmt(K)} · ${pw(B,'n')}`,[`${fmt(goal)} = ${fmt(K)} + ${fmt(K*p/100)} · n`,`${fmt(goal)} = ${fmt(K)} · ${B} · n`,`${fmt(goal)} = ${pw(fmt(K),'n')} · ${B}`,`n = ${fmt(goal)} · ${pw(B,fmt(K))}`]),answer:'c',
+      fm:{t:'e',a:K,b:b,S:'K'},explain:`Bekannt: K(0) = ${fmt(K)}, b = ${B}, K(n) = ${fmt(goal)}. Gesucht: n. <b>${fmt(goal)} = ${fmt(K)} · ${B}<sup>n</sup></b>. Lösen grafisch (Schnittpunkt mit y = ${fmt(goal)}) oder mit solve.`}}
+  // nicht Geld: Anfangswert oder Wachstumsrate
+  const N=pick([
+    {s:'Die Einwohnerzahl einer Stadt',v:'wächst',per:'jedes Jahr',e:'Jahren',x:'Einwohner',p:[2,3,5],a:[10000,20000]},
+    {s:'Die Zahl der Follower eines Accounts',v:'wächst',per:'jede Woche',e:'Wochen',x:'Follower',p:[10,20,25],a:[200,500]},
+    {s:'Die Zahl der Bakterien in einer Nährlösung',v:'wächst',per:'jede Stunde',e:'Stunden',x:'Bakterien',p:[50,100],a:[100,400]},
+    {s:'Der Wert einer Sammelkarte',v:'steigt',per:'jedes Jahr',e:'Jahren',x:'€',p:[10,15,20],a:[20,40]},
+    {s:'Die Zahl der Solaranlagen in einem Ort',v:'wächst',per:'jedes Jahr',e:'Jahren',x:'Solaranlagen',p:[20,30],a:[300,600]}]);
+  const np=pick(N.p),na=pick(N.a),cb=fmt(pb(np)),m=pick([3,4,5,6]),later=Math.round(na*pb(np)**m);
+  if(v<.84)return {topic:'Gleichung finden: Anfangswert gesucht',prompt:`${N.s} ${N.v} ${N.per} um ${np} %. Nach ${m} ${N.e} sind es ${fmt(later)} ${N.x}. Mit welcher Gleichung bestimmt man den Anfangswert B(0)?`,visual:'',type:'choice',
+    options:eqChoice(`${fmt(later)} = B(0) · ${pw(cb,m)}`,[`B(0) = ${fmt(later)} · ${pw(cb,m)}`,`${fmt(later)} = B(0) + ${cb} · ${m}`,`${fmt(later)} = B(0) · ${pw(fmt(np/100),m)}`]),answer:'c',
+    fm:{t:'e',a:null,b:pb(np)},explain:`${np} % Wachstum → b = 1 + ${FR(fmt(np),100)} = ${cb}. B(${m}) = ${fmt(later)} ist bekannt, B(0) gesucht: <b>${fmt(later)} = B(0) · ${cb}<sup>${m}</sup></b>.`};
+  return {topic:'Gleichung finden: Wachstumsrate gesucht',prompt:`Zu Beginn sind es ${fmt(na)} ${N.x}, nach ${m} ${N.e} sind es ${fmt(later)} ${N.x}. ${N.s} ${N.v} ${N.per} um denselben Prozentsatz. Mit welcher Gleichung bestimmt man den Wachstumsfaktor b?`,visual:'',type:'choice',
+    options:eqChoice(`${fmt(later)} = ${fmt(na)} · ${pw('b',m)}`,[`${fmt(later)} = b · ${pw(fmt(na),m)}`,`${fmt(later)} = ${fmt(na)} + b · ${m}`,`${fmt(na)} = ${fmt(later)} · ${pw('b',m)}`]),answer:'c',
+    fm:null,explain:`B(0) = ${fmt(na)}, B(${m}) = ${fmt(later)}, b gesucht: <b>${fmt(later)} = ${fmt(na)} · b<sup>${m}</sup></b>.`};
+}
+function sachCas(v){
+  if(v==null)v=Math.random();const nm=pick(NAMES);
+  const K=pick([800,1000,1500,2000]),p=pick([2,2.5,3,3.5,4,5]),b=pb(p),B=fmt(b),G=pick(GOALS);const tag='mit CAS';
+  const e2=x=>eur(Math.round(x*100)/100);
+  if(v<.25){const n=pick([8,10,12,15,18]),Kn=K*b**n;
+    return {topic:`Sachaufgabe ${tag}: Guthaben berechnen`,prompt:`${nm} legt ${eur(K)} zu ${fmt(p)} % Zinsen an (Zinseszins). Wie viel Geld ist nach ${n} Jahren auf dem Konto?`,visual:'',type:'choice',
+      options:valOpts(Math.round(Kn*100)/100,[K+K*p/100*n,K*b*n,K*b**(n-1),K*pb(p*10)**n],e2),answer:'c',fm:{t:'e',a:K,b:b,S:'K'},
+      explain:`b = 1 + ${FR(fmt(p),100)} = ${B}. K(${n}) = ${fmt(K)} · ${B}<sup>${n}</sup> ≈ <b>${e2(Kn)}</b>. Mit festen Zinsen wären es nur ${e2(K+K*p/100*n)}.`}}
+  if(v<.5){const n=pick([10,12,15,16,18]),goal=pick([2000,2500,3000,4000]),K0=goal/b**n;
+    return {topic:`Sachaufgabe ${tag}: Startkapital`,prompt:`${nm} möchte in ${n} Jahren ${eur(goal)} für ${G[0]} haben. Die Bank zahlt ${fmt(p)} % Zinsen (Zinseszins). Wie viel muss ${nm} heute anlegen?`,visual:'',type:'choice',
+      options:valOpts(Math.round(K0*100)/100,[goal*b**n,goal-goal*p/100*n,goal/b,goal/(b*n)],e2),answer:'c',fm:{t:'e',a:null,b:b,S:'K'},
+      explain:`${fmt(goal)} = K(0) · ${B}<sup>${n}</sup> → CAS: solve(${fmt(goal)} = k·${B}^${n}, k) → K(0) ≈ <b>${e2(K0)}</b>.`}}
+  if(v<.75){const n=pick([10,12,15,18]),goal=pick([2,2.5,3].map(f=>K*f)),bb=(goal/K)**(1/n),pp=Math.round((bb-1)*1000)/10;
+    const c=o('c',fmt(pp)+' %');
+    return {topic:`Sachaufgabe ${tag}: Zinssatz`,prompt:`${nm} legt ${eur(K)} an. Nach ${n} Jahren sollen ${eur(goal)} auf dem Konto sein (Zinseszins). Welchen Zinssatz braucht ${nm} mindestens?`,visual:'',type:'choice',
+      options:opts(c,[o('w1',fmt(Math.round((goal/K-1)*1000)/10)+' %'),o('w2',fmt(Math.round((goal/K-1)/n*1000)/10)+' %'),o('w3',fmt(Math.round((pp+1.5)*10)/10)+' %'),o('w4',fmt(Math.round(pp*5)/10)+' %')]),answer:'c',fm:null,
+      explain:`${fmt(goal)} = ${fmt(K)} · b<sup>${n}</sup> → CAS: solve(${fmt(goal)} = ${fmt(K)}·b^${n}, b) → b ≈ ${fmt(Math.round(bb*10000)/10000)}, und b = 1 + ${FR('p',100)}, also p ≈ <b>${fmt(pp)} %</b>. Nicht ${fmt(Math.round((goal/K-1)/n*1000)/10)} %: Das wäre gleichmäßig verteilt ohne Zinseszins.`}}
+  const goal=pick([1500,2000,2500,3000]);let n=0;while(K*b**n<goal)n++;if(n<3||n>45)return sachCas(.1);
+  const lin=Math.ceil((goal-K)/(K*p/100));
+  return {topic:`Sachaufgabe ${tag}: Zeit`,prompt:`${nm} legt ${eur(K)} zu ${fmt(p)} % Zinsen an (Zinseszins). Nach wie vielen Jahren sind zum ersten Mal mindestens ${eur(goal)} auf dem Konto?`,visual:'',type:'choice',
+    options:opts(o('c',`nach ${n} Jahren`),[o('w1',`nach ${n-1} Jahren`),o('w2',`nach ${lin} Jahren`),o('w3',`nach ${n+1} Jahren`),o('w4',`nach ${n+3} Jahren`)]),answer:'c',fm:{t:'e',a:K,b:b,S:'K'},
+    explain:`${fmt(goal)} = ${fmt(K)} · ${B}<sup>n</sup>. Grafisch: Schnittpunkt von y = ${fmt(K)}·${B}^x und y = ${fmt(goal)}, oder solve → n ≈ ${fmt(Math.round(Math.log(goal/K)/Math.log(b)*100)/100)}. Also nach <b>${n} Jahren</b> (aufrunden!).${lin!==n?` Mit festen Zinsen wären es ${lin} Jahre.`:''}`};
+}
+
+/* ===== 3.2 Ergänzung: „um … %“ und „auf … %“ (Fundamente S. 73 Nr. 1, 3) ===== */
+function rateAuf(v){
+  if(v==null)v=Math.random();
+  if(v<.3){const q=pick([105,110,120,125,150,175,200,250,300,400,500]),b=r4(q/100);
+    return {topic:'„wächst auf … %“ → Wachstumsfaktor',prompt:`Ein Bestand wächst jedes Jahr <b>auf</b> ${fmt(q)} %. Wie groß ist der Wachstumsfaktor b?`,visual:'',type:'choice',
+      options:valOpts(b,[r4(1+q/100),r4(q/100-1),q,r4(q/1000)],fmt),answer:'c',fm:{t:'e',a:null,b},
+      explain:`„auf ${fmt(q)} %“ heißt: Der neue Wert ist ${fmt(q)} % vom alten Wert. Also b = ${FR(fmt(q),100)} = <b>${fmt(b)}</b>. Das ist dasselbe wie ein Wachstum <b>um</b> ${fmt(q-100)} %.`}}
+  if(v<.6){const p=pick([5,10,20,25,40,50,60,100,150,200,300]),b=pb(p),q=100+p;const c=o('c',fmt(q)+' %');
+    return {topic:'Wachstumsfaktor → „auf … %“',prompt:`Der Wachstumsfaktor ist b = ${fmt(b)}. <b>Auf</b> wie viel Prozent wächst der Bestand pro Schritt?`,visual:'',type:'choice',
+      options:opts(c,[o('w1',fmt(p)+' %'),o('w2',fmt(b)+' %'),o('w3',fmt(q*10)+' %'),o('w4',fmt(r4(p/100))+' %')]),answer:'c',fm:{t:'e',a:null,b},
+      explain:`b = ${fmt(b)} = ${FR(fmt(q),100)}. Der Bestand wächst also <b>auf ${fmt(q)} %</b>, das heißt <b>um</b> ${fmt(p)} %.`}}
+  if(v<.8){const p=pick([10,20,25,50,100,150,200,400]),q=100+p,b=pb(p);const c=o('c',`wächst auf ${fmt(q)} %`);
+    return {topic:'„um“ oder „auf“?',prompt:`Ein Bestand wächst <b>um</b> ${fmt(p)} %. Welche Aussage beschreibt dasselbe Wachstum?`,visual:'',type:'choice',
+      options:opts(c,[o('w1',`wächst auf ${fmt(p)} %`),o('w2',`wächst um ${fmt(q)} %`),o('w3',`wächst um den Faktor ${fmt(p/100)}`),o('w4',`wächst um den Faktor ${fmt(q)}`)]),answer:'c',fm:{t:'e',a:null,b},
+      explain:`„um ${fmt(p)} %“: Zu den alten 100 % kommen ${fmt(p)} % dazu, insgesamt <b>${fmt(q)} %</b>. Faktor b = ${FR(fmt(q),100)} = ${fmt(b)}.`}}
+  const q=pick([150,200,250,300,500,120]),p=q-100,b=r4(q/100);const c=o('c',`wächst um ${fmt(p)} %`);
+  return {topic:'„um“ oder „auf“?',prompt:`Ein Bestand wächst <b>auf</b> ${fmt(q)} %. Welche Aussage beschreibt dasselbe Wachstum?`,visual:'',type:'choice',
+    options:opts(c,[o('w1',`wächst um ${fmt(q)} %`),o('w2',`wächst um den Faktor ${fmt(r4(1+q/100))}`),o('w3',`wächst auf ${fmt(p)} %`),o('w4',`wächst um den Faktor ${fmt(r4(p/100))}`)]),answer:'c',fm:{t:'e',a:null,b},
+    explain:`„auf ${fmt(q)} %“ heißt: Es kommen ${fmt(p)} % dazu, also <b>um ${fmt(p)} %</b>. Faktor b = ${FR(fmt(q),100)} = ${fmt(b)}.`};
+}
+
+/* ===== 3.3 Exponentielle Abnahme ===== */
+const ACTX=[
+  ()=>{const a=pick([200,400,800]),r=pick([5,10,20]);return {a,r,x:'mg',e:'Stunden',t:`Ein Patient bekommt ${a} mg eines Medikaments. Sein Körper baut pro Stunde ${r} % davon ab.`}},
+  ()=>{const a=pick([20000,30000,40000]),r=pick([10,15,20]);return {a,r,x:'€',e:'Jahren',t:`Ein Auto kostet ${fmt(a)} €. Sein Wert sinkt jedes Jahr um ${r} %.`}},
+  ()=>{const a=pick([800,1000,1200]),r=pick([20,25,30]);return {a,r,x:'€',e:'Jahren',t:`Ein neues Handy kostet ${fmt(a)} €. Sein Wert verringert sich jedes Jahr um ${r} %.`}},
+  ()=>{const a=pick([6,8,10]),r=pick([20,30]);return {a,r,x:'cm',e:'Minuten',t:`Der Bierschaum in einem Glas ist ${a} cm hoch. Die Höhe nimmt jede Minute um ${r} % ab.`}},
+  ()=>{const a=pick([200,400]),r=pick([40,50]);return {a,r,x:'Reißzwecken',e:'Runden',t:`${a} Reißzwecken werden geworfen. Pro Runde fallen etwa ${r} % heraus.`}},
+  ()=>{const a=pick([60,80]),r=pick([10,15]);return {a,r,x:'°C',e:'Minuten',t:`Kaffee ist ${a} °C wärmer als der Raum. Der Unterschied verringert sich jede Minute um ${r} %.`}},
+  ()=>{const a=pick([1000,2000,5000]),r=pick([15,20,25]);return {a,r,x:'Blattläuse',e:'Wochen',t:`Auf einem Feld leben ${fmt(a)} Blattläuse. Ein Mittel verringert ihre Anzahl um ${r} % pro Woche.`}},
+  ()=>{const a=pick([100,500,1000]),r=50;return {a,r,x:'g',e:'Halbwertszeiten',t:`Von einem radioaktiven Stoff sind ${a} g vorhanden. Er nimmt exponentiell ab: Nach jeder Halbwertszeit ist nur noch die Hälfte übrig.`}}
+];
+const qb=r=>r4(1-r/100);
+function abnRate(v){
+  if(v==null)v=Math.random();
+  if(v<.3){const r=pick([5,10,15,20,25,30,40,50,60,75,2.5,1.5]),b=qb(r);
+    return {topic:'Abnahme „um … %“ → Faktor',prompt:`Ein Bestand verringert sich jede Stunde <b>um</b> ${fmt(r)} %. Wie groß ist der Wachstumsfaktor b?`,visual:'',type:'choice',
+      options:valOpts(b,[r4(1+r/100),r4(r/100),r<10?r4(1-r/10):r4(1-r/1000),r4(b+0.1)],fmt),answer:'c',fm:{t:'e',a:null,b},
+      explain:`Von den 100 % fallen ${fmt(r)} % weg, übrig bleiben ${fmt(100-r)} %. Also b = 1 − ${FR(fmt(r),100)} = 1 − ${fmt(r/100)} = <b>${fmt(b)}</b>. Bei Abnahme gilt 0 < b < 1.`}}
+  if(v<.5){const q=pick([95,90,80,75,60,50,25,97.5]),b=r4(q/100),r=r4(100-q);
+    return {topic:'Abnahme „auf … %“ → Faktor',prompt:`Ein Bestand verringert sich jede Stunde <b>auf</b> ${fmt(q)} %. Wie groß ist der Wachstumsfaktor b?`,visual:'',type:'choice',
+      options:valOpts(b,[r4(r/100),r4(1+q/100),r4(1-q/1000),q],fmt),answer:'c',fm:{t:'e',a:null,b},
+      explain:`„auf ${fmt(q)} %“: Es bleiben ${fmt(q)} % übrig. b = ${FR(fmt(q),100)} = <b>${fmt(b)}</b>. Das ist eine Abnahme <b>um</b> ${fmt(r)} %.`}}
+  if(v<.75){const b=pick([0.95,0.9,0.85,0.8,0.75,0.6,0.5,0.35,0.2]),r=r4((1-b)*100),au=Math.random()<.5;
+    const c=o('c',au?fmt(r4(b*100))+' %':fmt(r)+' %');
+    return {topic:'Faktor → Abnahmerate',prompt:`Der Wachstumsfaktor ist b = ${fmt(b)}. ${au?'<b>Auf</b> wie viel Prozent sinkt':'<b>Um</b> wie viel Prozent sinkt'} der Bestand pro Schritt?`,visual:'',type:'choice',
+      options:opts(c,[o('w1',au?fmt(r)+' %':fmt(r4(b*100))+' %'),o('w2',fmt(b)+' %'),o('w3',fmt(r4(100+r))+' %'),o('w4',fmt(r4(r/10))+' %')]),answer:'c',fm:{t:'e',a:null,b},
+      explain:`b = ${fmt(b)} = ${FR(fmt(r4(b*100)),100)} heißt: Es bleiben ${fmt(r4(b*100))} % übrig. Der Bestand sinkt also <b>auf ${fmt(r4(b*100))} %</b>, das heißt <b>um ${fmt(r)} %</b>.`}}
+  const b=pick([1.05,0.95,2,0.5,1.5,0.15,0.99,1.01,3,0.8]),up=b>1;
+  return {topic:'Wachstum oder Abnahme?',prompt:`Ein Bestand wird mit B(n) = 100 · ${P(fmt(b),'n')} beschrieben. Was liegt vor?`,visual:'',type:'choice',
+    options:[o('z','exponentielles Wachstum'),o('a','exponentielle Abnahme'),o('l','lineare Abnahme')],answer:up?'z':'a',fm:{t:'e',a:100,b},
+    explain:`b = ${fmt(b)} ist ${up?'größer als 1':'zwischen 0 und 1'}, also <b>exponentielle${up?'s Wachstum':' Abnahme'}</b>. ${up?`Zunahme um ${fmt(r4((b-1)*100))} %`:`Abnahme um ${fmt(r4((1-b)*100))} %`} pro Schritt.`};
+}
+function abnFormel(v){
+  if(v==null)v=Math.random();
+  if(v<.5){const c=ACTX[rnd(0,ACTX.length-(/^ka/.test(CURID)?2:1))](),A=fmt(c.a),B=fmt(qb(c.r));  /* in Probearbeiten ohne radioaktiven Stoff (Halbwertszeit) */const k=o('c',`B(n) = ${A} · ${P(B,'n')}`);
+    return {topic:'Abnahme: Formel aufstellen',prompt:c.t+' Welche Formel beschreibt den Bestand nach n '+c.e+'?',visual:'',type:'choice',
+      options:opts(k,[o('w1',`B(n) = ${A} · ${P(fmt(c.r/100),'n')}`),o('w2',`B(n) = ${A} · ${P(fmt(pb(c.r)),'n')}`),o('w3',`B(n) = ${A} − ${fmt(c.a*c.r/100)} · n`),o('w4',`B(n) = ${B} · ${P(A,'n')}`)]),answer:'c',
+      fm:{t:'e',a:c.a,b:qb(c.r)},explain:`Abnahme um ${c.r} % → b = 1 − ${FR(fmt(c.r),100)} = 1 − ${fmt(c.r/100)} = ${B}. Mit B(0) = ${A}: <b>B(n) = ${A} · ${B}ⁿ</b>. Achtung: ${fmt(c.r/100)}ⁿ wäre falsch, dann blieben nur ${c.r} % übrig.`}}
+  if(v<.8){const t=pick(['exp','exp','lin','weder']);let vals,ex,ans,fm=null;
+    if(t==='exp'){const s=pick([[64,.5],[81,1/3],[256,.75],[1000,.9],[625,.2],[200,.5],[1000,.8],[160,.5]]);vals=[0,1,2,3].map(n=>r4(s[0]*s[1]**n));const bb=r4(vals[1]/vals[0]);
+      ans='exponentielle Abnahme';fm={t:'e',a:s[0],b:bb};ex=`Quotienten: ${vals.slice(1).map((x,i)=>fmt(x)+' : '+fmt(vals[i])+' = '+fmt(r4(x/vals[i]))).join('; ')}. Konstant und zwischen 0 und 1, also <b>exponentielle Abnahme</b> mit b = ${fmt(bb)}.`}
+    else if(t==='lin'){const a=pick([100,120,90,60]),d=pick([10,15,20,12]);vals=[0,1,2,3].map(n=>a-d*n);ans='lineare Abnahme';fm={t:'l',a,d:-d};
+      ex=`Differenzen: immer −${d}. Konstante Differenz, also <b>lineare Abnahme</b>.`}
+    else{vals=pick([[50,45,36,25.2],[100,80,50,20],[64,40,20,10],[90,60,45,40]]);ans='weder noch';
+      ex=`Quotienten: ${vals.slice(1).map((x,i)=>fmt(r4(x/vals[i]))).join(', ')}, nicht konstant. Differenzen auch nicht konstant. Also <b>weder noch</b>.`}
+    return {topic:'Abnahme erkennen',prompt:'Welche Art von Abnahme zeigt die Tabelle?',visual:table(vals),type:'choice',
+      options:[o('exponentielle Abnahme'),o('lineare Abnahme'),o('weder noch')],answer:ans,fm,explain:ex}}
+  const s=pick([[64,.5],[81,1/3],[200,.5],[1000,.9],[1000,.8],[256,.75],[625,.2]]),vals=[0,1,2,3].map(n=>r4(s[0]*s[1]**n)),bb=r4(vals[1]/vals[0]);
+  const c=o('c',`B(n) = ${fmt(bb)} · B(n−1)`);
+  return {topic:'Abnahme: rekursive Formel',prompt:`Welche rekursive Formel passt? (B(0) = ${fmt(s[0])})`,visual:table(vals),type:'choice',
+    options:opts(c,[o('w1',`B(n) = B(n−1) − ${fmt(r4(vals[0]-vals[1]))}`),o('w2',`B(n) = ${fmt(r4(1-bb))} · B(n−1)`),o('w3',`B(n) = ${fmt(r4(1+bb))} · B(n−1)`),o('w4',`B(n) = ${fmt(s[0])} · B(n−1)`)]),answer:'c',
+    fm:{t:'e',a:s[0],b:bb},explain:`${fmt(vals[1])} : ${fmt(vals[0])} = ${fmt(bb)}, und so bei jedem Schritt. Also <b>B(n) = ${fmt(bb)} · B(n−1)</b>. „− ${fmt(r4(vals[0]-vals[1]))}“ passt nur beim ersten Schritt.`};
+}
+function abnBer(v){
+  if(v==null)v=Math.random();
+  if(v<.45){let a,r,n,t=0;do{a=pick([100,200,400,800,1000,2000,1600]);r=pick([10,20,50,25]);n=pick([2,2,3]);t++}while((!Number.isInteger(a*qb(r)**n*100)||(r===25&&a<1600)||(r===10&&n===3&&a<1000))&&t<100);
+    const b=qb(r),ans=r4(a*b**n),u=pick(['€','mg','Tiere']),ctx={'€':`Ein Fahrrad kostet ${fmt(a)} €. Sein Wert sinkt jedes Jahr um ${r} %. Wie viel ist es nach ${n} Jahren wert?`,
+      'mg':`Ein Patient hat ${fmt(a)} mg eines Wirkstoffs im Blut. Jede Stunde wird ${r} % davon abgebaut. Wie viel ist nach ${n} Stunden noch im Blut?`,
+      'Tiere':`In einem Teich leben ${fmt(a)} Frösche. Durch Trockenheit sinkt ihre Zahl jedes Jahr um ${r} %. Wie viele sind es nach ${n} Jahren?`}[u];
+    return {topic:'Abnahme berechnen',prompt:ctx,visual:'',type:'choice',
+      options:valOpts(ans,[a-a*r/100*n,a*(r/100)**n,a*b**(n-1),a*pb(r)**n],x=>fmt(x)+(u==='Tiere'?'':' '+u)),answer:'c',fm:{t:'e',a,b},
+      explain:`b = 1 − ${FR(fmt(r),100)} = 1 − ${fmt(r/100)} = ${fmt(b)}. B(${n}) = ${fmt(a)} · ${P(fmt(b),n)} = <b>${fmt(ans)}${u==='Tiere'?'':' '+u}</b>. Nicht ${fmt(a-a*r/100*n)}: Die Abnahme wird jedes Mal vom <i>aktuellen</i> Wert berechnet.`}}
+  if(v<.75){const T=pick([5,8,10,20,30]),k=pick([2,3,4]),a=pick([100,800,1000,1600]);const ans=r4(a/2**k);
+    return {topic:'Halbwertszeit',prompt:`Ein radioaktiver Stoff nimmt <b>exponentiell</b> ab. Seine Halbwertszeit beträgt ${T} Jahre, das heißt: Alle ${T} Jahre halbiert sich die Menge. Zu Beginn sind ${fmt(a)} g vorhanden. Wie viel ist nach ${T*k} Jahren noch übrig?`,visual:'',type:'choice',
+      options:valOpts(ans,[a/2/k,a-a/2*k>0?a-a/2*k:a/2,a/2**(k-1),a/2**(k+1)],x=>fmt(x)+' g'),answer:'c',fm:{t:'e',a,b:.5},
+      explain:`Exponentielle Abnahme mit b = 0,5 pro Halbwertszeit. ${T*k} Jahre sind ${k} Halbwertszeiten, also B(${k}) = ${fmt(a)} · ${P('0,5',k)} = <b>${fmt(ans)} g</b>. Nicht linear: Es wird nicht jedes Mal dieselbe Menge abgezogen, sondern immer die Hälfte vom aktuellen Wert.`}}
+  const T=pick([5,10,20,30]),k=pick([2,3,4]),pct=r4(100/2**k);const c=o('c',`nach ${T*k} Jahren`);
+  return {topic:'Halbwertszeit',prompt:`Ein Stoff nimmt <b>exponentiell</b> ab. Seine Halbwertszeit beträgt ${T} Jahre, das heißt: Alle ${T} Jahre halbiert sich die Menge. Nach welcher Zeit sind nur noch ${fmt(pct)} % übrig?`,visual:'',type:'choice',
+    options:opts(c,[o('w1',`nach ${T*(k-1)} Jahren`),o('w2',`nach ${T*(k+1)} Jahren`),o('w3',`nach ${Math.round(T*(100-pct)/50)} Jahren`),o('w4',`nach ${T*k*2} Jahren`)]),answer:'c',fm:{t:'e',a:100,b:.5},
+    explain:`100 % → 50 % → 25 % → 12,5 % → 6,25 %. ${fmt(pct)} % sind nach <b>${k} Halbwertszeiten</b> erreicht, also nach ${k} · ${T} = <b>${T*k} Jahren</b>.`};
+}
+
+/* ===== 3.4 Exponentialfunktionen f(x) = a · bˣ + c ===== */
+const fx=(a,b,c)=>{const B=P(fmt(b),'x');let s=a===1?B:`${fmt(a).replace('-','−')} · ${B}`;if(c)s+=c>0?` + ${fmt(c)}`:` − ${fmt(-c)}`;return `f(x) = ${s}`};
+function graphSVG(a,b,c){
+  const X0=-4,X1=4,f=x=>a*b**x+c;let ys=[];for(let x=X0;x<=X1;x+=.25)ys.push(f(x));
+  let lo=Math.max(-8,Math.floor(Math.min(0,c,...ys))-1),hi=Math.min(10,Math.ceil(Math.max(0,c,...ys))+1);if(hi-lo<6)hi=lo+6;
+  const W=320,H=260,pl=28,pr=10,pt=10,pb2=24,sx=x=>pl+(x-X0)/(X1-X0)*(W-pl-pr),sy=y=>pt+(hi-y)/(hi-lo)*(H-pt-pb2);
+  const st=hi-lo>12?2:1;let g='';
+  for(let x=X0;x<=X1;x++)g+=`<line x1="${sx(x)}" y1="${sy(hi)}" x2="${sx(x)}" y2="${sy(lo)}" stroke="var(--line)" stroke-width="1"/>`;
+  for(let y=lo;y<=hi;y++)g+=`<line x1="${sx(X0)}" y1="${sy(y)}" x2="${sx(X1)}" y2="${sy(y)}" stroke="var(--line)" stroke-width="1"/>`;
+  g+=`<line x1="${sx(X0)}" y1="${sy(0)}" x2="${sx(X1)}" y2="${sy(0)}" stroke="var(--dim)" stroke-width="1.6"/><line x1="${sx(0)}" y1="${sy(hi)}" x2="${sx(0)}" y2="${sy(lo)}" stroke="var(--dim)" stroke-width="1.6"/>`;
+  for(let x=X0;x<=X1;x++)if(x)g+=`<text x="${sx(x)}" y="${sy(0)+14}" text-anchor="middle" font-size="11" fill="var(--dim)">${x<0?'−'+(-x):x}</text>`;
+  for(let y=lo;y<=hi;y++)if(y&&y%st===0)g+=`<text x="${sx(0)-5}" y="${sy(y)+4}" text-anchor="end" font-size="11" fill="var(--dim)">${y<0?'−'+(-y):y}</text>`;
+  let d='',pen=false;for(let i=0;i<=320;i++){const x=X0+(X1-X0)*i/320,y=f(x);if(y<lo||y>hi){pen=false;continue}d+=(pen?'L':'M')+sx(x).toFixed(1)+','+sy(y).toFixed(1);pen=true}
+  g+=`<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
+  if(a+c>=lo&&a+c<=hi)g+=`<circle cx="${sx(0)}" cy="${sy(a+c)}" r="4.5" fill="var(--accent)"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" style="max-width:340px;width:100%;background:var(--card);border-radius:10px" role="img" aria-label="Graph einer Exponentialfunktion">${g}</svg>`;
+}
+function funBasis(v){
+  if(v==null)v=Math.random();
+  if(v<.15){const c=o('c','S(0 | 1)');
+    return {topic:'Graphen von f(x) = bˣ',prompt:'Durch welchen Punkt verlaufen <b>alle</b> Graphen von Funktionen f(x) = bˣ?',visual:'',type:'choice',
+      options:opts(c,[o('w1','S(1 | 0)'),o('w2','S(0 | 0)'),o('w3','S(1 | b)')]),answer:'c',fm:null,explain:'f(0) = b⁰ = 1 für jede Basis b. Also verlaufen alle Graphen durch <b>S(0 | 1)</b>.'}}
+  if(v<.4){const b=pick([1.5,0.75,3,0.2,2,0.5,1.1,0.9,4,0.25]),up=b>1;
+    return {topic:'Zunahme oder Abnahme?',prompt:`Gegeben ist f(x) = ${P(fmt(b),'x')}. Wie verläuft der Graph?`,visual:'',type:'choice',
+      options:[o('z','monoton steigend (exponentielle Zunahme)'),o('a','monoton fallend (exponentielle Abnahme)'),o('k','konstant')],answer:up?'z':'a',fm:null,
+      explain:`b = ${fmt(b)} ist ${up?'größer als 1: Der Graph ist <b>monoton steigend</b>':'zwischen 0 und 1: Der Graph ist <b>monoton fallend</b>'}. Die x-Achse (y = 0) ist Asymptote.`}}
+  if(v<.75){const s=pick([[2,2.5],[-3,2],[-2,0.25],[3,3],[-1,0.2],[2,4],[3,2],[-2,0.5],[2,1.5],[-3,0.5]]),x0=s[0],b=s[1],y0=r4(b**x0);const c=o('c','b = '+fmt(b));
+    return {topic:'Basis aus einem Punkt',prompt:`Der Graph von f(x) = bˣ geht durch den Punkt P(${x0<0?'−'+(-x0):x0} | ${fmt(y0)}). Wie groß ist b?`,visual:'',type:'choice',
+      options:opts(c,[o('w1','b = '+fmt(r4(1/b))),o('w2','b = '+fmt(r4(Math.abs(y0/x0)))),o('w3','b = '+fmt(b===2?3:2)),o('w4','b = '+fmt(r4(b*b)))]),answer:'c',fm:null,
+      explain:`Einsetzen: ${P('b',x0<0?'−'+(-x0):x0)} = ${fmt(y0)}. Probe: ${P(fmt(b),x0<0?'−'+(-x0):x0)} = ${fmt(y0)}. Also <b>b = ${fmt(b)}</b>.${x0<0?' (Negativer Exponent = Kehrwert.)':''}`}}
+  const b=pick([2,3,10]),d=pick([2,3]),f=b**d;const c=o('c',`mal ${fmt(f)}`);
+  return {topic:'Funktionswerte von f(x) = bˣ',prompt:`Gegeben ist f(x) = ${P(b,'x')}. Wie verändert sich der Funktionswert, wenn man x um ${d} vergrößert?`,visual:'',type:'choice',
+    options:opts(c,[o('w1',`mal ${b*d}`),o('w2',`plus ${fmt(f)}`),o('w3',`mal ${b}`),o('w4',`plus ${d}`)]),answer:'c',fm:null,
+    explain:`f(x + ${d}) = ${P(b,'x + '+d)} = ${P(b,'x')} · ${P(b,d)} = f(x) · ${fmt(f)}. Der Funktionswert wird <b>mit ${fmt(f)} multipliziert</b>.`};
+}
+function funPar(v){
+  if(v==null)v=Math.random();
+  const a=pick([2,3,-1,-2,0.5,4]),b=pick([2,3,0.5,1.5,4]),c=pick([-3,-2,-1,1,2,3,4]);const F=fx(a,b,c);
+  if(v<.25){const k=o('c',`S(0 | ${fmt(a+c).replace('-','−')})`);
+    return {topic:'Schnittpunkt mit der y-Achse',prompt:`Wo schneidet der Graph von ${F} die y-Achse?`,visual:'',type:'choice',
+      options:opts(k,[o('w1',`S(0 | ${fmt(a).replace('-','−')})`),o('w2',`S(0 | ${fmt(c).replace('-','−')})`),o('w3',`S(0 | ${fmt(1+c).replace('-','−')})`),o('w4',`S(0 | ${fmt(a*c).replace('-','−')})`)]),answer:'c',fm:null,
+      explain:`f(0) = ${fmt(a).replace('-','−')} · ${fmt(b)}⁰ ${c>0?'+':'−'} ${Math.abs(c)} = ${fmt(a).replace('-','−')} · 1 ${c>0?'+':'−'} ${Math.abs(c)} = ${fmt(a+c).replace('-','−')}. Allgemein: <b>S(0 | a + c)</b>.`}}
+  if(v<.45){const k=o('c',`y = ${fmt(c).replace('-','−')}`);
+    return {topic:'Asymptote',prompt:`Welche Gleichung hat die Asymptote des Graphen von ${F}?`,visual:'',type:'choice',
+      options:opts(k,[o('w1','y = 0'),o('w2',`y = ${fmt(a).replace('-','−')}`),o('w3',`x = ${fmt(c).replace('-','−')}`),o('w4',`y = ${fmt(a+c).replace('-','−')}`)]),answer:'c',fm:null,
+      explain:`Der Summand c = ${fmt(c).replace('-','−')} verschiebt den Graphen (und die x-Achse als Asymptote) in y-Richtung. Asymptote: <b>y = ${fmt(c).replace('-','−')}</b>.`}}
+  if(v<.65){const A=pick([2,3,0.5,0.25,-1,-2,-0.5]),B=pick([2,3,4]);const d=A===-1?'Spiegelung an der x-Achse':A<0?(Math.abs(A)>1?'Streckung und Spiegelung an der x-Achse':'Stauchung und Spiegelung an der x-Achse'):A>1?'Streckung in y-Richtung':'Stauchung in y-Richtung';
+    const all=['Streckung in y-Richtung','Stauchung in y-Richtung','Spiegelung an der x-Achse','Streckung und Spiegelung an der x-Achse','Stauchung und Spiegelung an der x-Achse','Verschiebung in y-Richtung'];
+    return {topic:'Parameter a',prompt:`Wie geht der Graph von g(x) = ${fmt(A).replace('-','−')} · ${P(B,'x')} aus dem Graphen von f(x) = ${P(B,'x')} hervor?`,visual:'',type:'choice',
+      options:opts(o('c',d),shuffle(all.filter(x=>x!==d)).map((x,i)=>o('w'+i,x))),answer:'c',fm:null,
+      explain:`a = ${fmt(A).replace('-','−')}: ${Math.abs(A)>1?'|a| > 1 → Streckung':Math.abs(A)<1?'|a| < 1 → Stauchung':'|a| = 1 → keine Streckung'}${A<0?', a < 0 → zusätzlich Spiegelung an der x-Achse':''}. Also <b>${d}</b>.`}}
+  if(v<.82){let A,B,C;do{A=pick([1,2,3,-1]);B=pick([2,3,4]);C=pick([-3,-2,-1,1,2])}while(Math.abs(A*B+C)>30);const y=A*B+C,m=x=>fmt(x).replace('-','−');
+    return {topic:'Funktionswert berechnen',prompt:`Berechnet f(1) für ${fx(A,B,C)}.`,visual:'',type:'choice',
+      options:opts(o('c',m(y)),[o('w1',m(A*B)),o('w2',m(B+C)),o('w3',m(A*(B+C))),o('w4',m(A+B+C)),o('w5',m(y+1))]),answer:'c',fm:null,
+      explain:`f(1) = ${m(A)} · ${B}¹ ${C>0?'+':'−'} ${Math.abs(C)} = ${m(A*B)} ${C>0?'+':'−'} ${Math.abs(C)} = <b>${m(y)}</b>. Erst die Potenz, dann mal a, dann + c.`}}
+  let A,B;do{A=pick([2,3,5,0.5,4]);B=pick([2,3,1.5,0.5])}while(A*B**3>200||A*B**3<0.05);const vals=[0,1,2,3].map(x=>r4(A*B**x));
+  const k=o('c',`g(x) = ${fmt(A)} · ${P(fmt(B),'x')}`);
+  return {topic:'Funktionsgleichung aus Tabelle',prompt:'Die Tabelle gehört zu einer Funktion g(x) = a · bˣ. Welche Gleichung passt?',visual:table(vals,-1,[0,1,2,3]).replace(/>n</,'>x<').replace(/>B\(n\)</,'>g(x)<'),type:'choice',
+    options:opts(k,[o('w1',`g(x) = ${fmt(B)} · ${P(fmt(A),'x')}`),o('w2',vals[1]>=vals[0]?`g(x) = ${fmt(A)} + ${fmt(r4(vals[1]-vals[0]))} · x`:`g(x) = ${fmt(A)} − ${fmt(r4(vals[0]-vals[1]))} · x`),o('w3',`g(x) = ${P(fmt(A*B===1?r4(A+B):r4(A*B)),'x')}`),o('w4',`g(x) = ${fmt(A)} · ${P(fmt(r4(B+1)),'x')}`)]),answer:'c',fm:null,
+    explain:`g(0) = a = ${fmt(A)} (Wert bei x = 0). Quotient benachbarter Werte: ${fmt(vals[1])} : ${fmt(vals[0])} = ${fmt(B)} = b. Also <b>g(x) = ${fmt(A)} · ${fmt(B)}ˣ</b>.`};
+}
+function funGraph(v){
+  let a,b,c,t=0;do{a=pick([1,1,2,-1,0.5]);b=pick([2,0.5,3]);c=pick([-3,-2,-1,0,0,1,2,3]);t++}while(Math.abs(a+c)>7&&t<50);
+  const nb=b===2?0.5:b===0.5?2:0.5;
+  const cand=[[a,b,c],[a,nb,c],[-a,b,c],[a,b,c===0?2:-c],[a,b,c+ (c>=0?-2:2)],[a,nb,c===0?-2:-c]];
+  const seen=new Set(),opt=[];const key=p=>p.join('|');
+  for(const p of cand){if(seen.has(key(p)))continue;seen.add(key(p));opt.push(p);if(opt.length>=4)break}
+  const k=o('c',fx(a,b,c));
+  return {topic:'Graph zuordnen',prompt:'Welche Funktionsgleichung gehört zu dem Graphen?',visual:graphSVG(a,b,c),type:'choice',
+    options:shuffle([k].concat(opt.slice(1).map((p,i)=>o('w'+i,fx(...p))))),answer:'c',fm:null,
+    explain:`Schnittpunkt mit der y-Achse: S(0 | ${fmt(a+c).replace('-','−')}) = a + d. ${b>1?(a>0?'Der Graph steigt':'Der Graph fällt')+' (b = '+fmt(b)+' > 1'+(a<0?', gespiegelt':'')+')':(a>0?'Der Graph fällt':'Der Graph steigt')+' (0 < b = '+fmt(b)+' < 1'+(a<0?', gespiegelt':'')+')'}. Asymptote y = ${fmt(c).replace('-','−')}. Also <b>${fx(a,b,c)}</b>.`};
+}
+
+/* ===== Wiederholung zu AB 3.4 Seite 1: Basis b (fehlertypisch aus der Stunde) ===== */
+function funWdh(v){
+  if(v==null)v=Math.random();
+  if(v<.1){return {topic:'Wiederholung: b = 1',prompt:'Wie sieht der Graph von f(x) = 1<sup>x</sup> aus?',visual:'',type:'choice',
+    options:opts(o('c','waagerechte Gerade y = 1'),[o('w1','waagerechte Gerade y = 0 (x-Achse)'),o('w2','steigende Exponentialkurve'),o('w3','fallende Exponentialkurve')]),answer:'c',fm:null,
+    explain:'1 hoch irgendwas ist immer 1: 1<sup>x</sup> = 1. Der Graph ist die <b>waagerechte Gerade y = 1</b> (konstante Funktion). Deshalb gilt bei Exponentialfunktionen b ≠ 1.'}}
+  if(v<.2){const ab=Math.random()<.5;const c=o('c',ab?'0 < b < 1':'b > 1');
+    return {topic:'Wiederholung: Zunahme oder Abnahme?',prompt:`Für welche Basis b beschreibt f(x) = b<sup>x</sup> eine exponentielle <b>${ab?'Abnahme':'Zunahme'}</b>?`,visual:'',type:'choice',
+      options:opts(c,[o('w1',ab?'b > 1':'0 < b < 1'),o('w2','0 < b > 1'),o('w3','b < 0'),o('w4','b = 1')]),answer:'c',fm:null,
+      explain:`${ab?'Bei 0 < b < 1 wird der Wert bei jedem Schritt kleiner (z. B. · 0,5): <b>Abnahme</b>, der Graph fällt.':'Bei b > 1 wird der Wert bei jedem Schritt größer (z. B. · 2): <b>Zunahme</b>, der Graph steigt.'} Achtung: „0 < b > 1“ ist keine sinnvolle Schreibweise. Richtig ist <b>0 < b < 1</b> (b liegt zwischen 0 und 1).`}}
+  if(v<.3){const c=o('c','weil b<sup>0</sup> = 1 für jede Basis b gilt');
+    return {topic:'Wiederholung: der Punkt S(0 | 1)',prompt:'Alle Graphen von f(x) = b<sup>x</sup> gehen durch S(0 | 1). Warum?',visual:'',type:'choice',
+      options:opts(c,[o('w1','weil b immer 1 ist'),o('w2','weil b<sup>1</sup> = 0 gilt'),o('w3','weil alle Graphen steigen')]),answer:'c',fm:null,
+      explain:'Setzt x = 0 ein: f(0) = b<sup>0</sup> = 1, egal wie groß b ist. Deshalb haben <b>alle</b> Graphen den Schnittpunkt <b>S(0 | 1)</b> mit der y-Achse.'}}
+  if(v<.4){const s=pick([[1.5,2],[2,-1],[2,-2],[0.5,2],[0.5,-1],[0.5,-2],[4,-1],[10,-1],[1.5,3],[3,2]]),b=s[0],x=s[1],y=r4(b**x),xs=x<0?'−'+(-x):x;
+    return {topic:'Wiederholung: Wertetabelle',prompt:`Für die Wertetabelle von f(x) = ${P(fmt(b),'x')}: Berechnet f(${xs}).`,visual:'',type:'choice',
+      options:valOpts(y,[Math.abs(b*x),x<0?r4(b**(-x)):r4(b+x),r4(b+x),r4(y*2)],fmt),answer:'c',fm:null,
+      explain:x<0?`Negativer Exponent heißt Kehrwert: ${P(fmt(b),xs)} = 1 : ${P(fmt(b),-x)} = 1 : ${fmt(r4(b**-x))} = <b>${fmt(y)}</b>. Ein negativer Funktionswert ist nicht möglich.`:`${P(fmt(b),x)} = ${Array(x).fill(fmt(b)).join(' · ')} = <b>${fmt(y)}</b>. Nicht ${fmt(r4(b*x))}: Potenz heißt mehrmals mit sich selbst multiplizieren, nicht mal ${x}.`}}
+  if(v<.5){const b=pick([2,3,0.5,1.5]);const c=o('c','Nein, er nähert sich der x-Achse nur an.');
+    return {topic:'Wiederholung: Asymptote',prompt:`Schneidet der Graph von f(x) = ${P(fmt(b),'x')} die x-Achse?`,visual:'',type:'choice',
+      options:opts(c,[o('w1','Ja, bei x = 0'),o('w2',b>1?'Ja, für sehr kleine x':'Ja, für sehr große x'),o('w3','Ja, bei x = −1')]),answer:'c',fm:null,
+      explain:`${fmt(b)}<sup>x</sup> ist immer größer als 0, auch für ${b>1?'sehr kleine':'sehr große'} x. Der Graph kommt der x-Achse beliebig nahe, berührt sie aber nie. Die x-Achse (y = 0) ist eine <b>Asymptote</b>.`}}
+  if(v<.6){const b=pick([2,4,0.5,0.25]),oth={2:4,4:2,0.5:0.25,0.25:0.5}[b];const c=o('c','b = '+fmt(b));
+    return {topic:'Wiederholung: Basis am Graphen',prompt:'Der Graph gehört zu f(x) = b<sup>x</sup>. Welche Basis passt?',visual:graphSVG(1,b,0),type:'choice',
+      options:opts(c,[o('w1','b = '+fmt(r4(1/b))),o('w2','b = '+fmt(oth)),o('w3','b = 1')]),answer:'c',fm:null,
+      explain:`Der Graph ${b>1?'steigt, also b > 1':'fällt, also 0 < b < 1'}. Ablesen bei x = 1: f(1) = b<sup>1</sup> = b = <b>${fmt(b)}</b>.`}}
+  if(v<.7){const b=pick([0.8,1.5,0.2,3,0.5,2,1.2,0.9,0.25,4]),up=b>1;
+    return {topic:'Wiederholung: steigt oder fällt?',prompt:`Wie verläuft der Graph von f(x) = ${P(fmt(b),'x')}?`,visual:'',type:'choice',
+      options:[o('s','Er steigt (exponentielles Wachstum).'),o('f','Er fällt (exponentielle Abnahme).'),o('k','Er ist konstant (waagerechte Gerade).')],answer:up?'s':'f',fm:null,
+      explain:up?`b = ${fmt(b)} ist größer als 1. Bei jedem Schritt nach rechts wird mit ${fmt(b)} multipliziert, der Wert wird größer: Der Graph <b>steigt</b>. Merksatz: Ist b > 1, dann ist f(x) steigend.`:`b = ${fmt(b)} liegt zwischen 0 und 1. Bei jedem Schritt nach rechts wird mit ${fmt(b)} multipliziert, der Wert wird kleiner: Der Graph <b>fällt</b>. Merksatz: Ist 0 < b < 1, dann ist f(x) fallend.`}}
+  if(v<.8){const s=pick([[2,0.5],[4,0.25],[10,0.1]]);const c=o('c','spiegelbildlich zur y-Achse');
+    return {topic:'Wiederholung: Spiegelbild',prompt:`Wie liegen die Graphen von f(x) = ${P(s[0],'x')} und g(x) = ${P(fmt(s[1]),'x')} zueinander?`,visual:'',type:'choice',
+      options:opts(c,[o('w1','spiegelbildlich zur x-Achse'),o('w2','sie sind identisch'),o('w3','nach oben verschoben')]),answer:'c',fm:null,
+      explain:`${fmt(s[1])} = 1 : ${s[0]}. Also g(x) = ${P(fmt(s[1]),'x')} = ${P(s[0],'−x')} = f(−x). Der Graph von g ist der an der <b>y-Achse gespiegelte</b> Graph von f. Beide gehen durch S(0 | 1).`}}
+  if(v<.9){const s=pick([[800,0.7],[200,1.5],[50,2],[1000,0.9],[3,2]]),a=s[0],b=s[1];const c=o('c',`S(0 | ${fmt(a)})`);
+    return {topic:'Wiederholung: Anfangswert',prompt:`Aus der Zusammenfassung: B(n) = ${fmt(a)} · ${P(fmt(b),'n')}. Als Funktion: f(x) = ${fmt(a)} · ${P(fmt(b),'x')}. Wo schneidet der Graph die y-Achse?`,visual:'',type:'choice',
+      options:opts(c,[o('w1','S(0 | 1)'),o('w2',`S(0 | ${fmt(b)})`),o('w3',`S(0 | ${fmt(r4(a*b))})`)]),answer:'c',fm:null,
+      explain:`f(0) = ${fmt(a)} · ${fmt(b)}<sup>0</sup> = ${fmt(a)} · 1 = ${fmt(a)}. Der Anfangswert B(0) ist also der <b>Schnittpunkt mit der y-Achse</b>.`}}
+  const c=o('c','den Anfangswert (Wert bei x = 0)');
+  return {topic:'Wiederholung: Was bewirkt a?',prompt:'In f(x) = a · b<sup>x</sup>: Wofür steht a?',visual:'',type:'choice',
+    options:opts(c,[o('w1','den Wachstumsfaktor'),o('w2','die Asymptote'),o('w3','die Verschiebung nach rechts')]),answer:'c',fm:null,
+    explain:'Wie bei B(n) = B(0) · b<sup>n</sup>: <b>a = B(0)</b> ist der Anfangswert, b ist der Wachstumsfaktor. Der Graph schneidet die y-Achse in <b>S(0 | a)</b>. Was a sonst noch bewirkt, untersucht ihr mit den Schiebereglern.'};
+}
+/* ===== Station 19 neu: g(x) = a · b^(x − c) + d wie im AB 3.4 Seite 2 (c waagerecht, d senkrecht) ===== */
+function gx(a,b,c,d,name){const e=c===0?'x':c>0?`x − ${fmt(c)}`:`x + ${fmt(-c)}`;const pw=c===0?P(fmt(b),'x'):P(fmt(b),'('+e+')');
+  let s=a===1?pw:a===-1?'−'+pw:`${fmt(a).replace('-','−')} · ${pw}`;if(d)s+=d>0?` + ${fmt(d)}`:` − ${fmt(-d)}`;return `${name||'g'}(x) = ${s}`}
+function graphPair(a,b,c,d){
+  const X0=-4,X1=4,f0=x=>b**x,f1=x=>a*b**(x-c)+d;let ys=[1,d];for(let x=X0;x<=X1;x+=.25)ys.push(f1(x));
+  let lo=Math.max(-8,Math.floor(Math.min(0,...ys))-1),hi=Math.min(10,Math.ceil(Math.max(1,...ys))+1);if(hi-lo<6)hi=Math.min(10,lo+6);if(hi-lo<6)lo=hi-6;
+  const W=320,H=260,pl=28,pr=10,pt=10,pb2=24,sx=x=>pl+(x-X0)/(X1-X0)*(W-pl-pr),sy=y=>pt+(hi-y)/(hi-lo)*(H-pt-pb2);
+  const st=hi-lo>12?2:1;let g='';
+  for(let x=X0;x<=X1;x++)g+=`<line x1='${sx(x)}' y1='${sy(hi)}' x2='${sx(x)}' y2='${sy(lo)}' stroke='var(--line)' stroke-width='1'/>`;
+  for(let y=lo;y<=hi;y++)g+=`<line x1='${sx(X0)}' y1='${sy(y)}' x2='${sx(X1)}' y2='${sy(y)}' stroke='var(--line)' stroke-width='1'/>`;
+  g+=`<line x1='${sx(X0)}' y1='${sy(0)}' x2='${sx(X1)}' y2='${sy(0)}' stroke='var(--dim)' stroke-width='1.6'/><line x1='${sx(0)}' y1='${sy(hi)}' x2='${sx(0)}' y2='${sy(lo)}' stroke='var(--dim)' stroke-width='1.6'/>`;
+  for(let x=X0;x<=X1;x++)if(x)g+=`<text x='${sx(x)}' y='${sy(0)+14}' text-anchor='middle' font-size='11' fill='var(--dim)'>${x<0?'−'+(-x):x}</text>`;
+  for(let y=lo;y<=hi;y++)if(y&&y%st===0)g+=`<text x='${sx(0)-5}' y='${sy(y)+4}' text-anchor='end' font-size='11' fill='var(--dim)'>${y<0?'−'+(-y):y}</text>`;
+  const curve=(f,col,w,da)=>{let p='',pen=false;for(let i=0;i<=320;i++){const x=X0+(X1-X0)*i/320,y=f(x);if(y<lo||y>hi){pen=false;continue}p+=(pen?'L':'M')+sx(x).toFixed(1)+','+sy(y).toFixed(1);pen=true}
+    return `<path d='${p}' fill='none' stroke='${col}' stroke-width='${w}'${da?` stroke-dasharray='${da}'`:''}/>`};
+  if(d)g+=`<line x1='${sx(X0)}' y1='${sy(d)}' x2='${sx(X1)}' y2='${sy(d)}' stroke='var(--accent)' stroke-width='1.5' stroke-dasharray='5 4'/>`;
+  g+=curve(f0,'var(--dim)',2,'6 4')+curve(f1,'var(--accent)',3,'');
+  g+=`<circle cx='${sx(0)}' cy='${sy(1)}' r='4' fill='var(--dim)'/>`;
+  if(a+d>=lo&&a+d<=hi&&c>=X0&&c<=X1)g+=`<circle cx='${sx(c)}' cy='${sy(a+d)}' r='5' fill='var(--accent)'/>`;
+  return `<svg viewBox='0 0 ${W} ${H}' style='max-width:340px;width:100%;background:var(--card);border-radius:10px' role='img' aria-label='Grau: f(x) = ${b} hoch x, orange: veraenderter Graph'>${g}</svg>`;
+}
+function funPar2(v){
+  if(v==null)v=Math.random();
+  const fm=x=>fmt(x).replace('-','−'),ab=Math.abs,F2='f(x) = '+P(2,'x'),REF='Grau gestrichelt: f(x) = 2<sup>x</sup>. ';
+  const dirC=c=>c>0?'rechts':'links',dirD=d=>d>0?'oben':'unten',ex=c=>c>0?'x − '+ab(c):'x + '+ab(c);
+  const prm=()=>{const A=pick([2,3,0.5,-1]),C=pick([-2,-1,1,2]);let D;do{D=pick([-3,-2,-1,1,2,3])}while(ab(D)===ab(C));return [A,C,D]};
+  if(v<.1){const A=pick([2,3,0.5,0.25,-1,-2,-0.5]),B=pick([2,3]);
+    const d=A===-1?'Spiegelung an der x-Achse':A<0?(ab(A)>1?'Streckung und Spiegelung an der x-Achse':'Stauchung und Spiegelung an der x-Achse'):A>1?'Streckung in y-Richtung':'Stauchung in y-Richtung';
+    const all=['Streckung in y-Richtung','Stauchung in y-Richtung','Spiegelung an der x-Achse','Streckung und Spiegelung an der x-Achse','Stauchung und Spiegelung an der x-Achse','Verschiebung nach oben'];
+    return {topic:'Parameter a: strecken, stauchen, spiegeln',prompt:`Wie geht der Graph von ${gx(A,B,0,0)} aus dem Graphen von f(x) = ${P(B,'x')} hervor?`,visual:'',type:'choice',
+      options:opts(o('c',d),shuffle(all.filter(x=>x!==d)).map((x,i)=>o('w'+i,x))),answer:'c',fm:null,
+      explain:`a = ${fm(A)}: Alle y-Werte werden mit ${fm(A)} multipliziert. ${ab(A)>1?'|a| > 1 → Streckung':ab(A)<1?'|a| < 1 → Stauchung':'|a| = 1 → keine Streckung'}${A<0?', a < 0 → Spiegelung an der x-Achse':''}. Also <b>${d}</b>.`}}
+  if(v<.2){const A=pick([2,3,0.5,-1,-2]);
+    return {topic:'Parameter a am Graphen',prompt:REF+'Orange: g(x) = a · 2<sup>x</sup>. Welchen Wert hat a?',visual:graphPair(A,2,0,0),type:'choice',
+      options:opts(o('c','a = '+fm(A)),[o('w1','a = '+fm(-A)),o('w2','a = '+fm(r4(1/A))),o('w3','a = '+fm(A*2)),o('w4','a = 3')]),answer:'c',fm:null,
+      explain:`Lest den Schnittpunkt mit der y-Achse ab: f hat S(0 | 1), g hat S(0 | ${fm(A)}). Alle y-Werte wurden mit a multipliziert, also <b>a = ${fm(A)}</b>. ${A<0?'Minus: Der Graph ist an der x-Achse gespiegelt.':A>1?'|a| > 1: Streckung in y-Richtung.':'|a| < 1: Stauchung in y-Richtung.'}`}}
+  if(v<.3){const C=pick([-3,-2,-1,1,2,3]),n=ab(C),k=`um ${n} nach ${dirC(C)}`;
+    return {topic:'Parameter c: Verschiebung in x-Richtung',prompt:`Wie geht der Graph von ${gx(1,2,C,0)} aus ${F2} hervor?`,visual:'',type:'choice',
+      options:opts(o('c',k),[o('w1',`um ${n} nach ${dirC(-C)}`),o('w2',`um ${n} nach oben`),o('w3',`um ${n} nach unten`)]),answer:'c',fm:null,
+      explain:`Der Exponent ${ex(C)} ist bei x = ${fm(C)} gleich 0. Dort hat g den Wert 2<sup>0</sup> = 1: Der Punkt S(0 | 1) wandert nach (${fm(C)} | 1). Also Verschiebung <b>${k}</b>. Merke: (x − …) → nach rechts, (x + …) → nach links.`}}
+  if(v<.4){const C=pick([-3,-2,-1,1,2,3]),n=ab(C);
+    return {topic:'Parameter c am Graphen',prompt:REF+'Welche Gleichung gehört zum orangefarbenen Graphen?',visual:graphPair(1,2,C,0),type:'choice',
+      options:opts(o('c',gx(1,2,C,0)),[o('w1',gx(1,2,-C,0)),o('w2',gx(1,2,0,C)),o('w3',gx(1,2,0,-C))]),answer:'c',fm:null,
+      explain:`Der Punkt S(0 | 1) ist nach (${fm(C)} | 1) gewandert: Verschiebung um ${n} nach ${dirC(C)}. Die Asymptote bleibt y = 0, also keine Verschiebung nach oben oder unten. Nach ${dirC(C)} heißt im Exponenten ${ex(C)}. Also <b>${gx(1,2,C,0)}</b>.`}}
+  if(v<.5){const D=pick([-3,-2,-1,1,2,3,4]),B=pick([2,3,0.5]);
+    return {topic:'Parameter d: Asymptote',prompt:`Welche waagerechte Asymptote hat der Graph von ${gx(1,B,0,D)}?`,visual:'',type:'choice',
+      options:opts(o('c','y = '+fm(D)),[o('w1','y = 0'),o('w2','x = '+fm(D)),o('w3','y = '+fm(1+D))]),answer:'c',fm:null,
+      explain:`f(x) = ${P(fmt(B),'x')} nähert sich der x-Achse (y = 0) an. Durch ${D>0?'+':'−'} ${ab(D)} wird der ganze Graph um ${ab(D)} nach ${dirD(D)} verschoben, die Asymptote auch: <b>y = ${fm(D)}</b>. Der Punkt S(0 | 1) wandert nach (0 | ${fm(1+D)}).`}}
+  if(v<.6){const D=pick([-3,-2,-1,1,2,3]);
+    return {topic:'Parameter d am Graphen',prompt:REF+'Welche Gleichung gehört zum orangefarbenen Graphen?',visual:graphPair(1,2,0,D),type:'choice',
+      options:opts(o('c',gx(1,2,0,D)),[o('w1',gx(1,2,0,-D)),o('w2',gx(1,2,D,0)),o('w3',gx(1,2,-D,0))]),answer:'c',fm:null,
+      explain:`Die gestrichelte Asymptote liegt bei y = ${fm(D)} statt bei y = 0, und S(0 | 1) ist nach (0 | ${fm(1+D)}) gewandert: Verschiebung um ${ab(D)} nach ${dirD(D)}. Also d = ${fm(D)}: <b>${gx(1,2,0,D)}</b>.`}}
+  if(v<.7){if(Math.random()<.5)return {topic:'Sonderfall a = 0',prompt:'Was passiert mit g(x) = a · 2<sup>x</sup> + 1, wenn a = 0 ist?',visual:'',type:'choice',
+      options:opts(o('c','g(x) = 1: eine waagerechte Gerade'),[o('w1','Spiegelung an der x-Achse'),o('w2','g(x) = 2<sup>x</sup> + 1'),o('w3','g(x) = 0: die x-Achse')]),answer:'c',fm:null,
+      explain:'a = 0: 0 · 2<sup>x</sup> = 0, also bleibt g(x) = 0 + 1 = 1. Das ist eine <b>waagerechte Gerade</b> und keine Exponentialfunktion mehr. Deshalb muss a ≠ 0 sein.'};
+    return {topic:'Sonderfall a = −1',prompt:'Was bewirkt das Minuszeichen in g(x) = −2<sup>x</sup> im Vergleich zu f(x) = 2<sup>x</sup>?',visual:'',type:'choice',
+      options:opts(o('c','Spiegelung an der x-Achse'),[o('w1','Spiegelung an der y-Achse'),o('w2','Verschiebung um 1 nach unten'),o('w3','Stauchung in y-Richtung')]),answer:'c',fm:null,
+      explain:'Alle y-Werte bekommen ein Minuszeichen: Aus (1 | 2) wird (1 | −2). Der Graph liegt unter der x-Achse: <b>Spiegelung an der x-Achse</b>. (Spiegelung an der y-Achse wäre 2<sup>−x</sup> = 0,5<sup>x</sup>.)'}}
+  if(v<.8){const [A,C,D]=prm();const pa=A===-1?'an der x-Achse gespiegelt':A>1?`in y-Richtung mit dem Faktor ${fm(A)} gestreckt`:`in y-Richtung mit dem Faktor ${fm(A)} gestaucht`;
+    return {topic:'Beschreibung → Gleichung',prompt:`Der Graph von ${F2} wird ${pa}, um ${ab(C)} nach ${dirC(C)} und um ${ab(D)} nach ${dirD(D)} verschoben. Welche Gleichung entsteht?`,visual:'',type:'choice',
+      options:opts(o('c',gx(A,2,C,D)),[o('w1',gx(A,2,-C,D)),o('w2',gx(A,2,D,C)),o('w3',gx(A,2,C,-D))]),answer:'c',fm:null,
+      explain:`a = ${fm(A)} (${A<0?'Spiegelung':A>1?'Streckung':'Stauchung'}), c = ${fm(C)} (nach ${dirC(C)}, im Exponenten steht ${ex(C)}), d = ${fm(D)} (nach ${dirD(D)}). Also <b>${gx(A,2,C,D)}</b>.`}}
+  if(v<.9){const [A,C,D]=prm();const sa=A===-1?'an der x-Achse gespiegelt':A>1?`mit Faktor ${fm(A)} gestreckt`:`mit Faktor ${fm(A)} gestaucht`;
+    const ds=(c2,d2,n1,n2)=>`${sa}, um ${n1} nach ${c2}, um ${n2} nach ${d2}`;
+    return {topic:'Gleichung → Beschreibung',prompt:`Wie entsteht der Graph von ${gx(A,2,C,D)} aus ${F2}?`,visual:'',type:'choice',
+      options:opts(o('c',ds(dirC(C),dirD(D),ab(C),ab(D))),[o('w1',ds(dirC(-C),dirD(D),ab(C),ab(D))),o('w2',ds(dirC(C),dirD(-D),ab(C),ab(D))),o('w3',ds(dirD(C),dirC(D),ab(C),ab(D)))]),answer:'c',fm:null,
+      explain:`a = ${fm(A)}: ${sa}. ${ex(C)} im Exponenten: um ${ab(C)} nach ${dirC(C)}. ${D>0?'+':'−'} ${ab(D)} am Ende: um ${ab(D)} nach ${dirD(D)}. Also <b>${ds(dirC(C),dirD(D),ab(C),ab(D))}</b>.`}}
+  const A=pick([1,2,-1,0.5]),C=pick([-2,-1,1,2]),D=pick([-2,-1,1,2]);
+  return {topic:'Graph → Gleichung (alles zusammen)',prompt:REF+'Welche Gleichung gehört zum orangefarbenen Graphen?',visual:graphPair(A,2,C,D),type:'choice',
+    options:opts(o('c',gx(A,2,C,D)),[o('w1',gx(A,2,-C,D)),o('w2',gx(A,2,C,-D)),o('w3',gx(-A,2,C,D))]),answer:'c',fm:null,
+    explain:`Asymptote (gestrichelt): y = ${fm(D)} → d = ${fm(D)}. Der orange Punkt ist der verschobene Punkt S(0 | 1). Er liegt bei x = ${fm(C)} → c = ${fm(C)} (nach ${dirC(C)}). ${A<0?'Der Punkt liegt 1 unter der Asymptote, der Graph ist gespiegelt → a = −1.':`Der Punkt liegt ${fm(A)} über der Asymptote → a = ${fm(A)}.`} Also <b>${gx(A,2,C,D)}</b>.`};
+}
+/* ===== Neu: Graphen lesen/zeichnen, begrenztes Wachstum, Probearbeiten ===== */
+function plotG(fs,asyY,pts,W,H,fsz){W=W||320;H=H||260;fsz=fsz||11;const X0=-4,X1=4;let ys=[0];if(asyY!=null)ys.push(asyY);
+  fs.forEach(o=>{for(let x=X0;x<=X1;x+=.25){const y=o.f(x);if(isFinite(y))ys.push(Math.max(-9,Math.min(11,y)))}});pts.forEach(p=>ys.push(p[1]));
+  let lo=Math.max(-8,Math.floor(Math.min(...ys))-1),hi=Math.min(10,Math.ceil(Math.max(...ys))+1);if(hi-lo<6)hi=Math.min(10,lo+6);if(hi-lo<6)lo=hi-6;
+  const pl=W*0.09,pr=8,pt=8,pb2=fsz*2,sx=x=>pl+(x-X0)/(X1-X0)*(W-pl-pr),sy=y=>pt+(hi-y)/(hi-lo)*(H-pt-pb2);const st=hi-lo>12?2:1;let g='';
+  for(let x=X0;x<=X1;x++)g+=`<line x1='${sx(x)}' y1='${sy(hi)}' x2='${sx(x)}' y2='${sy(lo)}' stroke='var(--line)' stroke-width='1'/>`;
+  for(let y=lo;y<=hi;y++)g+=`<line x1='${sx(X0)}' y1='${sy(y)}' x2='${sx(X1)}' y2='${sy(y)}' stroke='var(--line)' stroke-width='1'/>`;
+  g+=`<line x1='${sx(X0)}' y1='${sy(0)}' x2='${sx(X1)}' y2='${sy(0)}' stroke='var(--dim)' stroke-width='1.6'/><line x1='${sx(0)}' y1='${sy(hi)}' x2='${sx(0)}' y2='${sy(lo)}' stroke='var(--dim)' stroke-width='1.6'/>`;
+  for(let x=X0;x<=X1;x++)if(x)g+=`<text x='${sx(x)}' y='${sy(0)+fsz+3}' text-anchor='middle' font-size='${fsz}' fill='var(--dim)'>${x<0?'−'+(-x):x}</text>`;
+  for(let y=lo;y<=hi;y++)if(y&&y%st===0)g+=`<text x='${sx(0)-4}' y='${sy(y)+4}' text-anchor='end' font-size='${fsz}' fill='var(--dim)'>${y<0?'−'+(-y):y}</text>`;
+  if(asyY!=null)g+=`<line x1='${sx(X0)}' y1='${sy(asyY)}' x2='${sx(X1)}' y2='${sy(asyY)}' stroke='var(--blue)' stroke-width='1.8' stroke-dasharray='6 4'/>`;
+  fs.forEach(o=>{let p='',pen=false;for(let i=0;i<=320;i++){const x=X0+(X1-X0)*i/320,y=o.f(x);if(!(y>=lo&&y<=hi)){pen=false;continue}p+=(pen?'L':'M')+sx(x).toFixed(1)+','+sy(y).toFixed(1);pen=true}g+=`<path d='${p}' fill='none' stroke='${o.col||'var(--accent)'}' stroke-width='${o.w||3}'/>`});
+  pts.forEach(p=>{if(p[1]<lo||p[1]>hi)return;g+=`<circle cx='${sx(p[0])}' cy='${sy(p[1])}' r='4.5' fill='var(--fg)'/>`;if(p[2])g+=`<text x='${sx(p[0])+7}' y='${sy(p[1])-7}' font-size='${fsz+2}' font-weight='700' fill='var(--fg)'>${p[2]}</text>`});
+  return `<svg viewBox='0 0 ${W} ${H}' style='display:block;max-width:${W+20}px;width:100%;background:var(--card);border-radius:10px' role='img' aria-label='Graph einer Exponentialfunktion'>${g}</svg>`;}
+const fmm=x=>fmt(x).replace('-','−');
+function funRead(v){if(v==null)v=Math.random();let a,b,d,t=0;
+  do{a=pick([1,2,3,-1,-2,0.5,4]);b=pick([2,3,0.5]);d=pick([-3,-2,-1,0,1,2]);t++}while((!Number.isInteger(a*b*2)||Math.abs(a+d)>8||Math.abs(a*b+d)>9)&&t<80);
+  const y0=a+d,y1=r4(a*b+d),G=gx(a,b,0,d);
+  const vis=plotG([{f:x=>a*b**x+d}],d,[[0,y0,`(0 | ${fmm(y0)})`],[1,y1,`(1 | ${fmm(y1)})`]]);
+  const how=`<b>d</b>: Asymptote y = ${fmm(d)}. <b>a</b>: (0 | ${fmm(y0)}) liegt ${fmm(Math.abs(a))} ${a>0?'über':'unter'} der Asymptote → a = ${fmm(a)}. <b>b</b>: Bei x = 1 ist der Abstand ${fmm(r4(a*b))} = a · b, also b = ${fmm(r4(a*b))} : ${fmm(a)} = ${fmm(b)}.`;
+  const pre='Der Graph gehört zu g(x) = a · b<sup>x</sup> + d. ';
+  if(v<.25)return {topic:'Graph ablesen: d',prompt:pre+'Wie groß ist d?',visual:vis,type:'choice',options:opts(o('c','d = '+fmm(d)),[o('w1','d = '+fmm(y0)),o('w2','d = '+fmm(-d)),o('w3','d = '+fmm(d+1)),o('w4','d = '+fmm(d-1))]),answer:'c',fm:null,
+    explain:`d ist die Asymptote: Die gestrichelte Linie liegt bei y = ${fmm(d)}, also <b>d = ${fmm(d)}</b>. Ganze Gleichung: ${G}.`};
+  if(v<.5)return {topic:'Graph ablesen: a',prompt:pre+'Wie groß ist a?',visual:vis,type:'choice',options:opts(o('c','a = '+fmm(a)),[o('w1','a = '+fmm(y0)),o('w2','a = '+fmm(-a)),o('w3','a = '+fmm(r4(a*b))),o('w4','a = '+fmm(a+1))]),answer:'c',fm:null,
+    explain:`Zählt von der Asymptote y = ${fmm(d)} aus: Der Punkt (0 | ${fmm(y0)}) liegt ${fmm(Math.abs(a))} ${a>0?'darüber':'darunter'}. Also <b>a = ${fmm(a)}</b>${a<0?' (unter der Asymptote → negativ)':''}. Achtung: a ist nicht einfach der y-Wert ${fmm(y0)}, außer wenn d = 0 ist. Ganze Gleichung: ${G}.`};
+  if(v<.75)return {topic:'Graph ablesen: b',prompt:pre+'Wie groß ist b?',visual:vis,type:'choice',options:opts(o('c','b = '+fmm(b)),[o('w1','b = '+fmm(r4(a*b))),o('w2','b = '+fmm(r4(1/b))),o('w3','b = '+fmm(b+1)),o('w4','b = '+fmm(y1))]),answer:'c',fm:null,
+    explain:`Abstand zur Asymptote bei x = 0: ${fmm(a)}. Bei x = 1: ${fmm(r4(a*b))}. Ein Schritt nach rechts multipliziert den Abstand mit b: b = ${fmm(r4(a*b))} : ${fmm(a)} = <b>${fmm(b)}</b>. Ganze Gleichung: ${G}.`};
+  return {topic:'Graph → Gleichung',prompt:'Welche Gleichung gehört zum Graphen?',visual:vis,type:'choice',options:opts(o('c',G),[o('w1',gx(y0===0?a+1:y0,b,0,d)),o('w2',gx(a,b,0,-d||2)),o('w3',gx(a,r4(1/b),0,d)),o('w4',gx(-a,b,0,d))]),answer:'c',fm:null,explain:how+` Also <b>${G}</b>.`};
+}
+function funDraw(v){if(v==null)v=Math.random();let a,b,c,d,t=0;
+  do{a=pick([1,2,-1,0.5,-2]);b=pick([2,0.5,3]);c=pick([-2,-1,0,1,2]);d=pick([-2,-1,1,2,3]);t++}while(Math.abs(a+d)>7&&t<50);
+  const G=gx(a,b,c,d),cp=`(${fmm(c)} | ${fmm(a+d)})`;
+  const why=`Asymptote: y = d = ${fmm(d)}. Charakteristischer Punkt (c | d + a) = ${cp}: ${c===0?'keine Verschiebung nach links/rechts':`${fmm(Math.abs(c))} nach ${c>0?'rechts':'links'}`}, ${fmm(Math.abs(a))} ${a>0?'über':'unter'} der Asymptote. ${a>0?(b>1?'a > 0 und b > 1: Der Graph steigt.':'a > 0 und 0 < b < 1: Der Graph fällt.'):(b>1?'a < 0 und b > 1: gespiegelt, der Graph fällt.':'a < 0 und 0 < b < 1: gespiegelt, der Graph steigt.')}`;
+  if(v<.5){const mk=(A,C,D)=>plotG([{f:x=>A*b**(x-C)+D}],D,[[C,A+D]],220,190,10);
+    const C2=c===0?2:-c,cand=[[a,c,d,'c'],[a,C2,d,'w1'],[a,c,-d,'w2'],[-a,c,d,'w3']];
+    return {topic:'Gleichung → Graph',prompt:`Welcher Graph gehört zu ${G}?`,visual:'',type:'choice',options:shuffle(cand.map(p=>o(p[3],mk(p[0],p[1],p[2])))),answer:'c',fm:null,explain:why};}
+  return {topic:'Asymptote und charakteristischer Punkt',prompt:`Welche Asymptote und welchen charakteristischen Punkt hat der Graph von ${G}?`,visual:'',type:'choice',
+    options:opts(o('c',`y = ${fmm(d)}; ${cp}`),[o('w1',`y = ${fmm(a+d)}; (${fmm(c)} | ${fmm(d)})`),o('w2',`y = ${fmm(d)}; (${fmm(c===0?2:-c)} | ${fmm(a+d)})`),o('w3',`y = 0; (${fmm(c)} | ${fmm(a)})`)]),answer:'c',fm:null,explain:why};
+}
+function begr1(v){if(v==null)v=Math.random();const S=pick([20,50,100,200]),unten=Math.random()<.5,b=pick([0.35,0.5,0.6,0.75,0.8,0.85,0.9]);
+  let D=pick(S>=100?[10,20,30,40,50,80]:[5,10,15]);if(unten&&D>=S)D=S/2;const f0=unten?S-D:S+D,F=`f(x) = ${S} ${unten?'−':'+'} ${D} · ${P(fmt(b),'x')}`,r=r4((1-b)*100);
+  if(v<.25)return {topic:'Begrenztes Wachstum: Grenze',prompt:`${F}. Welche Gleichung hat die Asymptote?`,visual:'',type:'choice',options:opts(o('c','y = '+S),[o('w1','y = '+f0),o('w2','y = 0'),o('w3','y = '+D)]),answer:'c',fm:null,
+    explain:`Die Grenze S = ${S} ist die Asymptote: <b>y = ${S}</b>. Der Graph nähert sich ihr immer weiter an, erreicht sie aber nie.`};
+  if(v<.5)return {topic:'Begrenztes Wachstum: Anfangswert',prompt:`${F}. Wie groß ist der Anfangswert f(0)?`,visual:'',type:'choice',options:opts(o('c',fmt(f0)),[o('w1',String(S)),o('w2',String(D)),o('w3',fmt(unten?S+D:S-D))]),answer:'c',fm:null,
+    explain:`f(0) = ${S} ${unten?'−':'+'} ${D} · ${fmt(b)}<sup>0</sup> = ${S} ${unten?'−':'+'} ${D} · 1 = <b>${fmt(f0)}</b>.`};
+  if(v<.75)return {topic:'Begrenztes Wachstum: von oben oder unten?',prompt:`${F}. Wie nähert sich der Graph der Grenze?`,visual:'',type:'choice',options:[o('u','von unten'),o('o','von oben'),o('n','gar nicht, er wächst unbegrenzt')],answer:unten?'u':'o',fm:null,
+    explain:`f(0) = ${fmt(f0)} ist ${unten?'kleiner':'größer'} als die Grenze S = ${S}. Also Annäherung <b>von ${unten?'unten':'oben'}</b>. Merke: „S − …“ → von unten, „S + …“ → von oben.`};
+  return {topic:'Begrenztes Wachstum: Abnahme der Differenz',prompt:`${F}. Um wie viel Prozent nimmt die Differenz zur Grenze pro Schritt ab?`,visual:'',type:'choice',options:opts(o('c',fmt(r)+' %'),[o('w1',fmt(r4(b*100))+' %'),o('w2',fmt(b)+' %'),o('w3',fmt(r4(100+r))+' %')]),answer:'c',fm:null,
+    explain:`b = ${fmt(b)} = 1 − ${FR(fmt(r),100)}. Die Differenz nimmt pro Schritt um <b>${fmt(r)} %</b> ab (es bleiben ${fmt(r4(b*100))} % übrig).`};
+}
+const BCTX=[
+  ()=>{const f0=pick([4,6,8]);return {S:20,f0,u:'°C',e:'Minute',t:`Ein Glas Milch hat ${f0} °C und steht in einem Raum mit 20 °C.`,d:'die Differenz zur Raumtemperatur'}},
+  ()=>{const f0=pick([70,80,90]);return {S:20,f0,u:'°C',e:'Minute',t:`Ein Kaffee hat ${f0} °C, der Raum hat 20 °C.`,d:'die Differenz zur Raumtemperatur'}},
+  ()=>{const f0=pick([10,20,40]);return {S:100,f0,u:'%',e:'Minute',t:`Ein Handy-Akku ist zu ${f0} % geladen und wird aufgeladen.`,d:'die Differenz zu 100 %'}},
+  ()=>{const f0=pick([20,30,50]),S=pick([200,250]);return {S,f0,u:'cm',e:'Woche',t:`Eine Sonnenblume ist ${f0} cm hoch und wird höchstens ${S} cm hoch.`,d:'die Differenz zur Höchstgröße'}},
+  ()=>{const f0=pick([1,2,5]);return {S:100,f0,u:'%',e:'Tag',t:`Eine neue App kennen am Anfang ${f0} % der Schülerinnen und Schüler einer Schule, höchstens werden es 100 %.`,d:'die Differenz zu 100 %'}}];
+function begr2(v){if(v==null)v=Math.random();const c=pick(BCTX)(),p=pick([10,15,20,25,40,50]),b=r4(1-p/100),D=Math.abs(c.S-c.f0),unten=c.f0<c.S,sg=unten?'−':'+',F=(s,bb)=>`f(t) = ${c.S} ${s} ${fmt(D)} · ${P(fmt(bb),'t')}`;
+  const txt=`${c.t} ${c.d[0].toUpperCase()+c.d.slice(1)} nimmt pro ${c.e} um ${p} % ab.`,bx=`b = 1 − ${FR(p,100)} = ${fmt(b)}`;
+  if(v<.6)return {topic:'Begrenztes Wachstum aufstellen',prompt:txt+' Welche Funktion beschreibt die Situation?',visual:'',type:'choice',
+    options:opts(o('c',F(sg,b)),[o('w1',F(unten?'+':'−',b)),o('w2',F(sg,r4(p/100))),o('w3',F(sg,r4(1+p/100))),o('w4',`f(t) = ${c.f0} ${sg} ${fmt(D)} · ${P(fmt(b),'t')}`)]),answer:'c',fm:null,
+    explain:`Grenze S = ${c.S}, Anfangswert f(0) = ${c.f0}, Differenz am Anfang ${fmt(D)}. ${bx}. f(t) = S − (S − f(0)) · b<sup>t</sup> = ${c.S} − (${c.S} − ${c.f0}) · ${fmt(b)}<sup>t</sup> = <b>${F(sg,b).slice(7)}</b>. Asymptote y = ${c.S}, Annäherung von ${unten?'unten':'oben'}.`};
+  const ans=r4(c.S+(unten?-1:1)*D*b);
+  return {topic:'Begrenztes Wachstum berechnen',prompt:txt+` Welchen Wert hat der Bestand nach einer ${c.e}?`,visual:'',type:'choice',
+    options:valOpts(ans,[c.S+(unten?-1:1)*D*p/100,c.f0*b,c.f0*(1+p/100),c.S-(unten?-1:1)*D*b],x=>fmt(x)+' '+c.u),answer:'c',fm:null,
+    explain:`${bx}. Differenz nach einer ${c.e}: ${fmt(D)} · ${fmt(b)} = ${fmt(r4(D*b))}. Also ${c.S} ${sg} ${fmt(r4(D*b))} = <b>${fmt(ans)} ${c.u}</b>.`};
+}
+GEN.fa=funRead;GEN.fz=funDraw;GEN.bg1=begr1;GEN.bg2=begr2;GEN.sx=v=>sachExp(v==null?Math.random():v);
+GEN.wdh=funWdh;
+GEN.abr=abnRate;GEN.abf=abnFormel;GEN.abb=abnBer;GEN.fb=funBasis;GEN.fp=funPar2;GEN.fg=funGraph;
+GEN.rate=v=>v==null?(Math.random()<.4?rateAuf():rateGen()):(v>=2?rateAuf(v-2):rateGen(v));GEN.zins=zinsGen;GEN.sach=v=>v==null?(Math.random()<.6?sachEq():sachCas()):(v<1?sachEq(v):sachCas(v-1));
+GEN.lin=function(){LIN=true;try{return pick([GEN.auf,GEN.umw,GEN.umw,GEN.ber])()}finally{LIN=false}};
+/* ===== 3.5 Überlagerung von linearem und exponentiellem Wachstum (parallel zu AB 3.13) ===== */
+const fm2=x=>x<0?'−'+fmt(-x):fmt(x);
+const UCTX=[
+  ()=>{const a=pick([1000,2000,5000]),p=pick([2,5,10]),C=pick([100,200,500]);return {a,p,up:true,C,e:'Jahr',x:'€',t:`Ein Sparkonto hat ${fmt(a)} €. Es gibt jedes Jahr ${p} % Zinsen. Zusätzlich werden am Ende jedes Jahres ${fmt(C)} € eingezahlt.`}},
+  ()=>{const a=pick([10000,20000]),p=pick([2,5]),C=pick([1000,2000]);return {a,p,up:true,C:-C,e:'Jahr',x:'€',t:`Ein Kredit über ${fmt(a)} € wird jedes Jahr mit ${p} % verzinst. Am Ende jedes Jahres werden ${fmt(C)} € zurückgezahlt.`}},
+  ()=>{const a=pick([200,400,1000]),p=pick([10,20,50]),C=pick([50,100]);return {a,p,up:false,C,e:'Jahr',x:'Fische',t:`In einem Teich leben ${fmt(a)} Fische. Pro Jahr sterben ${p} % der Fische. Am Jahresende werden ${C} neue Fische eingesetzt.`}},
+  ()=>{const a=pick([20,40,100]),p=pick([10,20,25,50]),C=pick([2,5,10]);return {a,p,up:false,C,e:'Stunde',x:'mg',t:`Ein Patient hat ${a} mg eines Medikaments im Blut. Der Körper baut pro Stunde ${p} % davon ab. Am Ende jeder Stunde bekommt er ${C} mg dazu.`}},
+  ()=>{const a=pick([1000,2000]),p=pick([5,10]),C=pick([50,100,200]);return {a,p,up:true,C:-C,e:'Jahr',x:'Bäume',t:`Ein Wald hat ${fmt(a)} Bäume. Der Bestand wächst jedes Jahr um ${p} %. Am Jahresende werden ${C} Bäume gefällt.`}},
+  ()=>{const a=pick([200,400]),p=pick([10,20,25]),C=pick([20,50]);return {a,p,up:true,C:-C,e:'Woche',x:'Erkrankte',t:`In einer Stadt sind ${a} Menschen an Grippe erkrankt. Die Zahl der Erkrankten wächst pro Woche um ${p} %. Gleichzeitig werden pro Woche ${C} Menschen gesund.`}},
+  ()=>{const a=pick([500,1000]),p=pick([10,20]),C=pick([50,100]);return {a,p,up:true,C,e:'Woche',x:'Follower',t:`Ein Schulaccount hat ${fmt(a)} Follower. Die Zahl wächst jede Woche um ${p} %. Durch Werbung kommen am Ende jeder Woche zusätzlich ${C} Follower dazu.`}}
+].map(f=>()=>{const c=f();c.b=r4(c.up?1+c.p/100:1-c.p/100);return c});
+const uF=(b,C)=>`B(n) = B(n−1) · ${fmt(b)} ${C>=0?'+':'−'} ${fmt(Math.abs(C))}`;
+const uB=c=>`b = 1 ${c.up?'+':'−'} ${FR(c.p,100)} = ${fmt(c.b)}`;
+const EZ={Jahr:['einem Jahr','zwei Jahren'],Stunde:['einer Stunde','zwei Stunden'],Woche:['einer Woche','zwei Wochen']};
+function ueb1(v){if(v==null)v=Math.random();
+  if(v<.45){const c=pick(UCTX)(),ok=o('c',uF(c.b,c.C));
+    return {topic:'Überlagerung: Text → rekursive Formel',prompt:c.t+' Welche rekursive Formel passt?',visual:'',type:'choice',
+      options:opts(ok,[o('w1',uF(r4(2-c.b),c.C)),o('w2',uF(c.b,-c.C)),o('w3',`B(n) = B(n−1) + ${fmt(c.b)} · ${fmt(Math.abs(c.C))}`),o('w4',`B(n) = B(n−1) · ${fmt(Math.abs(c.C))} ${c.C>=0?'+':'−'} ${fmt(c.b)}`),o('w5',uF(r4(c.p/100),c.C))]),answer:'c',fm:null,
+      explain:`Exponentieller Teil: ${uB(c)} (${c.up?'Zunahme':'Abnahme'} um ${c.p} %). Linearer Teil: C = ${fm2(c.C)} (${c.C>=0?'kommt dazu':'geht weg'}). Also <b>${uF(c.b,c.C)}</b> mit B(0) = ${fmt(c.a)}.`};}
+  if(v<.7){
+    const t=pick(['u','u','l','e']);let vals;
+    if(t==='u'){const c=pick(UCTX)();vals=[c.a];for(let i=1;i<4;i++)vals.push(r4(vals[i-1]*c.b+c.C));}
+    else if(t==='l'){vals=linSeq(4).vals}else{vals=expSeq(4).vals}
+    const d=vals.slice(1).map((x,i)=>sgn(r4(x-vals[i]))).join(', '),q=vals.slice(1).map((x,i)=>'·'+fmt(r4(x/vals[i]))).join(', ');
+    const ex={u:`Differenzen: ${d}, nicht konstant. Quotienten: ${q}, nicht konstant. Also <b>weder linear noch exponentiell</b>. Das kann eine Überlagerung sein.`,
+      l:`Differenzen: ${d}, immer gleich, also <b>linear</b>.`,e:`Quotienten: ${q}, immer gleich, also <b>exponentiell</b>.`}[t];
+    return {topic:'Überlagerung: Tabelle prüfen',prompt:'Prüft mit Differenzen und Quotienten: Welches Wachstum zeigt die Tabelle?',visual:table(vals),type:'choice',
+      options:[o('l','linear'),o('e','exponentiell'),o('u','weder linear noch exponentiell')],answer:t,fm:null,explain:ex};}
+  const c=pick(UCTX)(),word=(up,p,C)=>`${up?'Zunahme':'Abnahme'} um ${fmt(p)} %, danach ${C>=0?'kommen':'gehen'} ${fmt(Math.abs(C))} ${C>=0?'dazu':'weg'}`;
+  return {topic:'Überlagerung: Formel deuten',prompt:`Was beschreibt die Formel ${uF(c.b,c.C)} pro Schritt?`,visual:'',type:'choice',
+    options:opts(o('c',word(c.up,c.p,c.C)),[o('w1',word(!c.up,c.p,c.C)),o('w2',word(c.up,c.p,-c.C)),o('w3',word(c.up,r4(c.b*100),c.C))]),answer:'c',fm:null,
+    explain:`${uB(c)} ist ${c.b>1?'größer':'kleiner'} als 1, also ${c.up?'Zunahme':'Abnahme'} um ${c.p} % (exponentieller Teil). ${c.C>=0?'+':'−'} ${fmt(Math.abs(c.C))}: pro Schritt ${c.C>=0?'kommen':'gehen'} ${fmt(Math.abs(c.C))} ${c.C>=0?'dazu':'weg'} (linearer Teil). Zuerst wird multipliziert, dann addiert.`};
+}
+function ueb2(v){if(v==null)v=Math.random();
+  if(v<.4){const c=pick(UCTX)(),k=v<.2?1:2,B1=r4(c.a*c.b+c.C),B2=r4(B1*c.b+c.C),ans=k===1?B1:B2,s=c.C>=0?'+':'−',C=fmt(Math.abs(c.C));
+    const steps=`${uB(c)}. B(1) = ${fmt(c.a)} · ${fmt(c.b)} ${s} ${C} = ${fmt(B1)}`+(k===2?`. B(2) = ${fmt(B1)} · ${fmt(c.b)} ${s} ${C} = ${fmt(B2)}`:'');
+    return {topic:'Überlagerung berechnen',prompt:`${c.t} Wie groß ist der Bestand nach ${EZ[c.e][k-1]}?`,visual:'',type:'choice',
+      options:valOpts(ans,k===1?[c.a*c.b,c.a+c.C,(c.a+c.C)*c.b,c.a*(2-c.b)+c.C]:[B1,c.a*c.b*c.b+c.C,(B1+c.C)*c.b,c.a+2*c.C],x=>fmt(x)+' '+c.x),answer:'c',fm:null,
+      explain:`Erst mit b multiplizieren, dann C ${c.C>=0?'addieren':'abziehen'}: ${steps}. Ergebnis: <b>${fmt(ans)} ${c.x}</b>.`};}
+  if(v<.65){const b=pick([0.5,0.8,0.9,1.1,1.2,1.5]),B0=pick([100,200,500]),C=pick([20,50,75,-20,-50]),B1=r4(B0*b+C),B2=r4(B1*b+C);
+    return {topic:'Überlagerung: b bestimmen',prompt:`Die Tabelle zeigt eine Überlagerung mit C = ${fm2(C)}. Bestimmt den Wachstumsfaktor b.`,visual:table([B0,B1,B2]),type:'choice',
+      options:valOpts(b,[B1/B0,(B1+C)/B0,b+0.1,B2/B1],fmt),answer:'c',fm:null,
+      explain:`Ansatz: B(1) = B(0) · b + C, also ${fmt(B1)} = ${fmt(B0)} · b ${C>=0?'+':'−'} ${fmt(Math.abs(C))}. Dann ${fmt(B0)} · b = ${fmt(r4(B1-C))} und b = ${fmt(r4(B1-C))} : ${fmt(B0)} = <b>${fmt(b)}</b>. Achtung: Der Quotient ${fmt(B1)} : ${fmt(B0)} ist hier nicht b.`};}
+  if(v<.88){const b=pick([0.2,0.5,0.8,1.1,1.2,1.5]),B0=pick([100,200,500,800]),C=pick([30,50,75,150,-30,-50]),B1=r4(B0*b+C),B2=r4(B1*b+C);
+    return {topic:'Überlagerung: C bestimmen',prompt:`Die Tabelle zeigt eine Überlagerung mit b = ${fmt(b)}. Bestimmt C.`,visual:table([B0,B1,B2]),type:'choice',
+      options:opts(o('c','C = '+fm2(C)),[o('w1','C = '+fm2(r4(B1-B0))),o('w2','C = '+fm2(-C)),o('w3','C = '+fm2(r4(B1-b))),o('w4','C = '+fm2(r4(B2-B1)))]),answer:'c',fm:null,
+      explain:`Ansatz: B(1) = B(0) · b + C, also ${fmt(B1)} = ${fmt(B0)} · ${fmt(b)} + C = ${fmt(r4(B0*b))} + C. Dann C = ${fmt(B1)} − ${fmt(r4(B0*b))} = <b>${fm2(C)}</b>. ${C<0?'C ist negativ: pro Schritt geht etwas weg.':''}`};}
+  const [b,C,G]=pick([[0.9,50,500],[0.8,20,100],[0.5,30,60],[0.75,25,100],[0.9,10,100],[0.8,40,200]]);
+  return {topic:'Überlagerung: Gleichgewicht',prompt:`Gegeben ist ${uF(b,C)}. Für welchen Bestand B bleibt der Wert von Schritt zu Schritt gleich?`,visual:'',type:'choice',
+    options:valOpts(G,[C/b,C,C/(1+b),C*10*b],fmt),answer:'c',fm:null,
+    explain:`Der Wert bleibt gleich, wenn B = B · ${fmt(b)} + ${C}. Dann B − ${fmt(b)} · B = ${C}, also ${fmt(r4(1-b))} · B = ${C} und <b>B = ${fmt(G)}</b>. Das ist die Grenze: Diese Überlagerung ist ein begrenztes Wachstum (vgl. 3.12).`};
+}
+/* ===== 3.6 Exponentialgleichungen und Logarithmus ===== */
+const LG=(b,a)=>`log<sub>${fmt(b)}</sub>(${fmt(a)})`;
+const LOGS=[[2,8,3],[2,16,4],[2,32,5],[2,64,6],[2,0.5,-1],[2,0.25,-2],[3,9,2],[3,27,3],[3,81,4],[3,1,0],[4,16,2],[4,64,3],[4,2,0.5],[4,0.0625,-2],[5,25,2],[5,125,3],[7,7,1],[9,3,0.5],[10,100,2],[10,1000,3],[10,0.01,-2]];
+const BIGL=[[3,59049,10],[4,16384,7],[9,59049,5],[5,3125,5],[2,1024,10],[0.5,16,-4],[6,7776,5]];
+function log1(v){if(v==null)v=Math.random();
+  if(v<.35){const [b,a,x]=pick(LOGS);
+    return {topic:'Logarithmus ohne Taschenrechner',prompt:`Berechnet ${LG(b,a)} ohne Taschenrechner.`,visual:'',type:'choice',
+      options:opts(o('c',fm2(x)),[o('w1',fm2(x+1)),o('w2',fm2(r4(a/b))),o('w3',fm2(x===0?2:-x)),o('w4',fm2(x-1)),o('w5',fm2(r4(a-b)))]),answer:'c',fm:null,
+      explain:`Frage: Mit welchem Exponenten muss man ${fmt(b)} potenzieren, um ${fmt(a)} zu erhalten? ${P(fmt(b),fm2(x))} = ${fmt(a)}, also <b>${LG(b,a)} = ${fm2(x)}</b>.`};}
+  if(v<.6){const [b,a]=pick(LOGS),B=fmt(b),A=fmt(a);
+    return {topic:'Logarithmus als Potenz schreiben',prompt:`Schreibt x = ${LG(b,a)} als Gleichung in der Form b<sup>x</sup> = a.`,visual:'',type:'choice',
+      options:opts(o('c',`${P(B,'x')} = ${A}`),[o('w1',`${P(A,'x')} = ${B}`),o('w2',`${P('x',B)} = ${A}`),o('w3',`${P(B,A)} = x`),o('w4',`x · ${B} = ${A}`)]),answer:'c',fm:null,
+      explain:`Wissen: Für b<sup>x</sup> = a gilt x = log<sub>b</sub>(a). Die Basis ${B} bleibt die Basis, x ist der Exponent: <b>${P(B,'x')} = ${A}</b>.`};}
+  if(v<.8){const b=pick([2,3,5,1.5,1.05,0.8]),a=pick([10,30,50,7,20]),B=fmt(b),A=fmt(a);
+    return {topic:'Exponentialgleichung → Logarithmus',prompt:`Welche Zahl löst die Gleichung ${P(B,'x')} = ${A}?`,visual:'',type:'choice',
+      options:opts(o('c',`x = ${LG(b,a)}`),[o('w1',`x = ${LG(a,b)}`),o('w2',`x = ${A} : ${B}`),o('w3',`x = ${A} − ${B}`),o("w4",`x = ${A} · ${B}`)]),answer:'c',fm:null,
+      explain:`Logarithmieren ist die Umkehrung des Potenzierens: Aus ${P(B,'x')} = ${A} folgt <b>x = ${LG(b,a)}</b> ≈ ${fmt(Math.round(Math.log(a)/Math.log(b)*100)/100)}. Die Basis der Potenz wird die Basis des Logarithmus.`};}
+  const [b,a,x]=pick(BIGL),B=fmt(b),A=fmt(a),X=fm2(x);
+  return {topic:'Logarithmus: Probe',prompt:`Der Taschenrechner zeigt ${LG(b,a)} = ${X}. Mit welcher Rechnung macht ihr die Probe?`,visual:'',type:'choice',
+    options:opts(o('c',`${P(B,X)} = ${A}`),[o('w1',`${P(X,B)} = ${A}`),o('w2',`${B} · ${X} = ${A}`),o('w3',`${P(A,X)} = ${B}`)]),answer:'c',fm:null,
+    explain:`${LG(b,a)} = ${X} bedeutet: ${B} hoch ${X} ergibt ${A}. Probe: <b>${P(B,X)} = ${A}</b> ✓`};
+}
+function log2(v){if(v==null)v=Math.random();
+  const eqs=(k,b,d,r)=>`${k===1?'':k+' · '}${P(fmt(b),'x')}${d?` ${d>0?'+':'−'} ${fmt(Math.abs(d))}`:''} = ${fm2(r)}`;
+  const gen=(ks,ds)=>{let b,x,k,d,r,t=0;do{b=pick([2,3,4,5,10]);x=rnd(2,b>=4?3:b===3?4:5);k=pick(ks);d=pick(ds);r=k*b**x+d;t++}while((r<=0||(k===1&&d===0))&&t<50);return {b,x,k,d,r,a:b**x}};
+  const way=g=>`${eqs(g.k,g.b,g.d,g.r)}`+(g.d?` | ${g.d>0?'−':'+'} ${fmt(Math.abs(g.d))} → ${g.k===1?'':g.k+' · '}${P(fmt(g.b),'x')} = ${fmt(g.r-g.d)}`:'')+(g.k>1?` | : ${g.k} → ${P(fmt(g.b),'x')} = ${fmt(g.a)}`:'');
+  if(v<.35){const g=gen([1,2,3,4,5],[0,-28,10,-100,50,250,15]),B=P(fmt(g.b),'x');
+    return {topic:'Exponentialgleichung umformen',prompt:`Bringt die Gleichung ${eqs(g.k,g.b,g.d,g.r)} in die Form b<sup>x</sup> = a.`,visual:'',type:'choice',
+      options:opts(o('c',`${B} = ${fmt(g.a)}`),[o('w1',`${B} = ${fm2(r4(g.r/g.k-g.d))}`),o('w2',`${B} = ${fm2(g.r-g.d)}`),o('w3',`${B} = ${fm2(r4((g.r+g.d)/g.k))}`),o('w4',`${B} = ${fm2(g.r)}`),o('w5',`${B} = ${fm2(g.r-g.k)}`),o('w6',`${B} = ${fm2(g.r*g.k)}`)]),answer:'c',fm:null,
+      explain:`Erst den Summanden wegbringen, dann durch den Faktor teilen: ${way(g)}. Ergebnis: <b>${B} = ${fmt(g.a)}</b>.`};}
+  if(v<.7){const g=gen([1,2,3,4,5],[0,-28,10,-100,50,250,15]);
+    return {topic:'Exponentialgleichung lösen',prompt:`Löst die Gleichung ${eqs(g.k,g.b,g.d,g.r)}.`,visual:'',type:'choice',
+      options:opts(o('c','x = '+g.x),[o('w1','x = '+(g.x+1)),o('w2','x = '+(g.x-1)),o('w3','x = '+(2*g.x)),o('w4','x = '+fm2(r4(g.a/g.b)))]),answer:'c',fm:null,
+      explain:`${way(g)} | log<sub>${g.b}</sub>( ) → x = ${LG(g.b,g.a)} = <b>${g.x}</b>. Probe: ${P(fmt(g.b),g.x)} = ${fmt(g.a)} ✓`};}
+  if(v<.85){const anton=Math.random()<.5,nm=pick(NAMES);
+    const g=anton?gen([1],[10,15,50,250]):gen([2,3,4,5],[0]),E=eqs(g.k,g.b,g.d,g.r);
+    const work=anton?`x + ${LG(g.b,g.d)} = ${LG(g.b,g.r)}`:`x = ${LG(g.b,g.r)}`;
+    const T={k:`Es wurde nicht zuerst durch ${anton?'den Faktor':g.k} geteilt.`,s:'Der Logarithmus darf nicht auf jeden Summanden einzeln angewendet werden. Zuerst muss der Summand abgezogen werden.',b:`Es hätte der Logarithmus zur Basis ${fm2(g.r)} benutzt werden müssen.`,r:'Alles ist richtig gerechnet.'};
+    return {topic:'Fehler finden',prompt:`${nm} löst die Gleichung ${E} so: ${work}. Welcher Fehler steckt darin?`,visual:'',type:'choice',
+      options:shuffle([o('k',T.k),o('s',T.s),o('b',T.b),o('r',T.r)]),answer:anton?'s':'k',fm:null,
+      explain:`Richtig: ${way(g)} | log<sub>${g.b}</sub>( ) → x = ${LG(g.b,g.a)} = <b>${g.x}</b>. Man muss erst die Form b<sup>x</sup> = a herstellen und darf erst dann logarithmieren.`};}
+  const K=pick([1000,2000,5000]),p=pick([2,3,4,5,8,10]),f=pick([2,2,3]),b=r4(1+p/100),r2=x=>fmt(Math.round(x*100)/100),L=(B,A)=>Math.log(A)/Math.log(B);
+  return {topic:'Exponentialgleichung im Sachzusammenhang',prompt:`${fmt(K)} € werden mit ${p} % pro Jahr verzinst. Nach wie vielen Jahren hat sich das Kapital ${f===2?'verdoppelt':'verdreifacht'}? (Taschenrechner erlaubt)`,visual:'',type:'choice',
+    options:opts(o('c',`x = ${LG(b,f)} ≈ ${r2(L(b,f))}`),[o('w1',`x = ${LG(f,b)} ≈ ${r2(L(f,b))}`),o('w2',`x = ${fmt(f*K)} : ${fmt(r4(K*b))} ≈ ${r2(f/b)}`),o('w3',`x = ${LG(b,f*K)} ≈ ${r2(L(b,f*K))}`)]),answer:'c',fm:null,
+    explain:`Gleichung: ${fmt(K)} · ${P(fmt(b),'x')} = ${fmt(f*K)} | : ${fmt(K)} → ${P(fmt(b),'x')} = ${f} → x = ${LG(b,f)} ≈ <b>${r2(L(b,f))}</b>. Nach etwa ${Math.ceil(L(b,f))} Jahren ist das Kapital ${f===2?'verdoppelt':'verdreifacht'}.`};
+}
+GEN.ub1=ueb1;GEN.ub2=ueb2;GEN.lg1=log1;GEN.lg2=log2;
+/* ===== 3.6 neu (Stand AB 3.14): Umkehraufgaben, Überlegen, Probieren, Buchaufgaben ===== */
+const BOOKEQ=[[2,4,-28,100],[4,25,-2500,10000],[5,9,0,1215],[100,1.5,0,506.25],[3,4,250,1000],[-1.2,5,-26,-86],[0.5,3.5,15,115],[-2.5,100,800,200],[3,2,0,24],[1,5,7,132],[2,10,-50,150],[5000,1.02,0,10000],[7,4,28,14364],[2,3,0,27]];
+const eqB=([k,b,d,r])=>`${k===1?'':fm2(k)+' · '}${P(fmt(b),'x')}${d?` ${d>0?'+':'−'} ${fmt(Math.abs(d))}`:''} = ${fm2(r)}`;
+const r2=x=>fmt(Math.round(x*100)/100);
+const lgN=(b,a)=>Math.log(a)/Math.log(b);
+const xTxt=(b,a)=>{const x=lgN(b,a);return Math.abs(x-Math.round(x*100)/100)<1e-9?fm2(r4(x)):'≈ '+r2(x)};
+function log1n(v){if(v==null)v=Math.random();
+  if(v<.2){const I=pick([['x + 7 = 15','s'],['4 · x = 36','d'],[`${P('x',2)} = 64 (x > 0)`,'w'],[`${P('x',3)} = 27`,'w'],[`${P(2,'x')} = 32`,'l'],[`${P(5,'x')} = 125`,'l'],[`${P(10,'x')} = 1000`,'l'],[`${P('x',4)} = 81 (x > 0)`,'w']]);
+    const ex={s:'x steht in einer Summe: Wir <b>subtrahieren</b>.',d:'x steht in einem Produkt: Wir <b>dividieren</b>.',w:'x ist die <b>Basis</b> der Potenz: Wir <b>ziehen die Wurzel</b>.',l:'x steht im <b>Exponenten</b>: Wir <b>logarithmieren</b>. Logarithmieren ist die Umkehrung des Potenzierens.'};
+    return {topic:'Umkehraufgaben',prompt:`Mit welcher Umkehroperation löst ihr ${I[0]}?`,visual:'',type:'choice',
+      options:[o('s','subtrahieren'),o('d','dividieren'),o('w','Wurzel ziehen'),o('l','logarithmieren')],answer:I[1],fm:null,explain:ex[I[1]]+' Tipp: Schaut, wo das x steht.'};}
+  if(v<.45){const [b,a,x]=pick([[2,8,3],[2,16,4],[3,81,4],[2,32,5],[4,0.0625,-2],[4,64,3],[10,1000,3],[2,0.5,-1],[5,125,3],[3,27,3],[10,100,2],[2,64,6]]);
+    const useLog=v>=.33;
+    return {topic:useLog?'Logarithmus ohne Taschenrechner':'Durch Überlegen lösen',prompt:useLog?`Berechnet ${LG(b,a)} ohne Taschenrechner.`:`Löst ${P(fmt(b),'x')} = ${fmt(a)} durch Überlegen.`,visual:'',type:'choice',
+      options:opts(o('c','x = '+fm2(x)),[o('w1','x = '+fm2(x+1)),o('w2','x = '+fm2(r4(a/b))),o('w3','x = '+fm2(x===0?2:-x)),o('w4','x = '+fm2(x-1))]),answer:'c',fm:null,
+      explain:`Mit welchem Exponenten muss man ${fmt(b)} potenzieren, um ${fmt(a)} zu erhalten? ${P(fmt(b),fm2(x))} = ${fmt(a)}, also <b>x = ${fm2(x)}</b>.${x<0?' Ein negativer Exponent ergibt einen Bruch.':''}`};}
+  if(v<.6){const [b,a]=pick([[2,16],[3,81],[2,32],[4,0.0625],[8,1448],[16,8192],[1.02,2],[25,3125]]),B=fmt(b),A=fmt(a);
+    return {topic:'Logarithmus als Potenz schreiben',prompt:`Schreibt x = ${LG(b,a)} als Gleichung in der Form b<sup>x</sup> = a.`,visual:'',type:'choice',
+      options:opts(o('c',`${P(B,'x')} = ${A}`),[o('w1',`${P(A,'x')} = ${B}`),o('w2',`${P('x',B)} = ${A}`),o('w3',`x · ${B} = ${A}`)]),answer:'c',fm:null,
+      explain:`Für b<sup>x</sup> = a gilt x = log<sub>b</sub>(a). Die Basis ${B} bleibt die Basis, x ist der Exponent: <b>${P(B,'x')} = ${A}</b>.`};}
+  if(v<.75){const [b,a,lo]=pick([[1.02,2,35],[2,10,3],[3,50,3],[5,100,2],[1.5,10,5],[1.1,2,7],[10,500,2],[1.05,2,14]]);
+    const opt=k=>o('i'+k,`zwischen ${k} und ${k+1}`);
+    return {topic:'Durch Probieren eingrenzen',prompt:`Zwischen welchen ganzen Zahlen liegt die Lösung von ${P(fmt(b),'x')} = ${fmt(a)}? Probiert mit dem Taschenrechner.`,visual:'',type:'choice',
+      options:shuffle([opt(lo),opt(lo+1),opt(lo-1),opt(lo+2)]),answer:'i'+lo,fm:null,
+      explain:`${P(fmt(b),lo)} ≈ ${r2(b**lo)} ist kleiner als ${fmt(a)}, ${P(fmt(b),lo+1)} ≈ ${r2(b**(lo+1))} ist größer. Also liegt x <b>zwischen ${lo} und ${lo+1}</b>. Genau: x = ${LG(b,a)} ≈ ${r2(lgN(b,a))}. Probieren ist mühsam, der Logarithmus geht schneller.`};}
+  if(v<.88){const [b,a]=pick([[8,1448],[16,8192],[1.02,2],[25,3125],[3,5],[1.05,2],[2,10]]),B=fmt(b),A=fmt(a);
+    return {topic:'Exponentialgleichung → Logarithmus',prompt:`Welche Zahl löst die Gleichung ${P(B,'x')} = ${A}?`,visual:'',type:'choice',
+      options:opts(o('c',`x = ${LG(b,a)}`),[o('w1',`x = ${LG(a,b)}`),o('w2',`x = ${A} : ${B}`),o('w3',`x = ${A} · ${B}`)]),answer:'c',fm:null,
+      explain:`${P(B,'x')} = ${A}   | log<sub>${B}</sub>( )   →   <b>x = ${LG(b,a)}</b> ≈ ${r2(lgN(b,a))}. Die Basis der Potenz wird die Basis des Logarithmus.`};}
+  const [b,a,x]=pick([[4,16384,7],[0.5,16,-4],[9,59049,5],[3,59049,10],[2,1024,10]]),B=fmt(b),A=fmt(a),X=fm2(x);
+  return {topic:'Logarithmus: Probe',prompt:`Der Taschenrechner zeigt ${LG(b,a)} = ${X}. Mit welcher Rechnung macht ihr die Probe?`,visual:'',type:'choice',
+    options:opts(o('c',`${P(B,X)} = ${A}`),[o('w1',`${P(X,B)} = ${A}`),o('w2',`${B} · ${X} = ${A}`),o('w3',`${P(A,X)} = ${B}`)]),answer:'c',fm:null,
+    explain:`${LG(b,a)} = ${X} bedeutet: ${B} hoch ${X} ergibt ${A}. Probe: <b>${P(B,X)} = ${A}</b> ✓`};
+}
+function log2n(v){if(v==null)v=Math.random();
+  const E=pick(BOOKEQ),[k,b,d,r]=E,a=r4((r-d)/k),Bx=P(fmt(b),'x'),txt=eqB(E);
+  const way=`${txt}`+(d?` | ${d>0?'−':'+'} ${fmt(Math.abs(d))} → ${k===1?'':fm2(k)+' · '}${Bx} = ${fm2(r4(r-d))}`:'')+(k!==1?` | : ${k<0?'('+fm2(k)+')':fm2(k)} → ${Bx} = ${fmt(a)}`:'');
+  if(v<.3){if(k===1&&d===0)return log2n(.1);
+    return {topic:'Exponentialgleichung umformen',prompt:`Bringt ${txt} in die Form b<sup>x</sup> = a.`,visual:'',type:'choice',
+      options:opts(o('c',`${Bx} = ${fmt(a)}`),[o('w1',`${Bx} = ${fm2(r4(r/k-d))}`),o('w2',`${Bx} = ${fm2(r4(r-d))}`),o('w3',`${Bx} = ${fm2(r4((r+d)/k))}`),o('w4',`${Bx} = ${fm2(r)}`),o('w5',`${Bx} = ${fm2(r4(r*k))}`)]),answer:'c',fm:null,
+      explain:`Erst umformen, bis die Potenz allein steht: ${way}. Ergebnis: <b>${Bx} = ${fmt(a)}</b>.`};}
+  if(v<.55){if(k===1&&d===0)return log2n(.6);
+    const first=d?`${d>0?'−':'+'} ${fmt(Math.abs(d))}`:`: ${k<0?'('+fm2(k)+')':fm2(k)}`;
+    const cand=[first,`log<sub>${fmt(b)}</sub>( )`,k!==1?`: ${k<0?'('+fm2(k)+')':fm2(k)}`:`· ${fmt(b)}`,d?`${d>0?'+':'−'} ${fmt(Math.abs(d))}`:`− ${fm2(r)}`];
+    return {topic:'Welcher Schritt zuerst?',prompt:`Ihr wollt ${txt} lösen. Was ist der erste Schritt?`,visual:'',type:'choice',
+      options:opts(o('c','| '+cand[0]),cand.slice(1).map((c,i)=>o('w'+i,'| '+c))),answer:'c',fm:null,
+      explain:`Zuerst muss die Potenz allein stehen, wie beim normalen Gleichungslösen: ${d?'erst den Summanden wegbringen, dann durch den Faktor teilen':'durch den Faktor teilen'}. <b>Logarithmieren kommt erst zum Schluss.</b> Erster Schritt: <b>| ${cand[0]}</b>.`};}
+  if(v<.82){const xs=xTxt(b,a),x=lgN(b,a);
+    const ws=[lgN(b,Math.abs(r)),x+1,2*x,lgN(b,Math.abs(r4(r/k)))].map(w=>isFinite(w)?(Math.abs(w-Math.round(w))<1e-9?fm2(Math.round(w)):'≈ '+r2(w)):null).filter(Boolean);
+    return {topic:'Exponentialgleichung lösen',prompt:`Löst ${txt}. Nutzt den Taschenrechner nur für den Logarithmus.`,visual:'',type:'choice',
+      options:opts(o('c','x '+(xs.startsWith('≈')?xs:'= '+xs)),ws.map((w,i)=>o('w'+i,'x '+(w.startsWith('≈')?w:'= '+w)))),answer:'c',fm:null,
+      explain:`${(k===1&&d===0)?txt:way} | log<sub>${fmt(b)}</sub>( ) → x = ${LG(b,a)} <b>${xs.startsWith('≈')?xs:'= '+xs}</b>. Probe mit dem Taschenrechner.`};}
+  const K=pick([1000,2000,5000]),p=pick([2,3,4,5,8,10]),f=pick([2,2,3]),bb=r4(1+p/100),L2=(B,A)=>Math.log(A)/Math.log(B);
+  return {topic:'Exponentialgleichung im Sachzusammenhang',prompt:`${fmt(K)} € werden mit ${p} % pro Jahr verzinst. Nach wie vielen Jahren hat sich das Kapital ${f===2?'verdoppelt':'verdreifacht'}? (Taschenrechner erlaubt)`,visual:'',type:'choice',
+    options:opts(o('c',`x = ${LG(bb,f)} ≈ ${r2(L2(bb,f))}`),[o('w1',`x = ${LG(f,bb)} ≈ ${r2(L2(f,bb))}`),o('w2',`x = ${fmt(f*K)} : ${fmt(r4(K*bb))} ≈ ${r2(f/bb)}`),o('w3',`x = ${LG(bb,f*K)} ≈ ${r2(L2(bb,f*K))}`)]),answer:'c',fm:null,
+    explain:`${fmt(K)} · ${P(fmt(bb),'x')} = ${fmt(f*K)} | : ${fmt(K)} → ${P(fmt(bb),'x')} = ${f} | log<sub>${fmt(bb)}</sub>( ) → x = ${LG(bb,f)} ≈ <b>${r2(L2(bb,f))}</b>. Nach etwa ${Math.ceil(L2(bb,f))} Jahren ist das Kapital ${f===2?'verdoppelt':'verdreifacht'}.`};
+}
+GEN.lg1=log1n;GEN.lg2=log2n;
+const LEVELS=[
+  {id:'erk',name:"Linear oder exponentiell?",ex:"Differenzen oder Quotienten",g:1},
+  {id:'fak',name:"Wachstumsfaktor",ex:"b aus Tabelle oder Text",g:1},
+  {id:'rek',name:"Rekursive Formel",ex:"erkennen und Schritt für Schritt rechnen",g:1},
+  {id:'luecke',name:"Fehlender Wert",ex:"Tabellenlücken füllen",g:1},
+  {id:'auf',name:"Sachsituation → Formel",ex:"B(n) = B(0) · bⁿ aus dem Text",g:1},
+  {id:'umw',name:"Rekursiv ↔ explizit (exponentiell)",ex:"B(n) = b · B(n−1) ↔ B(n) = B(0) · bⁿ",g:1},
+  {id:'ber',name:"Berechnen",ex:"n einsetzen, im Kopf rechenbar",g:1},
+  {id:'lin',name:"Rekursiv ↔ explizit (linear)",ex:"B(n) = B(0) + c · n",g:1},
+  {id:'mix',name:"Mix 3.1",ex:"alle Stationen aus 3.1 außer der linearen",g:1,mix:true},
+  {id:'rate',name:"Wachstumsrate ↔ Wachstumsfaktor",ex:"um und auf p %, dann Formel und Rechnen",g:2},
+  {id:'zins',name:"Zinseszins",ex:"erst wie die Führerschein-Aufgabe, zum Schluss rechnen",g:2},
+  {id:'sach',name:"Sachaufgaben",ex:"erst Gleichung finden, zum Schluss mit CAS",g:2},
+  {id:'mix32',name:"Mix 3.2",ex:"alle Stationen aus 3.2",g:2,mix:true},
+  {id:'abr',name:"Abnahmerate ↔ Faktor",ex:"um und auf p %, b zwischen 0 und 1",g:3},
+  {id:'abf',name:"Abnahme erkennen und Formel",ex:"Tabelle, Sachsituation, rekursiv und explizit",g:3},
+  {id:'abb',name:"Abnahme berechnen",ex:"im Kopf rechnen, Halbwertszeit",g:3},
+  {id:'mix33',name:"Mix 3.3",ex:"alle Stationen aus 3.3",g:3,mix:true},
+  {id:'fb',name:"f(x) = bˣ",ex:"S(0 | 1), steigend oder fallend, Basis bestimmen",g:4},
+  {id:'fp',name:"Parameter a, c und d",ex:"g(x) = a · b^(x − c) + d: strecken, spiegeln, verschieben",g:4},
+  {id:'fg',name:"Graph zuordnen",ex:"Graph lesen, Gleichung finden",g:4},
+  {id:'fa',name:"Graph ablesen: a, b, d",ex:"Abstand zur Asymptote zählen",g:4},
+  {id:'fz',name:"Gleichung → Graph",ex:"Asymptote und charakteristischer Punkt",g:4},
+  {id:'wdh',name:"Wiederholung: Basis b",ex:"b = 1, Zunahme/Abnahme, S(0 | 1), Asymptote, a als Anfangswert",g:4},
+  {id:'mix34',name:"Mix 3.4",ex:"alle Stationen aus 3.4",g:4,mix:true},
+  {id:'bg1',name:"Begrenztes Wachstum verstehen",ex:"Grenze, Anfangswert, von oben oder unten",g:7},
+  {id:'bg2',name:"Begrenztes Wachstum aufstellen",ex:"f(t) = S − (S − f(0)) · bᵗ aus dem Text",g:7},
+  {id:'mix35',name:"Mix 3.5",ex:"alle Stationen zum begrenzten Wachstum",g:7,mix:true},
+  {id:'mix2',name:"Großer Mix",ex:"alles aus 3.1 bis 3.5 durcheinander",g:5,mix:true},
+  {id:'ka1',name:"Probearbeit A",ex:"linear/exponentiell, Formeln, Prozent, Abnahme, Graphen",g:8,mix:true},
+  {id:'ka2',name:"Probearbeit B",ex:"linear/exponentiell, um/auf p %, Zinseszins, CAS-Gleichung, Abnahme, Graphen",g:8,mix:true},
+  {id:'ka3',name:"Probearbeit C",ex:"Exponentialfunktionen: Basis, a, c, d, Gleichung ↔ Graph",g:8,mix:true},
+  {id:'ub1',name:"Überlagerung erkennen",ex:"Text ↔ rekursive Formel, Tabelle prüfen",g:9},
+  {id:'ub2',name:"Überlagerung berechnen",ex:"B(n) = B(n−1) · b + C, b oder C bestimmen",g:9},
+  {id:'mixub',name:"Mix Überlagerung",ex:"alle Stationen zur Überlagerung",g:9,mix:true},
+  {id:'lg1',name:"Logarithmus verstehen",ex:"Umkehraufgaben, Überlegen, Probieren, x = log_b(a)",g:10},
+  {id:'lg2',name:"Exponentialgleichungen lösen",ex:"Buchaufgaben: erst umformen, dann logarithmieren",g:10},
+  {id:'mixlg',name:"Mix 3.6",ex:"alle Stationen zum Logarithmus",g:10,mix:true}
+];
+
+function toChoice(q){
+  if(q.type==='formula'){const A=fmt(q.a),B=fmt(q.b),c=o('c',`B(n) = ${A} · ${P(B,'n')}`);
+    return Object.assign(q,{type:'choice',prompt:q.prompt.replace('Stellt die explizite Formel auf.','Welche explizite Formel passt?'),answer:'c',
+      options:opts(c,[o('w1',`B(n) = ${B} · ${P(A,'n')}`),o('w2',`B(n) = ${A} + ${B} · n`),o('w3',`B(n) = ${A} · ${B} · n`),o('w4',`B(n) = ${P(B,'n')}`)])});}
+  if(q.type!=='input')return q;
+  const u=q.unit?' '+q.unit:'',ans=r4(q.answer),seen=new Set([fmt(ans)]),ws=[];
+  for(const x of (q.w||[]).concat([ans*2,ans+1,ans/2,ans+10,ans*3])){const v=r4(x);if(!isFinite(v)||v<=0||v>1e9||seen.has(fmt(v)))continue;seen.add(fmt(v));ws.push(o(fmt(v),fmt(v)+u));if(ws.length>=3)break}
+  return Object.assign(q,{type:'choice',answer:fmt(ans),options:shuffle([o(fmt(ans),fmt(ans)+u)].concat(ws))});
+}
+let team=false,S=null;
+function best(id){try{return +localStorage.getItem('wl-best-'+id)||0}catch(e){return 0}}
+function saveBest(id,v){try{if(v>best(id))localStorage.setItem('wl-best-'+id,v)}catch(e){}}
+const starsFor=c=>c>=9?3:c>=7?2:c>=5?1:0;
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+
+const GROUPS={"1": "3.1 Exponentielles Wachstum", "2": "3.2 Prozentuale Wachstumsrate und Zinseszins", "3": "3.3 Exponentielle Abnahme", "4": "3.4 Exponentialfunktionen", "5": "3.7 Vermischte Aufgaben", "7": "3.5 Wachstumsvorgänge modellieren", "8": "Prüfe dein neues Fundament", "9": "3.5 Überlagerung von linearem und exponentiellem Wachstum", "10": "3.6 Exponentialgleichungen und Logarithmus"};
+function renderHome(){
+  $('levels').innerHTML=LEVELS.map((l,i)=>(i===0||LEVELS[i-1].g!==l.g?`<h3 class="grp">${GROUPS[l.g]}</h3>`:'')+`<button class="lvl${l.mix?' mix':''}" data-id="${l.id}">
+    <span class="no">Station ${i+1}</span><span class="name">${l.name}</span><span class="ex">${l.ex}</span>
+    <span class="stars" aria-label="Bestwert ${best(l.id)} von 3 Sternen">${starStr(best(l.id))}</span></button>`).join('');
+  }
+$('levels').addEventListener('click',e=>{const b=e.target.closest('.lvl');if(b)start(b.dataset.id)});
+function show(id){['home','game','end'].forEach(x=>$(x).hidden=x!==id)}
+let SEEN=new Set();
+function skipQ(){const old=S.qs[S.i];let q,t=0;
+  do{q=toChoice(GEN[old._g](old._v));t++}while(SEEN.has(q.prompt+q.visual)&&t<40);SEEN.add(q.prompt+q.visual);q._g=old._g;q._v=old._v;S.qs[S.i]=q;ask()}
+let CURID='';
+function start(id){
+  CURID=id;
+  RECENT=[];
+  const GK={erk:1,fak:1,rek:1,luecke:1,auf:1,umw:1,ber:1,rate:2,zins:2,sach:2,abr:3,abf:3,abb:3,fb:4,fp:4,fg:4,wdh:4,fa:4,fz:4,bg1:7,bg2:7,ub1:9,ub2:9,lg1:10,lg2:10};
+  const MIXG={mix:[1],mix32:[2],mix33:[3],mix34:[4],mix2:[1,2,3,4,7],mix35:[7],mixub:[9],mixlg:[10]};
+  const pool=MIXG[id]?Object.keys(GK).filter(k=>MIXG[id].includes(GK[k])):[];
+  const ids=shuffle(pool),qs=[],seen=new Set(),isMix=id.startsWith('mix');
+  /* Zinseszins in fester Reihenfolge: 1) Formel/Gleichung aufstellen wie bei der Führerschein-Aufgabe, 2) Verständnis, 3) zuletzt Kapital/Zinsen nach 2–3 Jahren berechnen */
+  const ORD={ub1:[.1,.5,.8,.2,.6,.9,.3,.65,.85,.4],ub2:[.1,.3,.15,.35,.5,.6,.75,.8,.9,.95],lg1:[.1,.15,.25,.35,.4,.5,.65,.7,.8,.95],lg2:[.4,.45,.1,.2,.35,.6,.7,.75,.8,.9],zins:[.03,.10,.17,.24,.72,.80,.9,.6,.4,.4],
+    rate:[.1,2.15,.4,2.45,2.7,2.9,.6,.6,.9,.9],   /* erst um/auf p % <-> b, dann Formel, zuletzt rechnen */
+    abr:[.1,.4,.1,.4,.6,.6,.9,.9,.1,.6],
+    wdh:[.05,.65,.15,.25,.35,.45,.55,.75,.85,.95],
+    fp:[.05,.15,.25,.35,.45,.55,.65,.75,.85,.95],   /* a, a am Graphen, c, c am Graphen, d, d am Graphen, Sonderfall, Beschreibung -> Term, Term -> Beschreibung, alles zusammen */   /* feste Reihenfolge: b = 1, Abnahme, S(0|1), Tabelle, Asymptote, Graph, Steilheit, Spiegelung, Anfangswert, a */
+    sach:shuffle([.1,.3,.45,.6,.75,.9]).concat(shuffle([1.1,1.35,1.6,1.85]))};  /* 6x Gleichung finden, dann 4x mit CAS */
+  const ZORDER=ORD[id]?ORD[id].map(x=>[id,x]):null;
+  /* Probearbeiten: je Aufgabe ein fester Typ – ohne Halbwertszeit und ohne begrenztes Wachstum (nicht in der Klassenarbeit) */
+  const KAORD={
+    ka1:[['erk'],['lin'],['sx',.2],['rate',.6],['abr',.1],['abf',.3],['abb',.2],['fb',.3],['fz',.2],['fa',.9]],
+    ka2:[['erk'],['umw'],['sx',.8],['rate',2.15],['zins',.4],['sach',.6],['abr',.6],['abb',.2],['wdh',.75],['fa',.9]],
+    ka3:[['fb',.6],['fp',.05],['fp',.25],['fp',.45],['fz',.2],['fz',.7],['fa',.9],['fp',.95],['fp',.75],['fg']]};
+  for(let i=0;i<10;i++){const KA=KAORD[id],zo=ZORDER?ZORDER[i]:null,gk=KA?KA[i][0]:zo?zo[0]:isMix?ids[i%ids.length]:id,g=GEN[gk],vv=KA?KA[i][1]:zo?zo[1]:undefined;let q,t=0;
+    do{q=toChoice(g(vv));t++}while(seen.has(q.prompt+q.visual)&&t<40);seen.add(q.prompt+q.visual);q._g=gk;q._v=vv;qs.push(q)}
+  SEEN=seen;
+  S={id,qs:isMix?shuffle(qs):qs,i:0,res:[],pts:[0,0],correct:[0,0],streak:0};
+  show('game');ask();try{window.scrollTo(0,0)}catch(e){}
+}
+function scoreBox(){
+  if(!team)return `<span class="pill">Punkte: ${S.pts[0]}</span><span class="pill">Serie: ${S.streak}</span>`;
+  const t=S.i%2;
+  return `<span class="pill team-a">${t===0?'▶ ':''}Team Orange: ${S.pts[0]}</span><span class="pill team-b">${t===1?'▶ ':''}Team Blau: ${S.pts[1]}</span>`;
+}
+function ask(){
+  const q=S.qs[S.i];
+  $('dots').innerHTML=S.qs.map((_,i)=>`<span class="dot ${i<S.i?(S.res[i]?'ok':'no'):i===S.i?'now':''}"></span>`).join('');
+  $('scorebox').innerHTML=scoreBox();
+  {const li=LEVELS.findIndex(l=>l.id===S.id);$('stname').textContent=`Station ${li+1}: ${LEVELS[li].name}`;}
+  $('topic').textContent=`Aufgabe ${S.i+1} von 10 · ${q.topic}`;
+  $('prompt').innerHTML=q.prompt;
+  $('visual').innerHTML=q.visual;
+  $('fb').hidden=true;$('next').hidden=true;$('skip').hidden=false;
+  if(q.type==='choice'){
+    $('answer').innerHTML=`<div class="opts">${q.options.map((op,i)=>`<button class="opt" data-k="${encodeURIComponent(op.k)}" aria-keyshortcuts="${'ABCD'[i]}"><span class="let">${'ABCD'[i]}</span><span class="otx">${op.html}</span></button>`).join('')}</div>`;
+    $('answer').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const k=decodeURIComponent(b.dataset.k),ok=k===q.answer;
+      $('answer').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(decodeURIComponent(x.dataset.k)===q.answer)x.classList.add('right')});
+      if(!ok)b.classList.add('wrong');
+      done(ok);
+    });
+  }else if(q.type==='formula'){
+    $('answer').innerHTML=`<form class="inrow" id="inf"><span class="unit" style="color:var(--fg)">B(n) =</span><input id="fa" inputmode="decimal" autocomplete="off" aria-label="Anfangswert B(0)" placeholder="B(0)" style="width:110px"><span class="unit" style="color:var(--fg)">·</span><span style="display:inline-flex;align-items:flex-start"><input id="fb2" inputmode="decimal" autocomplete="off" aria-label="Wachstumsfaktor b" placeholder="b" style="width:90px"><span class="unit" style="color:var(--fg)">ⁿ</span></span><button class="btn" type="submit">Prüfen</button><p class="hint">Tragt Anfangswert und Wachstumsfaktor ein. Dezimalzahlen mit Komma, z. B. 0,5</p></form>`;
+    $('inf').onsubmit=e=>{e.preventDefault();const a=parse($('fa').value),b=parse($('fb2').value);
+      if(a===null){$('fa').focus();return}if(b===null){$('fb2').focus();return}
+      const ok=Math.abs(a-q.a)<1e-6&&Math.abs(b-q.b)<1e-6;
+      $('inf').querySelectorAll('input,button').forEach(x=>x.disabled=true);done(ok);};
+  }else{
+    $('answer').innerHTML=`<form class="inrow" id="inf"><input id="inp" inputmode="decimal" autocomplete="off" aria-label="Antwort"><span class="unit">${q.unit||''}</span><button class="btn" type="submit">Prüfen</button><p class="hint">Dezimalzahlen mit Komma, z. B. 0,5</p></form>`;
+    const inp=$('inp');
+    $('inf').onsubmit=e=>{e.preventDefault();const v=parse(inp.value);if(v===null){inp.focus();return}
+      const ok=Math.abs(v-q.answer)<=Math.max(0.006,Math.abs(q.answer)*0.001);
+      inp.disabled=true;$('inf').querySelector('button').disabled=true;done(ok);};
+  }
+}
+function parse(s){
+  s=s.trim().replace(/\s/g,'');if(!s)return null;
+  if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');
+  else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  const v=Number(s);return isFinite(v)?v:null;
+}
+function fmBox(fm){if(!fm)return'';const one=f=>{const S=f.S||'B',A=f.a==null?`${S}(0)`:fmt(f.a);
+  const rek=f.t==='e'?`${S}(n) = ${fmt(f.b)} · ${S}(n−1)`:(f.d>=0?`${S}(n) = ${S}(n−1) + ${fmt(f.d)}`:`${S}(n) = ${S}(n−1) − ${fmt(-f.d)}`);
+  const exp=f.t==='e'?`${S}(n) = ${A} · ${P(fmt(f.b),'n')}`:(f.d>=0?`${S}(n) = ${A} + ${fmt(f.d)} · n`:`${S}(n) = ${A} − ${fmt(-f.d)} · n`);
+  return `${f.lab?`<div class="fl">${f.lab}</div>`:''}<div class="fr2"><span>rekursiv</span><b>${rek}${f.a==null?'':`, ${S}(0) = ${A}`}</b></div><div class="fr2"><span>explizit</span><b>${exp}</b></div>`};
+  return `<div class="fbox">${(Array.isArray(fm)?fm:[fm]).map(one).join('')}</div>`}
+function done(ok){
+  const q=S.qs[S.i],t=team?S.i%2:0;
+  S.res.push(ok);
+  if(ok){S.correct[t]++;S.streak++;S.pts[t]+=10+(!team&&S.streak>=3?5:0)}else S.streak=0;
+  $('scorebox').innerHTML=scoreBox();
+  const fb=$('fb');fb.className='fb '+(ok?'ok':'no');
+  fb.innerHTML=`<b class="h">${ok?'Richtig!':'Nicht ganz.'}</b>${ok?'':`<span>Richtig wäre: <b>${q.type==='formula'?`B(n) = ${fmt(q.a)} · ${P(fmt(q.b),'n')}`:q.type==='input'?fmt(q.answer)+(q.unit?' '+q.unit:''):'ABCD'[q.options.findIndex(x=>x.k===q.answer)]+') '+q.options.find(x=>x.k===q.answer).html}</b></span>`}<span>${q.explain.replace(/ (=|\+|−|≈) /g,'\u00a0$1\u00a0').replace(/[^ \n]*\u00a0[^ \n]*/g,m=>`<span class=nw>${m}</span>`)}</span>${fmBox(q.fm)}`;
+  fb.hidden=false;$('skip').hidden=true;
+  $('next').hidden=false;$('next').textContent=S.i===9?'Ergebnis zeigen':'Weiter';
+}
+$('skip').onclick=skipQ;
+$('next').onclick=()=>{if(S.i<9){S.i++;ask()}else finish()};
+$('quit').onclick=()=>{renderHome();show('home')};
+function finish(){
+  const lvl=LEVELS.find(l=>l.id===S.id);let html;
+  if(!team){
+    const c=S.correct[0],st=starsFor(c);saveBest(S.id,st);
+    html=`<h2>${lvl.name}</h2><div class="bigstars" aria-label="${st} von 3 Sternen">${starStr(st)}</div>
+      <div class="score">${c} von 10 richtig</div><p class="note">${S.pts[0]} Punkte · ${st===3?'Stark! Nehmt euch die nächste Station vor.':st>=1?'Gut! Noch eine Runde für drei Sterne?':'Lest die Erklärungen noch einmal und versucht es erneut.'}</p>`;
+  }else{
+    const [a,b]=S.pts;
+    html=`<h2>${lvl.name} · Team-Duell</h2><div class="score"><span class="team-a">Orange ${a}</span> : <span class="team-b">${b} Blau</span></div>
+      <p class="note">${a===b?'Unentschieden!':(a>b?'Team Orange':'Team Blau')+' gewinnt.'}</p>`;
+  }
+  $('end').innerHTML=html+`<div class="row" style="justify-content:center"><button class="btn" id="again">Neue Runde</button><button class="btn ghost" id="back">Andere Station</button></div>`;
+  show('end');
+  $('again').onclick=()=>start(S.id);
+  $('back').onclick=()=>{renderHome();show('home')};
+}
+function setMode(t){team=t;$('mSolo').setAttribute('aria-pressed',!t);$('mTeam').setAttribute('aria-pressed',t)}
+$('mSolo').onclick=()=>setMode(false);$('mTeam').onclick=()=>setMode(true);
+document.addEventListener('keydown',e=>{if($('game').hidden||e.ctrlKey||e.metaKey||e.altKey)return;const i='abcd'.indexOf(e.key.toLowerCase());
+  if(i<0)return;const b=$('answer').querySelectorAll('.opt')[i];if(b&&!b.disabled)b.click()});
+renderHome();
+(function(){const d=document,el=d.documentElement,b=$('fs');
+const req=el.requestFullscreen||el.webkitRequestFullscreen,ex=d.exitFullscreen||d.webkitExitFullscreen;
+const on=()=>d.fullscreenElement||d.webkitFullscreenElement;
+if(!req){b.hidden=true;return}
+const upd=()=>{b.textContent=on()?'✕ Vollbild beenden':'⛶ Vollbild'};
+b.onclick=()=>{try{const r=on()?ex.call(d):req.call(el);if(r&&r.catch)r.catch(()=>{b.hidden=true})}catch(e){b.hidden=true}};
+d.addEventListener('fullscreenchange',upd);d.addEventListener('webkitfullscreenchange',upd);})();
+</script>
+
+</body></html>
