@@ -223,6 +223,7 @@ function renderHome(){
   $('levels').innerHTML=LEVELS.map((l,i)=>(i===0||LEVELS[i-1].g!==l.g?`<h2 class="grp">${l.g}</h2>`:'')+
     `<button class="lvl" data-id="${l.id}"><span class="no">Station ${i+1}</span><span class="name">${l.name}</span><span class="ex">${l.ex}</span><span class="stars" role="img" aria-label="${best(l.id)} von 3 Sternen">${starStr(best(l.id))}</span></button>`).join('');
 }
+$('levels').addEventListener('click',e=>{const b=e.target.closest('.lvl');if(b)start(b.dataset.id)});
 function start(id){
   S={l:LEVELS.find(l=>l.id===id),i:0,pts:[],used:new Set(),blind};
   show('game');nextGraph();window.scrollTo(0,0);
